@@ -205,6 +205,10 @@
                     <button onclick="navigateTo('payments')" data-nav="payments" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
                         Keuangan
                     </button>
+
+                    <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-xs opacity-75"></i> Pengaturan
+                    </button>
                 </nav>
 
                 <!-- Right: Role Switcher + CTA Button + Mobile Toggle -->
@@ -244,6 +248,7 @@
             <button onclick="navigateTo('attendance'); toggleMobileMenu();" id="nav-att-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Absensi Pembelajaran</button>
             <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Materi & Tugas</button>
             <button onclick="navigateTo('payments'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Keuangan & SPP</button>
+            <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pengaturan Teks (Admin)</button>
             <button onclick="openModal('modal-student'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
                 <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Sekarang
             </button>
@@ -261,50 +266,7 @@
     <footer class="bg-by-navy text-white mt-16 relative overflow-hidden">
         <!-- Colorful Playful Top Accent Bar -->
         <div class="h-2 w-full rainbow-bar"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <!-- Brand Info -->
-                <div>
-                    <div class="inline-flex items-center gap-3 bg-[#FFFBF5] rounded-2xl p-2.5 mb-4 shadow-md border border-white/20">
-                        <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-14 w-14 rounded-xl object-contain">
-                        <div class="pr-2 leading-tight">
-                            <span class="font-display font-extrabold text-xl text-by-navy block">Belajar <span class="text-by-coral">Yuuk!</span></span>
-                            <span class="text-[10px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
-                        </div>
-                    </div>
-                    <p class="font-display font-bold text-lg text-by-yellow">Fun, Learn, Grow</p>
-                    <p class="text-sm text-white/75 mt-1">Making Learning Fun Every Day! Lembaga bimbingan belajar English & Math terbaik untuk anak usia 6–15 tahun.</p>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="font-display font-bold text-lg text-white mb-4">Tautan Cepat</h4>
-                    <ul class="space-y-2.5 text-sm text-white/80 font-semibold">
-                        <li><button onclick="navigateTo('dashboard')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Beranda & Dashboard</button></li>
-                        <li><button onclick="navigateTo('students')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pendaftaran Siswa Baru</button></li>
-                        <li><button onclick="navigateTo('materials')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Materi & Tugas</button></li>
-                        <li><button onclick="navigateTo('payments')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pembayaran SPP</button></li>
-                    </ul>
-                </div>
-
-                <!-- Contact & LocalStorage Status -->
-                <div>
-                    <h4 class="font-display font-bold text-lg text-white mb-4">Hubungi Kami</h4>
-                    <ul class="space-y-2.5 text-sm text-white/80">
-                        <li class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-by-teal text-base w-5"></i> 0896-6394-0500, 0877-7239-6160 </li>
-                        <li class="flex items-center gap-3"><i class="fa-brands fa-instagram text-by-coral text-base w-5"></i> @belajaryuuk.official</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-by-yellow text-base w-5"></i> Griya Permai, Blok B2 No.12A Legok, Kabupaten Tangerang, Indonesia</li>
-                    </ul>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs text-white/60"><span class="inline-block w-2 h-2 rounded-full bg-by-teal mr-1.5"></span>Data tersimpan lokal</span>
-                        <button onclick="resetDemoData()" class="text-xs font-bold text-by-coral hover:underline">Reset Demo</button>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/50 font-semibold">
-                © 2026 Belajar Yuuk! English & Math. All rights reserved.
-            </div>
-        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" id="footer-dynamic"></div>
     </footer>
 
     <!-- ============================================================
@@ -411,10 +373,60 @@
         // ============================================================
         // 1. STATE & LOCALSTORAGE DATA
         // ============================================================
-        const STORAGE_KEY = 'belajar_yuuk_official_v2';
+        const STORAGE_KEY = 'belajar_yuuk_official_v3';
         const PRICES = { English: 250000, Math: 250000, Keduanya: 450000 };
 
+        const DEFAULT_SETTINGS = {
+            heroBadge: 'Pendaftaran Siswa Baru Dibuka',
+            heroTitleLine1: 'Learning is',
+            heroTitleCoral: 'more fun',
+            heroTitleTeal: 'together!',
+            heroDesc: 'Fun, Learn, Grow — Making Learning Fun Every Day! Program bimbingan belajar interaktif English & Math untuk usia 6–15 tahun.',
+
+            programKicker: 'Kurikulum Pilihan',
+            programTitle: 'Program Belajar Yuuk!',
+            programDesc: 'Dirancang khusus agar anak belajar dengan percaya diri, aktif, dan menyenangkan.',
+
+            // Kotak 1: ENGLISH CLASS
+            engTitle: 'ENGLISH CLASS',
+            engItems: [
+                'Grammar Dasar & Terapan',
+                'Vocabulary Sehari-hari',
+                'Speaking & Percaya Diri',
+                'Listening Interaktif'
+            ],
+            engPrice: 'Rp 250.000',
+
+            // Kotak 2: MATH CLASS
+            mathTitle: 'MATH CLASS',
+            mathItems: [
+                'Numbers & Berhitung Cepat',
+                'Basic Concepts & Fondasi',
+                'Problem Solving Soal Cerita',
+                'Logic & Penalaran'
+            ],
+            mathPrice: 'Rp 250.000',
+
+            // Kotak 3: Paket Bundling Favorit
+            bundleTitle: 'Paket Bundling Favorit',
+            bundleAgeMin: '6',
+            bundleAgeMax: '15',
+            bundleAgeUnit: 'tahun',
+            bundleBadge: 'Beginner to Advanced',
+            bundleDesc: 'English + Math lebih hemat Rp 50.000 setiap bulan!',
+            bundlePrice: 'Rp 450.000',
+
+            // Footer / Kontak
+            footerTagline: 'Fun, Learn, Grow',
+            footerDesc: 'Making Learning Fun Every Day! Lembaga bimbingan belajar English & Math terbaik untuk anak usia 6–15 tahun.',
+            footerWa: '0896-6394-0500, 0877-7239-6160',
+            footerIg: '@belajaryuuk.official',
+            footerAddress: 'Griya Permai, Blok B2 No.12A Legok, Kabupaten Tangerang, Indonesia',
+            footerCopyright: '© 2026 Belajar Yuuk! English & Math. All rights reserved.'
+        };
+
         const DEFAULT_DATA = {
+            settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
             students: [
                 { id: 'BY-001', name: 'Alya Putri Ramadhani', age: 12, level: 'Intermediate', subject: 'Keduanya', phone: '0812-3456-7890', status: 'Aktif', joinDate: '2026-10-12' },
                 { id: 'BY-002', name: 'Bima Sakti Pratama', age: 9, level: 'Beginner', subject: 'Math', phone: '0813-9876-5432', status: 'Aktif', joinDate: '2026-11-01' },
@@ -469,6 +481,13 @@
             ]
         };
 
+        function normalizeSettings(raw) {
+            const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), raw || {});
+            if (!Array.isArray(merged.engItems)) merged.engItems = [...DEFAULT_SETTINGS.engItems];
+            if (!Array.isArray(merged.mathItems)) merged.mathItems = [...DEFAULT_SETTINGS.mathItems];
+            return merged;
+        }
+
         let appData = loadData();
         let currentRole = 'admin';
         let currentTab = 'dashboard';
@@ -484,10 +503,13 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
-                    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    const initial = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+                    return initial;
                 }
-                return JSON.parse(raw);
+                const parsed = JSON.parse(raw);
+                parsed.settings = normalizeSettings(parsed.settings);
+                return parsed;
             } catch (e) {
                 return JSON.parse(JSON.stringify(DEFAULT_DATA));
             }
@@ -498,9 +520,10 @@
         }
 
         function resetDemoData() {
-            openConfirm('Reset Data Demo?', 'Semua data akan dikembalikan ke contoh awal Belajar Yuuk!.', () => {
+            openConfirm('Reset Data Demo?', 'Semua data dan pengaturan teks akan dikembalikan ke awal Belajar Yuuk!.', () => {
                 localStorage.removeItem(STORAGE_KEY);
                 appData = loadData();
+                renderFooter();
                 showToast('Data demo berhasil direset!', 'success');
                 renderView();
             });
@@ -510,6 +533,14 @@
         // 2. HELPERS
         // ============================================================
         const formatRp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         function getSubjectBadge(sub) {
             if (sub === 'English') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-teal-soft text-by-teal border border-by-teal/30">English</span>`;
@@ -528,7 +559,7 @@
             const bg = type === 'success' ? 'bg-by-navy text-white border-by-teal' : type === 'error' ? 'bg-by-coral text-white border-red-300' : 'bg-white text-by-navy border-by-teal/40';
             const el = document.createElement('div');
             el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
-            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check text-by-teal'}"></i><span>${msg}</span>`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check text-by-teal'}"></i><span>${escapeHtml(msg)}</span>`;
             container.appendChild(el);
             requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => { el.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => el.remove(), 300); }, 3200);
@@ -567,6 +598,53 @@
             openModal('modal-confirm');
         }
 
+        function renderFooter() {
+            const s = appData.settings;
+            const el = document.getElementById('footer-dynamic');
+            if (!el) return;
+            el.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <div class="inline-flex items-center gap-3 bg-[#FFFBF5] rounded-2xl p-2.5 mb-4 shadow-md border border-white/20">
+                            <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-14 w-14 rounded-xl object-contain">
+                            <div class="pr-2 leading-tight">
+                                <span class="font-display font-extrabold text-xl text-by-navy block">Belajar <span class="text-by-coral">Yuuk!</span></span>
+                                <span class="text-[10px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
+                            </div>
+                        </div>
+                        <p class="font-display font-bold text-lg text-by-yellow">${escapeHtml(s.footerTagline)}</p>
+                        <p class="text-sm text-white/75 mt-1">${escapeHtml(s.footerDesc)}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white mb-4">Tautan Cepat</h4>
+                        <ul class="space-y-2.5 text-sm text-white/80 font-semibold">
+                            <li><button onclick="navigateTo('dashboard')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Beranda & Dashboard</button></li>
+                            <li><button onclick="navigateTo('students')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pendaftaran Siswa Baru</button></li>
+                            <li><button onclick="navigateTo('materials')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Materi & Tugas</button></li>
+                            <li><button onclick="navigateTo('payments')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pembayaran SPP</button></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-white mb-4">Hubungi Kami</h4>
+                        <ul class="space-y-2.5 text-sm text-white/80">
+                            <li class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-by-teal text-base w-5"></i> ${escapeHtml(s.footerWa)}</li>
+                            <li class="flex items-center gap-3"><i class="fa-brands fa-instagram text-by-coral text-base w-5"></i> ${escapeHtml(s.footerIg)}</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-by-yellow text-base w-5"></i> ${escapeHtml(s.footerAddress)}</li>
+                        </ul>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-white/60"><span class="inline-block w-2 h-2 rounded-full bg-by-teal mr-1.5"></span>Sinkronisasi Google Sheets</span>
+                            <button onclick="resetDemoData()" class="text-xs font-bold text-by-coral hover:underline">Reset Demo</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/50 font-semibold">
+                    ${escapeHtml(s.footerCopyright)}
+                </div>
+            `;
+        }
+
         // ============================================================
         // 3. ROLE SWITCHER & NAVIGATION
         // ============================================================
@@ -588,16 +666,22 @@
             // Show/hide admin-only links
             document.getElementById('nav-students-desktop').style.display = isAdmin ? 'flex' : 'none';
             document.getElementById('nav-att-drop').style.display = isAdmin ? 'flex' : 'none';
+            document.getElementById('nav-settings-desktop').style.display = isAdmin ? 'flex' : 'none';
             document.getElementById('nav-students-mobile').style.display = isAdmin ? 'block' : 'none';
             document.getElementById('nav-att-mobile').style.display = isAdmin ? 'block' : 'none';
+            document.getElementById('nav-settings-mobile').style.display = isAdmin ? 'block' : 'none';
 
-            if (!isAdmin && (currentTab === 'students' || currentTab === 'attendance')) currentTab = 'dashboard';
+            if (!isAdmin && (currentTab === 'students' || currentTab === 'attendance' || currentTab === 'settings')) currentTab = 'dashboard';
             showToast(isAdmin ? 'Beralih ke mode Admin / Guru' : 'Beralih ke mode Portal Siswa', 'info');
             updateActiveNav();
             renderView();
         }
 
         function navigateTo(tab) {
+            if (tab === 'settings' && currentRole !== 'admin') {
+                showToast('Menu Pengaturan khusus untuk mode Admin.', 'info');
+                return;
+            }
             currentTab = tab;
             updateActiveNav();
             renderView();
@@ -617,6 +701,13 @@
             });
         }
 
+        function isFormFocused() {
+            const active = document.activeElement;
+            if (!active) return false;
+            const tag = active.tagName;
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        }
+
         function renderView() {
             const main = document.getElementById('main-content');
             if (currentTab === 'dashboard') {
@@ -630,6 +721,8 @@
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderPaymentsView()}</div>`;
             } else if (currentTab === 'materials') {
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderMaterialsView()}</div>`;
+            } else if (currentTab === 'settings') {
+                main.innerHTML = `<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderSettingsView()}</div>`;
             }
         }
 
@@ -637,7 +730,8 @@
         // 4. VIEW: BERANDA / ADMISSIONS LANDING & DASHBOARD
         // ============================================================
         function renderDashboard() {
-            const activeStu = appData.students.filter(s => s.status === 'Aktif').length;
+            const s = appData.settings;
+            const activeStu = appData.students.filter(st => st.status === 'Aktif').length;
             const attRatio = getAttendanceRatio();
             const sppLunas = appData.payments.filter(p => p.status === 'Lunas').reduce((a, b) => a + b.amount, 0);
             const reviewTasks = appData.assignments.filter(t => t.status === 'Menunggu Review').length;
@@ -656,13 +750,13 @@
                         <div class="max-w-xl text-center lg:text-left">
                             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-by-teal border border-by-teal/30 text-xs font-extrabold uppercase tracking-wider mb-4 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-by-coral animate-pulse"></span>
-                                Pendaftaran Siswa Baru Dibuka
+                                ${escapeHtml(s.heroBadge)}
                             </span>
                             <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-by-navy leading-[1.1]">
-                                Learning is <span class="text-by-coral">more fun</span> <span class="text-by-teal">together!</span>
+                                ${escapeHtml(s.heroTitleLine1)} <span class="text-by-coral">${escapeHtml(s.heroTitleCoral)}</span> <span class="text-by-teal">${escapeHtml(s.heroTitleTeal)}</span>
                             </h1>
                             <p class="text-base sm:text-lg font-bold text-by-navy/75 mt-4 mb-7">
-                                Fun, Learn, Grow — Making Learning Fun Every Day! Program bimbingan belajar interaktif <strong class="text-by-teal">English</strong> & <strong class="text-amber-600">Math</strong> untuk usia 6–15 tahun.
+                                ${escapeHtml(s.heroDesc)}
                             </p>
                             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                                 <button onclick="openModal('modal-student')" class="px-7 py-3.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-lg shadow-by-coral/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
@@ -753,42 +847,41 @@
                 <!-- Program Unggulan -->
                 <section id="section-program" class="scroll-mt-24">
                     <div class="text-center max-w-2xl mx-auto mb-8">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-by-teal">Kurikulum Pilihan</span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-by-navy mt-1">Program Belajar Yuuk!</h2>
-                        <p class="text-sm text-by-navy/70 mt-2 font-semibold">Dirancang khusus agar anak belajar dengan percaya diri, aktif, dan menyenangkan.</p>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-by-teal">${escapeHtml(s.programKicker)}</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-by-navy mt-1">${escapeHtml(s.programTitle)}</h2>
+                        <p class="text-sm text-by-navy/70 mt-2 font-semibold">${escapeHtml(s.programDesc)}</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Kotak 1: English Class -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-teal hover:shadow-card-hover transition-all">
-                            <span class="inline-block px-4 py-1 rounded-full bg-by-teal text-white font-display font-bold text-base mb-4">ENGLISH CLASS</span>
+                            <span class="inline-block px-4 py-1 rounded-full bg-by-teal text-white font-display font-bold text-base mb-4">${escapeHtml(s.engTitle)}</span>
                             <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
-                                <li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>Grammar Dasar & Terapan</li>
-                                <li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>Vocabulary Sehari-hari</li>
-                                <li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>Speaking & Percaya Diri</li>
-                                <li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>Listening Interaktif</li>
+                                ${s.engItems.map(item => `<li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>${escapeHtml(item)}</li>`).join('')}
                             </ul>
-                            <p class="font-display font-extrabold text-xl text-by-navy">Rp 250.000 <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
+                            <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.engPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
                         </div>
+
+                        <!-- Kotak 2: Math Class -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-yellow hover:shadow-card-hover transition-all">
-                            <span class="inline-block px-4 py-1 rounded-full bg-by-yellow text-by-navy font-display font-bold text-base mb-4">MATH CLASS</span>
+                            <span class="inline-block px-4 py-1 rounded-full bg-by-yellow text-by-navy font-display font-bold text-base mb-4">${escapeHtml(s.mathTitle)}</span>
                             <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
-                                <li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>Numbers & Berhitung Cepat</li>
-                                <li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>Basic Concepts & Fondasi</li>
-                                <li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>Problem Solving Soal Cerita</li>
-                                <li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>Logic & Penalaran</li>
+                                ${s.mathItems.map(item => `<li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>${escapeHtml(item)}</li>`).join('')}
                             </ul>
-                            <p class="font-display font-extrabold text-xl text-by-navy">Rp 250.000 <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
+                            <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.mathPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
                         </div>
+
+                        <!-- Kotak 3: Paket Bundling Favorit -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-purple flex flex-col justify-between items-center text-center hover:shadow-card-hover transition-all">
                             <div>
-                                <p class="font-display font-bold text-lg text-by-navy">Paket Bundling Favorit</p>
+                                <p class="font-display font-bold text-lg text-by-navy">${escapeHtml(s.bundleTitle)}</p>
                                 <p class="font-display font-extrabold text-4xl my-2">
-                                    <span class="text-by-teal">6</span><span class="text-by-navy">–</span><span class="text-by-yellow">15</span>
-                                    <span class="text-lg text-by-navy font-bold">tahun</span>
+                                    <span class="text-by-teal">${escapeHtml(s.bundleAgeMin)}</span><span class="text-by-navy">–</span><span class="text-by-yellow">${escapeHtml(s.bundleAgeMax)}</span>
+                                    <span class="text-lg text-by-navy font-bold">${escapeHtml(s.bundleAgeUnit)}</span>
                                 </p>
-                                <span class="inline-block px-4 py-1 rounded-full bg-by-purple text-white text-xs font-extrabold shadow-sm mb-3">Beginner to Advanced</span>
-                                <p class="text-xs font-bold text-by-navy/60">English + Math lebih hemat Rp 50.000 setiap bulan!</p>
+                                <span class="inline-block px-4 py-1 rounded-full bg-by-purple text-white text-xs font-extrabold shadow-sm mb-3">${escapeHtml(s.bundleBadge)}</span>
+                                <p class="text-xs font-bold text-by-navy/60">${escapeHtml(s.bundleDesc)}</p>
                             </div>
-                            <p class="font-display font-extrabold text-2xl text-by-purple mt-4">Rp 450.000 <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
+                            <p class="font-display font-extrabold text-2xl text-by-purple mt-4">${escapeHtml(s.bundlePrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
                         </div>
                     </div>
                 </section>
@@ -902,7 +995,6 @@
                 method: '-'
             });
 
-            // Kirim data otomatis ke Google Spreadsheet (jika SHEET_API_URL sudah diisi)
             kirimKeSpreadsheet({
                 action: 'tambah_siswa',
                 id: id,
@@ -943,7 +1035,7 @@
                             <button onclick="studentFilter='${f}'; renderView();" class="px-4 py-2 rounded-full text-xs font-extrabold transition-all ${studentFilter === f ? 'bg-by-teal text-white shadow-sm' : 'bg-by-cream text-by-navy hover:bg-amber-200/50'}">${f}</button>
                         `).join('')}
                     </div>
-                    <input type="text" value="${studentSearch}" oninput="studentSearch=this.value; renderView();" placeholder="Cari nama siswa..." class="px-4 py-2 text-xs font-semibold rounded-full border border-slate-200 outline-none focus:ring-2 focus:ring-by-teal/30">
+                    <input type="text" value="${escapeHtml(studentSearch)}" oninput="studentSearch=this.value; renderView();" placeholder="Cari nama siswa..." class="px-4 py-2 text-xs font-semibold rounded-full border border-slate-200 outline-none focus:ring-2 focus:ring-by-teal/30">
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-hidden">
@@ -962,18 +1054,18 @@
                             <tbody class="divide-y divide-amber-100/70">
                                 ${list.map(s => `
                                 <tr class="hover:bg-by-cream/40">
-                                    <td class="px-6 py-4 font-extrabold text-by-navy">${s.name}<p class="text-[11px] font-semibold text-slate-400">${s.id}</p></td>
+                                    <td class="px-6 py-4 font-extrabold text-by-navy">${escapeHtml(s.name)}<p class="text-[11px] font-semibold text-slate-400">${escapeHtml(s.id)}</p></td>
                                     <td class="px-6 py-4">
-                                        <span class="font-bold text-by-navy">${s.age} thn</span>
-                                        <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${s.level}</span>
+                                        <span class="font-bold text-by-navy">${escapeHtml(s.age)} thn</span>
+                                        <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${escapeHtml(s.level)}</span>
                                     </td>
                                     <td class="px-6 py-4">${getSubjectBadge(s.subject)}</td>
-                                    <td class="px-6 py-4 text-xs font-bold text-by-navy/80">${s.phone}</td>
+                                    <td class="px-6 py-4 text-xs font-bold text-by-navy/80">${escapeHtml(s.phone)}</td>
                                     <td class="px-6 py-4">
-                                        <button onclick="toggleStudentStatus('${s.id}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold ${s.status === 'Aktif' ? 'bg-by-teal-soft text-by-teal' : 'bg-slate-100 text-slate-500'}">${s.status}</button>
+                                        <button onclick="toggleStudentStatus('${s.id}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold ${s.status === 'Aktif' ? 'bg-by-teal-soft text-by-teal' : 'bg-slate-100 text-slate-500'}">${escapeHtml(s.status)}</button>
                                     </td>
                                     <td class="px-6 py-4 text-right">
-                                        <button onclick="deleteStudent('${s.id}', '${s.name}')" class="w-8 h-8 rounded-xl bg-by-coral-soft text-by-coral hover:bg-by-coral hover:text-white transition-colors"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                        <button onclick="deleteStudent('${s.id}', '${escapeHtml(s.name)}')" class="w-8 h-8 rounded-xl bg-by-coral-soft text-by-coral hover:bg-by-coral hover:text-white transition-colors"><i class="fa-solid fa-trash-can text-xs"></i></button>
                                     </td>
                                 </tr>`).join('')}
                             </tbody>
@@ -1028,8 +1120,8 @@
                         ${stu.map(s => `
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-by-cream/60 border border-amber-100">
                             <div>
-                                <p class="font-extrabold text-sm text-by-navy">${s.name}</p>
-                                <p class="text-[11px] font-bold text-by-navy/50">${s.age} thn • ${s.level}</p>
+                                <p class="font-extrabold text-sm text-by-navy">${escapeHtml(s.name)}</p>
+                                <p class="text-[11px] font-bold text-by-navy/50">${escapeHtml(s.age)} thn • ${escapeHtml(s.level)}</p>
                             </div>
                             <div class="flex gap-2">
                                 ${['Hadir', 'Izin', 'Alpha'].map((st, idx) => `
@@ -1051,11 +1143,11 @@
                         ${appData.attendanceLogs.map(l => `
                         <div class="p-4 rounded-2xl border border-amber-100 bg-by-cream/40">
                             <div class="flex items-center justify-between mb-2">
-                                <div class="flex items-center gap-2">${getSubjectBadge(l.subject)}<span class="text-xs font-extrabold text-by-navy">${l.date}</span></div>
+                                <div class="flex items-center gap-2">${getSubjectBadge(l.subject)}<span class="text-xs font-extrabold text-by-navy">${escapeHtml(l.date)}</span></div>
                                 <span class="text-xs font-extrabold text-by-teal">Hadir: ${l.records.filter(r => r.status === 'Hadir').length}/${l.records.length}</span>
                             </div>
                             <div class="flex flex-wrap gap-2">
-                                ${l.records.map(r => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-amber-100">${r.studentName}: <strong class="${r.status === 'Hadir' ? 'text-by-teal' : r.status === 'Izin' ? 'text-amber-600' : 'text-by-coral'}">${r.status}</strong></span>`).join('')}
+                                ${l.records.map(r => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-amber-100">${escapeHtml(r.studentName)}: <strong class="${r.status === 'Hadir' ? 'text-by-teal' : r.status === 'Izin' ? 'text-amber-600' : 'text-by-coral'}">${escapeHtml(r.status)}</strong></span>`).join('')}
                             </div>
                         </div>`).join('')}
                     </div>
@@ -1073,7 +1165,6 @@
             }));
             appData.attendanceLogs.unshift({ id: 'ATT-' + Date.now(), date: attDate, subject: attSubject, records });
 
-            // Kirim tiap baris absensi ke Google Spreadsheet (jika SHEET_API_URL sudah diisi)
             records.forEach(r => {
                 kirimKeSpreadsheet({
                     action: 'absensi',
@@ -1119,12 +1210,12 @@
                             <tbody class="divide-y divide-amber-100/70">
                                 ${list.map(p => `
                                 <tr class="hover:bg-by-cream/40">
-                                    <td class="px-6 py-4 font-mono text-xs font-bold text-slate-500">${p.id}</td>
-                                    <td class="px-6 py-4 font-extrabold text-by-navy">${p.studentName}</td>
+                                    <td class="px-6 py-4 font-mono text-xs font-bold text-slate-500">${escapeHtml(p.id)}</td>
+                                    <td class="px-6 py-4 font-extrabold text-by-navy">${escapeHtml(p.studentName)}</td>
                                     <td class="px-6 py-4">${getSubjectBadge(p.subject)}</td>
                                     <td class="px-6 py-4 font-extrabold text-by-navy">${formatRp(p.amount)}</td>
                                     <td class="px-6 py-4">
-                                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-coral-soft text-by-coral'}">${p.status}</span>
+                                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(p.status)}</span>
                                     </td>
                                     <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
                                         ${p.status !== 'Lunas' && currentRole === 'admin' ? `
@@ -1149,7 +1240,6 @@
             p.paidDate = '2026-12-22';
             p.method = 'Transfer Bank';
 
-            // Kirim status pembayaran SPP lunas ke Google Spreadsheet (jika SHEET_API_URL sudah diisi)
             kirimKeSpreadsheet({
                 action: 'bayar_spp',
                 noKuitansi: p.id,
@@ -1178,14 +1268,14 @@
                     </div>
                     <div class="text-right">
                         <span class="inline-block px-3 py-1 rounded-full bg-by-teal text-white text-xs font-extrabold">LUNAS</span>
-                        <p class="text-xs font-mono text-slate-500 mt-1.5">${p.id}</p>
+                        <p class="text-xs font-mono text-slate-500 mt-1.5">${escapeHtml(p.id)}</p>
                     </div>
                 </div>
                 <div class="space-y-3 text-sm mb-6">
-                    <div class="flex justify-between"><span class="text-slate-500">Nama Siswa</span><span class="font-extrabold text-by-navy">${p.studentName}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Periode</span><span class="font-bold text-by-navy">${p.month}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Mapel</span><span class="font-bold text-by-navy">${p.subject}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="font-bold text-by-navy">${p.paidDate}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Nama Siswa</span><span class="font-extrabold text-by-navy">${escapeHtml(p.studentName)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Periode</span><span class="font-bold text-by-navy">${escapeHtml(p.month)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Mapel</span><span class="font-bold text-by-navy">${escapeHtml(p.subject)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="font-bold text-by-navy">${escapeHtml(p.paidDate)}</span></div>
                 </div>
                 <div class="rounded-2xl bg-by-cream border border-amber-200 p-4 flex items-center justify-between">
                     <span class="font-extrabold text-by-navy">Total Pembayaran</span>
@@ -1253,11 +1343,11 @@
                         ${mats.map(m => `
                         <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
                             <div class="flex items-center justify-between mb-2">
-                                <h5 class="font-extrabold text-by-navy">${m.title}</h5>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${m.level}</span>
+                                <h5 class="font-extrabold text-by-navy">${escapeHtml(m.title)}</h5>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${escapeHtml(m.level)}</span>
                             </div>
-                            <p class="text-xs text-by-navy/70 mb-3">${m.desc}</p>
-                            ${m.link ? `<a href="${m.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-by-teal hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Buka Tautan</a>` : ''}
+                            <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(m.desc)}</p>
+                            ${m.link ? `<a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-by-teal hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Buka Tautan</a>` : ''}
                         </div>`).join('')}
                     </div>
 
@@ -1266,11 +1356,11 @@
                         ${tasks.map(t => `
                         <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
                             <div class="flex items-center justify-between gap-2 mb-1">
-                                <h5 class="font-extrabold text-by-navy">${t.title}</h5>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.status === 'Dikumpulkan' ? 'bg-by-teal-soft text-by-teal' : t.status === 'Menunggu Review' ? 'bg-by-yellow-soft text-amber-700' : 'bg-by-coral-soft text-by-coral'}">${t.status}</span>
+                                <h5 class="font-extrabold text-by-navy">${escapeHtml(t.title)}</h5>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.status === 'Dikumpulkan' ? 'bg-by-teal-soft text-by-teal' : t.status === 'Menunggu Review' ? 'bg-by-yellow-soft text-amber-700' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(t.status)}</span>
                             </div>
-                            <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${t.deadline}</p>
-                            <p class="text-xs text-by-navy/70 mb-3">${t.instruction}</p>
+                            <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(t.deadline)}</p>
+                            <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
                             ${currentRole === 'siswa' && t.status === 'Belum Dikumpulkan' ? `
                                 <button onclick="submitTask('${t.id}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors">Kumpulkan Tugas</button>
                             ` : ''}
@@ -1320,7 +1410,267 @@
         }
 
         // ============================================================
-        // 9. KONFIGURASI INTEGRASI GOOGLE SHEETS
+        // 9. MENU PENGATURAN TEKS (KHUSUS ADMIN)
+        // ============================================================
+        function renderSettingsView() {
+            const s = appData.settings;
+            return `
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-by-teal-soft text-by-teal text-[11px] font-extrabold uppercase mb-1">
+                            <i class="fa-solid fa-lock"></i> Khusus Admin
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl text-by-navy">Pengaturan Teks Website</h2>
+                        <p class="text-sm text-by-navy/60 font-semibold">Perubahan yang disimpan akan dikirim ke Google Sheets agar terlihat oleh pengunjung lain.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="syncSettingsFromSheet(true)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-by-cream text-by-navy border border-amber-200 text-xs font-extrabold shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate mr-1.5 text-by-teal"></i> Sinkronkan dari Sheets
+                        </button>
+                        <button type="button" onclick="resetSettingsDefault()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-by-cream text-by-navy border border-amber-200 text-xs font-extrabold shadow-sm">
+                            <i class="fa-solid fa-rotate-left mr-1.5 text-by-coral"></i> Teks Bawaan
+                        </button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleSaveSettings(event)" class="space-y-6">
+                    <!-- Bagian 1: 3 Kotak Program -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-amber-100 space-y-6">
+                        <div class="border-b border-amber-100 pb-3">
+                            <h3 class="font-display font-bold text-xl text-by-navy">1. Keterangan Kotak Program Belajar Yuuk!</h3>
+                            <p class="text-xs text-by-navy/60 font-semibold">Atur judul bagian program serta isi 3 kotak utama (English Class, Math Class, dan Paket Bundling).</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Label Kecil Atas</label>
+                                <input type="text" id="set-program-kicker" required value="${escapeHtml(s.programKicker)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-by-teal/30">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Judul Bagian</label>
+                                <input type="text" id="set-program-title" required value="${escapeHtml(s.programTitle)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-by-teal/30">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Deskripsi Bagian</label>
+                                <input type="text" id="set-program-desc" required value="${escapeHtml(s.programDesc)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-by-teal/30">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            <!-- Kotak 1: English -->
+                            <div class="p-5 rounded-2xl bg-by-teal-soft/45 border border-by-teal/25 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-by-teal text-white text-xs font-extrabold">Kotak 1: English</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Nama Badge Kelas</label>
+                                    <input type="text" id="set-eng-title" required value="${escapeHtml(s.engTitle)}" class="w-full px-3 py-2 text-sm bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                                ${[0, 1, 2, 3].map(idx => `
+                                <div>
+                                    <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Keterangan Poin ${idx + 1}</label>
+                                    <input type="text" id="set-eng-item-${idx}" required value="${escapeHtml(s.engItems[idx] || '')}" class="w-full px-3 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>`).join('')}
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Teks Harga / Bulan</label>
+                                    <input type="text" id="set-eng-price" required value="${escapeHtml(s.engPrice)}" class="w-full px-3 py-2 text-sm font-extrabold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Kotak 2: Math -->
+                            <div class="p-5 rounded-2xl bg-by-yellow-soft/60 border border-by-yellow/35 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-by-yellow text-by-navy text-xs font-extrabold">Kotak 2: Math</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Nama Badge Kelas</label>
+                                    <input type="text" id="set-math-title" required value="${escapeHtml(s.mathTitle)}" class="w-full px-3 py-2 text-sm bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                                ${[0, 1, 2, 3].map(idx => `
+                                <div>
+                                    <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Keterangan Poin ${idx + 1}</label>
+                                    <input type="text" id="set-math-item-${idx}" required value="${escapeHtml(s.mathItems[idx] || '')}" class="w-full px-3 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>`).join('')}
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Teks Harga / Bulan</label>
+                                    <input type="text" id="set-math-price" required value="${escapeHtml(s.mathPrice)}" class="w-full px-3 py-2 text-sm font-extrabold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Kotak 3: Bundling -->
+                            <div class="p-5 rounded-2xl bg-by-purple-soft/55 border border-by-purple/25 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-by-purple text-white text-xs font-extrabold">Kotak 3: Bundling</span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Judul Kotak</label>
+                                    <input type="text" id="set-bundle-title" required value="${escapeHtml(s.bundleTitle)}" class="w-full px-3 py-2 text-sm bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Usia Awal</label>
+                                        <input type="text" id="set-bundle-min" required value="${escapeHtml(s.bundleAgeMin)}" class="w-full px-2.5 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Usia Akhir</label>
+                                        <input type="text" id="set-bundle-max" required value="${escapeHtml(s.bundleAgeMax)}" class="w-full px-2.5 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Satuan</label>
+                                        <input type="text" id="set-bundle-unit" required value="${escapeHtml(s.bundleAgeUnit)}" class="w-full px-2.5 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Label Jenjang / Level</label>
+                                    <input type="text" id="set-bundle-badge" required value="${escapeHtml(s.bundleBadge)}" class="w-full px-3 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-by-navy/70 mb-1">Keterangan Promo / Hemat</label>
+                                    <textarea id="set-bundle-desc" required rows="2" class="w-full px-3 py-1.5 text-xs font-bold bg-white rounded-xl border border-slate-200 outline-none">${escapeHtml(s.bundleDesc)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold text-by-navy mb-1">Teks Harga / Bulan</label>
+                                    <input type="text" id="set-bundle-price" required value="${escapeHtml(s.bundlePrice)}" class="w-full px-3 py-2 text-sm font-extrabold bg-white rounded-xl border border-slate-200 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bagian 2: Hero & Kontak Footer -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-amber-100 space-y-5">
+                        <div class="border-b border-amber-100 pb-3">
+                            <h3 class="font-display font-bold text-xl text-by-navy">2. Teks Beranda Utama (Hero) & Kontak Footer</h3>
+                            <p class="text-xs text-by-navy/60 font-semibold">Sesuaikan slogan, ajakan pendaftaran, serta kontak WhatsApp, Instagram, dan alamat.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Badge Status Hero</label>
+                                <input type="text" id="set-hero-badge" required value="${escapeHtml(s.heroBadge)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Judul Awal</label>
+                                <input type="text" id="set-hero-l1" required value="${escapeHtml(s.heroTitleLine1)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Sorotan Coral</label>
+                                <input type="text" id="set-hero-coral" required value="${escapeHtml(s.heroTitleCoral)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Sorotan Teal</label>
+                                <input type="text" id="set-hero-teal" required value="${escapeHtml(s.heroTitleTeal)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-by-navy mb-1">Deskripsi Hero</label>
+                            <textarea id="set-hero-desc" required rows="2" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">${escapeHtml(s.heroDesc)}</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Tagline Footer</label>
+                                <input type="text" id="set-footer-tagline" required value="${escapeHtml(s.footerTagline)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Nomor WhatsApp</label>
+                                <input type="text" id="set-footer-wa" required value="${escapeHtml(s.footerWa)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Instagram</label>
+                                <input type="text" id="set-footer-ig" required value="${escapeHtml(s.footerIg)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Copyright Footer</label>
+                                <input type="text" id="set-footer-copy" required value="${escapeHtml(s.footerCopyright)}" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Deskripsi Footer</label>
+                                <textarea id="set-footer-desc" required rows="2" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">${escapeHtml(s.footerDesc)}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-by-navy mb-1">Alamat Lokasi</label>
+                                <textarea id="set-footer-addr" required rows="2" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 outline-none">${escapeHtml(s.footerAddress)}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" onclick="navigateTo('dashboard')" class="px-5 py-3 rounded-2xl text-sm font-extrabold text-by-navy/70 bg-white border border-amber-200 hover:bg-by-cream">Lihat Hasil di Beranda</button>
+                        <button type="submit" class="px-7 py-3 rounded-2xl text-sm font-extrabold text-white bg-by-teal hover:bg-by-navy shadow-md transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan & Publikasikan Teks
+                        </button>
+                    </div>
+                </form>
+            </div>`;
+        }
+
+        function handleSaveSettings(e) {
+            e.preventDefault();
+            appData.settings = normalizeSettings({
+                heroBadge: document.getElementById('set-hero-badge').value.trim(),
+                heroTitleLine1: document.getElementById('set-hero-l1').value.trim(),
+                heroTitleCoral: document.getElementById('set-hero-coral').value.trim(),
+                heroTitleTeal: document.getElementById('set-hero-teal').value.trim(),
+                heroDesc: document.getElementById('set-hero-desc').value.trim(),
+
+                programKicker: document.getElementById('set-program-kicker').value.trim(),
+                programTitle: document.getElementById('set-program-title').value.trim(),
+                programDesc: document.getElementById('set-program-desc').value.trim(),
+
+                engTitle: document.getElementById('set-eng-title').value.trim(),
+                engItems: [0, 1, 2, 3].map(idx => document.getElementById(`set-eng-item-${idx}`).value.trim()),
+                engPrice: document.getElementById('set-eng-price').value.trim(),
+
+                mathTitle: document.getElementById('set-math-title').value.trim(),
+                mathItems: [0, 1, 2, 3].map(idx => document.getElementById(`set-math-item-${idx}`).value.trim()),
+                mathPrice: document.getElementById('set-math-price').value.trim(),
+
+                bundleTitle: document.getElementById('set-bundle-title').value.trim(),
+                bundleAgeMin: document.getElementById('set-bundle-min').value.trim(),
+                bundleAgeMax: document.getElementById('set-bundle-max').value.trim(),
+                bundleAgeUnit: document.getElementById('set-bundle-unit').value.trim(),
+                bundleBadge: document.getElementById('set-bundle-badge').value.trim(),
+                bundleDesc: document.getElementById('set-bundle-desc').value.trim(),
+                bundlePrice: document.getElementById('set-bundle-price').value.trim(),
+
+                footerTagline: document.getElementById('set-footer-tagline').value.trim(),
+                footerDesc: document.getElementById('set-footer-desc').value.trim(),
+                footerWa: document.getElementById('set-footer-wa').value.trim(),
+                footerIg: document.getElementById('set-footer-ig').value.trim(),
+                footerAddress: document.getElementById('set-footer-addr').value.trim(),
+                footerCopyright: document.getElementById('set-footer-copy').value.trim()
+            });
+
+            saveData();
+            renderFooter();
+            kirimKeSpreadsheet({
+                action: 'simpan_pengaturan',
+                settings: appData.settings
+            });
+            showToast('Perubahan teks disimpan & dikirim ke Google Sheets!', 'success');
+        }
+
+        function resetSettingsDefault() {
+            openConfirm('Kembalikan Teks Bawaan?', 'Semua teks beranda, program, dan footer akan kembali ke teks awal.', () => {
+                appData.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+                saveData();
+                renderFooter();
+                kirimKeSpreadsheet({
+                    action: 'simpan_pengaturan',
+                    settings: appData.settings
+                });
+                showToast('Teks dikembalikan ke pengaturan bawaan.', 'info');
+                renderView();
+            });
+        }
+
+        // ============================================================
+        // 10. KONFIGURASI INTEGRASI GOOGLE SHEETS
         // ============================================================
         // URL Web App Google Apps Script Belajar Yuuk!
         const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwNdEYeddP9vla1hW3qwB2J5sdxhs4IqRggONyCcrj94UGw2r_7e0AwJqPvUhdc6kjf/exec";
@@ -1343,9 +1693,51 @@
             }
         }
 
+        async function syncSettingsFromSheet(notify = false) {
+            if (!SHEET_API_URL) return;
+            try {
+                const res = await fetch(`${SHEET_API_URL}?sheet=Pengaturan&_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const json = await res.json();
+                if (json && json.settings && typeof json.settings === 'object') {
+                    const normalized = normalizeSettings(json.settings);
+                    const prevJson = JSON.stringify(appData.settings);
+                    const nextJson = JSON.stringify(normalized);
+                    if (prevJson !== nextJson) {
+                        appData.settings = normalized;
+                        saveData();
+                        renderFooter();
+                        if (!isFormFocused()) {
+                            renderView();
+                        }
+                        if (notify) {
+                            showToast('Teks terbaru berhasil disinkronkan dari Google Sheets!', 'success');
+                        }
+                    } else if (notify) {
+                        showToast('Teks sudah paling baru.', 'info');
+                    }
+                } else if (notify) {
+                    showToast('Belum ada data pengaturan di Google Sheets.', 'info');
+                }
+            } catch (err) {
+                console.error("Gagal sinkronisasi pengaturan dari Sheets:", err);
+                if (notify) {
+                    showToast('Gagal mengambil data dari Google Sheets.', 'error');
+                }
+            }
+        }
+
         window.onload = function() {
+            renderFooter();
             updateActiveNav();
             renderView();
+            syncSettingsFromSheet(false);
+
+            setInterval(() => {
+                if (document.visibilityState === 'visible' && !isFormFocused()) {
+                    syncSettingsFromSheet(false);
+                }
+            }, 15000);
         };
     </script>
 </body>
