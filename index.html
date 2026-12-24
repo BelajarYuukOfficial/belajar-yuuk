@@ -202,7 +202,7 @@
                         </div>
                     </div>
 
-                    <button onclick="navigateTo('payments')" data-nav="payments" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
+                    <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5" style="display:none;">
                         Keuangan
                     </button>
 
@@ -216,7 +216,7 @@
                     <div id="auth-area-desktop" class="hidden sm:flex items-center gap-2"></div>
 
                     <!-- Prominent CTA Button -->
-                    <button onclick="openModal('modal-student')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
+                    <button onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
                         <i class="fa-solid fa-user-plus"></i> Daftar Sekarang
                     </button>
 
@@ -236,9 +236,9 @@
             <button onclick="navigateTo('students'); toggleMobileMenu();" id="nav-students-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pendaftaran & Data Siswa</button>
             <button onclick="navigateTo('attendance'); toggleMobileMenu();" id="nav-att-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Absensi Pembelajaran</button>
             <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Materi & Tugas</button>
-            <button onclick="navigateTo('payments'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Keuangan & SPP</button>
+            <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Keuangan & SPP</button>
             <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pengaturan Teks (Admin)</button>
-            <button onclick="openModal('modal-student'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
+            <button onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
                 <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Sekarang
             </button>
         </div>
@@ -259,7 +259,7 @@
     </footer>
 
     <!-- ============================================================
-         4. MODALS (LOGIN, DAFTAR SISWA, KUITANSI SPP, KONFIRMASI)
+         4. MODALS (LOGIN, KUITANSI SPP, KONFIRMASI)
          ============================================================ -->
     <!-- Modal: Login Akun -->
     <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
@@ -290,71 +290,6 @@
                 </button>
             </form>
         </div>
-    </div>
-
-    <!-- Modal: Daftar Siswa Baru -->
-<form onsubmit="handleSaveStudent(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">Nama Lengkap Siswa *</label>
-                        <input type="text" id="stu-name" required placeholder="Contoh: Nadia Azzahra" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">Usia (6–15 Tahun) *</label>
-                        <input type="number" id="stu-age" required min="6" max="15" value="10" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">Jenjang / Level *</label>
-                        <select id="stu-level" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
-                            <option value="Beginner">Beginner</option>
-                            <option value="Intermediate">Intermediate</option>
-                            <option value="Advanced">Advanced</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">Pilihan Mapel *</label>
-                        <select id="stu-subject" onchange="updateFeePreview()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
-                            <option value="English">English (Rp 250.000)</option>
-                            <option value="Math">Math (Rp 250.000)</option>
-                            <option value="Keduanya" selected>Keduanya / Bundling (Rp 450.000)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">No. WA Orang Tua *</label>
-                        <input type="tel" id="stu-phone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-by-navy mb-1">Biaya SPP / Bulan</label>
-                        <div id="stu-fee-preview" class="w-full px-3.5 py-2.5 text-sm font-extrabold text-by-teal bg-by-teal-soft rounded-xl border border-by-teal/20">
-                            Rp 450.000
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Buat Akun Login Orangtua/Siswa -->
-                <div class="pt-3 border-t border-dashed border-amber-200">
-                    <p class="text-xs font-extrabold text-by-teal mb-2.5"><i class="fa-solid fa-user-lock mr-1"></i> Buat Akun Login (Bebas Ditentukan Sendiri)</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-by-navy mb-1">Username *</label>
-                            <input type="text" id="stu-username" required placeholder="Contoh: ortu_nadia" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-by-navy mb-1">Password *</label>
-                            <input type="password" id="stu-password" required placeholder="Buat password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-                        </div>
-                    </div>
-                    <p id="stu-error" class="text-xs font-bold text-by-coral mt-2 hidden"></p>
-                </div>
-
-                <div class="pt-3 flex justify-end gap-2.5 border-t border-slate-100">
-                    <button type="button" onclick="closeModal('modal-student')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-by-navy/60 hover:bg-slate-100">Batal</button>
-                    <button type="submit" id="stu-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-500 transition-colors shadow-sm">
-                        <i class="fa-solid fa-check mr-1"></i> Daftar & Aktifkan Akun
-                    </button>
-                </div>
-            </form>
-</div>
     </div>
 
     <!-- Modal: Printable Kuitansi SPP -->
@@ -622,10 +557,16 @@
                 if (errEl) errEl.classList.add('hidden');
             }
             const m = document.getElementById(id);
+            if (!m) return;
             m.classList.remove('hidden');
             m.classList.add('flex');
         }
-        function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
 
         function openConfirm(title, msg, onYes) {
             document.getElementById('confirm-title').textContent = title;
@@ -641,6 +582,7 @@
             const s = appData.settings;
             const el = document.getElementById('footer-dynamic');
             if (!el) return;
+            const showPaymentsFooter = currentRole === 'admin' || currentRole === 'orangtua';
             el.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
                     <div>
@@ -659,9 +601,9 @@
                         <h4 class="font-display font-bold text-lg text-white mb-4">Tautan Cepat</h4>
                         <ul class="space-y-2.5 text-sm text-white/80 font-semibold">
                             <li><button onclick="navigateTo('dashboard')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Beranda & Dashboard</button></li>
-                            <li><button onclick="navigateTo('students')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pendaftaran Siswa Baru</button></li>
+                            <li><button onclick="navigateTo('register')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pendaftaran Siswa Baru</button></li>
                             <li><button onclick="navigateTo('materials')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Materi & Tugas</button></li>
-                            <li><button onclick="navigateTo('payments')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pembayaran SPP</button></li>
+                            ${showPaymentsFooter ? `<li><button onclick="navigateTo('payments')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pembayaran SPP</button></li>` : ''}
                         </ul>
                     </div>
 
@@ -695,6 +637,7 @@
             } else {
                 localStorage.removeItem(SESSION_KEY);
             }
+            renderFooter();
             applyRoleUI();
         }
 
@@ -737,24 +680,30 @@
 
             const showStudents = isAdmin;
             const showAtt = isAdmin || isGuru;
+            const showPayments = isAdmin || role === 'orangtua';
             const showSettings = isAdmin;
 
             const elStuD = document.getElementById('nav-students-desktop');
             const elAttDrop = document.getElementById('nav-att-drop');
+            const elPayD = document.getElementById('nav-payments-desktop');
             const elSetD = document.getElementById('nav-settings-desktop');
             const elStuM = document.getElementById('nav-students-mobile');
             const elAttM = document.getElementById('nav-att-mobile');
+            const elPayM = document.getElementById('nav-payments-mobile');
             const elSetM = document.getElementById('nav-settings-mobile');
 
             if (elStuD) elStuD.style.display = showStudents ? 'flex' : 'none';
             if (elAttDrop) elAttDrop.style.display = showAtt ? 'flex' : 'none';
+            if (elPayD) elPayD.style.display = showPayments ? 'flex' : 'none';
             if (elSetD) elSetD.style.display = showSettings ? 'flex' : 'none';
             if (elStuM) elStuM.style.display = showStudents ? 'block' : 'none';
             if (elAttM) elAttM.style.display = showAtt ? 'block' : 'none';
+            if (elPayM) elPayM.style.display = showPayments ? 'block' : 'none';
             if (elSetM) elSetM.style.display = showSettings ? 'block' : 'none';
 
             if ((currentTab === 'students' && !showStudents) ||
                 (currentTab === 'attendance' && !showAtt) ||
+                (currentTab === 'payments' && !showPayments) ||
                 (currentTab === 'settings' && !showSettings)) {
                 currentTab = 'dashboard';
             }
@@ -834,6 +783,10 @@
                 showToast('Menu Absensi khusus untuk Admin atau Guru.', 'info');
                 return;
             }
+            if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'orangtua')) {
+                showToast('Silakan masuk sebagai Admin atau Orangtua untuk mengakses menu Keuangan.', 'info');
+                return;
+            }
             currentTab = tab;
             updateActiveNav();
             renderView();
@@ -865,6 +818,8 @@
             if (currentTab === 'dashboard') {
                 main.innerHTML = `<div class="animate-view">${renderDashboard()}</div>`;
                 setTimeout(initCharts, 50);
+            } else if (currentTab === 'register') {
+                main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderRegisterView()}</div>`;
             } else if (currentTab === 'students') {
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderStudentsView()}</div>`;
             } else if (currentTab === 'attendance') {
@@ -909,7 +864,7 @@
                                 ${escapeHtml(s.heroDesc)}
                             </p>
                             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                                <button onclick="openModal('modal-student')" class="px-7 py-3.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-lg shadow-by-coral/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                                <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-lg shadow-by-coral/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
                                     <i class="fa-solid fa-user-plus"></i> Daftar Siswa Baru
                                 </button>
                                 <button onclick="scrollToSection('section-program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-cream text-by-navy border-2 border-by-navy/15 text-sm font-extrabold shadow-sm transition-all flex items-center gap-2">
@@ -967,6 +922,7 @@
                             <div class="h-full bg-by-yellow rounded-full" style="width:${attRatio}%"></div>
                         </div>
                     </div>
+                    ${currentRole === 'admin' ? `
                     <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple hover:shadow-card-hover hover:-translate-y-1 transition-all">
                         <div class="flex items-start justify-between">
                             <div>
@@ -976,7 +932,17 @@
                             <div class="w-12 h-12 rounded-2xl bg-by-purple-soft text-by-purple flex items-center justify-center text-xl"><i class="fa-solid fa-wallet"></i></div>
                         </div>
                         <p class="text-xs font-bold text-by-navy/60 mt-3">Periode Desember 2026</p>
-                    </div>
+                    </div>` : `
+                    <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple hover:shadow-card-hover hover:-translate-y-1 transition-all">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-extrabold text-by-navy/50 uppercase">Program Belajar</p>
+                                <h3 class="font-display font-extrabold text-2xl text-by-purple mt-1.5">2 Kelas</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-by-purple-soft text-by-purple flex items-center justify-center text-xl"><i class="fa-solid fa-book-open"></i></div>
+                        </div>
+                        <p class="text-xs font-bold text-by-navy/60 mt-3">English & Math</p>
+                    </div>`}
                     <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-coral hover:shadow-card-hover hover:-translate-y-1 transition-all">
                         <div class="flex items-start justify-between">
                             <div>
@@ -1107,14 +1073,102 @@
         }
 
         // ============================================================
-        // 5. PENDAFTARAN & DATA SISWA
+        // 5. HALAMAN KHUSUS PENDAFTARAN & DATA SISWA
         // ============================================================
+        function renderRegisterView() {
+            return `
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-by-coral-soft text-by-coral text-xs font-extrabold uppercase mb-1">
+                            <i class="fa-solid fa-user-plus"></i> Pendaftaran Mandiri
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl text-by-navy">Formulir Pendaftaran Siswa Baru</h2>
+                        <p class="text-sm text-by-navy/60 font-semibold">Lengkapi data siswa dan buat username serta password sendiri untuk langsung aktif.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-by-navy border border-amber-200 hover:bg-by-cream self-start">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-hidden">
+                    <div class="px-6 py-5 bg-by-navy text-white">
+                        <h3 class="font-display font-bold text-xl flex items-center gap-2">
+                            <i class="fa-solid fa-user-graduate text-by-yellow"></i> Data Siswa & Akun Orangtua
+                        </h3>
+                        <p class="text-xs text-white/80">Akun langsung aktif setelah pendaftaran (tanpa perlu upload bukti SPP di awal).</p>
+                    </div>
+                    <form onsubmit="handleSaveStudent(event)" class="p-6 sm:p-8 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">Nama Lengkap Siswa *</label>
+                                <input type="text" id="stu-name" required placeholder="Contoh: Nadia Azzahra" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">Usia (6–15 Tahun) *</label>
+                                <input type="number" id="stu-age" required min="6" max="15" value="10" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">Jenjang / Level *</label>
+                                <select id="stu-level" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">Pilihan Mapel *</label>
+                                <select id="stu-subject" onchange="updateFeePreview()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
+                                    <option value="English">English (Rp 250.000)</option>
+                                    <option value="Math">Math (Rp 250.000)</option>
+                                    <option value="Keduanya" selected>Keduanya / Bundling (Rp 450.000)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">No. WA Orang Tua *</label>
+                                <input type="tel" id="stu-phone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-by-navy mb-1">Biaya SPP / Bulan</label>
+                                <div id="stu-fee-preview" class="w-full px-3.5 py-2.5 text-sm font-extrabold text-by-teal bg-by-teal-soft rounded-xl border border-by-teal/20">
+                                    Rp 450.000
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buat Akun Login Orangtua/Siswa -->
+                        <div class="pt-4 border-t border-dashed border-amber-200">
+                            <p class="text-xs font-extrabold text-by-teal mb-3"><i class="fa-solid fa-user-lock mr-1"></i> Buat Akun Login (Bebas Ditentukan Sendiri)</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-by-navy mb-1">Username *</label>
+                                    <input type="text" id="stu-username" required placeholder="Contoh: ortu_nadia" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-by-navy mb-1">Password *</label>
+                                    <input type="password" id="stu-password" required placeholder="Buat password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                                </div>
+                            </div>
+                            <p id="stu-error" class="text-xs font-bold text-by-coral mt-2 hidden"></p>
+                        </div>
+
+                        <div class="pt-4 flex justify-end gap-2.5 border-t border-slate-100">
+                            <button type="button" onclick="navigateTo('dashboard')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-by-navy/60 hover:bg-slate-100">Batal</button>
+                            <button type="submit" id="stu-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-500 transition-colors shadow-sm">
+                                <i class="fa-solid fa-check mr-1"></i> Daftar & Aktifkan Akun
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>`;
+        }
+
         function updateFeePreview() {
             const s = document.getElementById('stu-subject').value;
             document.getElementById('stu-fee-preview').textContent = formatRp(PRICES[s]);
         }
 
-async function handleSaveStudent(e) {
+        async function handleSaveStudent(e) {
             e.preventDefault();
             const name = document.getElementById('stu-name').value.trim();
             const age = Number(document.getElementById('stu-age').value);
@@ -1171,16 +1225,16 @@ async function handleSaveStudent(e) {
                 });
                 saveData();
 
-                closeModal('modal-student');
                 e.target.reset();
                 updateFeePreview();
 
                 if (currentRole === 'guest' && json.user) {
                     saveSession(json.user);
+                    navigateTo('dashboard');
                     showToast(`Pendaftaran berhasil! Akun "${username}" aktif & Anda sudah masuk.`, 'success');
                 } else {
+                    navigateTo('students');
                     showToast(`Siswa "${name}" terdaftar & akun "${username}" aktif di tab User!`, 'success');
-                    renderView();
                 }
             } catch (err) {
                 errEl.textContent = 'Tidak dapat terhubung ke server. Coba lagi.';
@@ -1190,6 +1244,7 @@ async function handleSaveStudent(e) {
                 btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Daftar & Aktifkan Akun';
             }
         }
+
         function renderStudentsView() {
             const list = appData.students.filter(s => {
                 const mF = studentFilter === 'Semua' || s.subject === studentFilter;
@@ -1204,7 +1259,7 @@ async function handleSaveStudent(e) {
                         <h2 class="font-display font-extrabold text-3xl text-by-navy">Pendaftaran & Data Siswa</h2>
                         <p class="text-sm text-by-navy/60 font-semibold">Kelola seluruh siswa terdaftar English & Math Belajar Yuuk!</p>
                     </div>
-                    <button onclick="openModal('modal-student')" class="px-6 py-3 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-md transition-colors self-start">+ Daftar Siswa Baru</button>
+                    <button onclick="navigateTo('register')" class="px-6 py-3 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-md transition-colors self-start">+ Daftar Siswa Baru</button>
                 </div>
 
                 <div class="bg-white rounded-3xl p-5 shadow-soft border border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
