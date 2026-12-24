@@ -335,20 +335,68 @@
         const STORAGE_KEY = 'belajar_yuuk_official_v3';
         const SESSION_KEY = 'belajar_yuuk_session_v1';
         const PRICES = { English: 250000, Math: 250000, Keduanya: 450000 };
-function parseRupiahNumber(text, fallback) {
-    const digits = String(text ?? '').replace(/[^\d]/g, '');
-    const num = Number(digits);
-    return num > 0 ? num : fallback;
-}
+        const MONTH_NAMES_ID = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
 
-function getDynamicPrices() {
-    const s = appData.settings || DEFAULT_SETTINGS;
-    return {
-        English: parseRupiahNumber(s.engPrice, PRICES.English),
-        Math: parseRupiahNumber(s.mathPrice, PRICES.Math),
-        Keduanya: parseRupiahNumber(s.bundlePrice, PRICES.Keduanya)
-    };
-}
+        function parseRupiahNumber(text, fallback) {
+            const digits = String(text ?? '').replace(/[^\d]/g, '');
+            const num = Number(digits);
+            return num > 0 ? num : fallback;
+        }
+
+        function getDynamicPrices() {
+            const s = appData.settings || DEFAULT_SETTINGS;
+            return {
+                English: parseRupiahNumber(s.engPrice, PRICES.English),
+                Math: parseRupiahNumber(s.mathPrice, PRICES.Math),
+                Keduanya: parseRupiahNumber(s.bundlePrice, PRICES.Keduanya)
+            };
+        }
+
+        function getMonthOptions(nowDate = new Date()) {
+            const yr = nowDate.getFullYear();
+            const opts = [];
+            for (let m = 0; m < 12; m++) {
+                opts.push(`${MONTH_NAMES_ID[m]} ${yr}`);
+            }
+            if (nowDate.getMonth() >= 10) {
+                for (let m = 0; m < 3; m++) {
+                    opts.push(`${MONTH_NAMES_ID[m]} ${yr + 1}`);
+                }
+            }
+            return opts;
+        }
+
+        function getDefaultCurrentMonthLabel(nowDate = new Date()) {
+            return `${MONTH_NAMES_ID[nowDate.getMonth()]} ${nowDate.getFullYear()}`;
+        }
+
+        function getCycleKeyForDate(d = new Date()) {
+            const yr = d.getFullYear();
+            const mo = String(d.getMonth() + 1).padStart(2, '0');
+            return `${yr}-${mo}`;
+        }
+
+        function isBillingCycleTriggerDate(d = new Date()) {
+            const day = d.getDate();
+            const month = d.getMonth(); // 0-indexed (1 = Februari)
+            const year = d.getFullYear();
+            if (month === 1) {
+                const lastDayOfFeb = new Date(year, 2, 0).getDate();
+                return day >= lastDayOfFeb;
+            }
+            return day >= 30;
+        }
+
+        function formatTodayDateStr(d = new Date()) {
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
         const DEFAULT_SETTINGS = {
             heroBadge: 'Pendaftaran Siswa Baru Dibuka',
             heroTitleLine1: 'Learning is',
@@ -405,12 +453,12 @@ function getDynamicPrices() {
                 { id: 'BY-006', name: 'Raka Mahendra', age: 13, level: 'Advanced', subject: 'Math', phone: '0819-4433-2211', status: 'Aktif', joinDate: '2026-12-15' }
             ],
             payments: [
-                { id: 'INV-2612-001', studentId: 'BY-001', studentName: 'Alya Putri Ramadhani', subject: 'Keduanya', month: 'Desember 2026', amount: 450000, status: 'Lunas', paidDate: '2026-12-05', method: 'Transfer BCA' },
-                { id: 'INV-2612-002', studentId: 'BY-002', studentName: 'Bima Sakti Pratama', subject: 'Math', month: 'Desember 2026', amount: 250000, status: 'Lunas', paidDate: '2026-12-07', method: 'QRIS' },
-                { id: 'INV-2612-003', studentId: 'BY-003', studentName: 'Citra Dewi Lestari', subject: 'English', month: 'Desember 2026', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-' },
-                { id: 'INV-2612-004', studentId: 'BY-004', studentName: 'Dimas Aditya Nugroho', subject: 'Keduanya', month: 'Desember 2026', amount: 450000, status: 'Lunas', paidDate: '2026-12-10', method: 'Transfer Mandiri' },
-                { id: 'INV-2612-005', studentId: 'BY-005', studentName: 'Nayla Khairunnisa', subject: 'English', month: 'Desember 2026', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-' },
-                { id: 'INV-2612-006', studentId: 'BY-006', studentName: 'Raka Mahendra', subject: 'Math', month: 'Desember 2026', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-' }
+                { id: 'INV-2612-001', studentId: 'BY-001', studentName: 'Alya Putri Ramadhani', subject: 'Keduanya', month: 'Desember 2026', cycleKey: '2026-12', amount: 450000, status: 'Lunas', paidDate: '2026-12-05', method: 'Transfer BCA', receiptName: '' },
+                { id: 'INV-2612-002', studentId: 'BY-002', studentName: 'Bima Sakti Pratama', subject: 'Math', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Lunas', paidDate: '2026-12-07', method: 'QRIS', receiptName: '' },
+                { id: 'INV-2612-003', studentId: 'BY-003', studentName: 'Citra Dewi Lestari', subject: 'English', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' },
+                { id: 'INV-2612-004', studentId: 'BY-004', studentName: 'Dimas Aditya Nugroho', subject: 'Keduanya', month: 'Desember 2026', cycleKey: '2026-12', amount: 450000, status: 'Lunas', paidDate: '2026-12-10', method: 'Transfer Mandiri', receiptName: '' },
+                { id: 'INV-2612-005', studentId: 'BY-005', studentName: 'Nayla Khairunnisa', subject: 'English', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' },
+                { id: 'INV-2612-006', studentId: 'BY-006', studentName: 'Raka Mahendra', subject: 'Math', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' }
             ],
             attendanceLogs: [
                 {
@@ -467,13 +515,13 @@ function getDynamicPrices() {
         }
 
         let appData = loadData();
-        let currentUser = loadSession(); // null (guest) atau { username, role, nama, student_id }
+        let currentUser = loadSession();
         let currentRole = currentUser ? currentUser.role : 'guest';
         let currentTab = 'dashboard';
         let studentFilter = 'Semua';
         let studentSearch = '';
         let materialTab = 'English';
-        let attDate = '2026-12-22';
+        let attDate = formatTodayDateStr(new Date());
         let attSubject = 'English';
         let chartTrend = null;
         let chartPkg = null;
@@ -488,6 +536,8 @@ function getDynamicPrices() {
                 }
                 const parsed = JSON.parse(raw);
                 parsed.settings = normalizeSettings(parsed.settings);
+                if (!Array.isArray(parsed.payments)) parsed.payments = [...DEFAULT_DATA.payments];
+                if (!Array.isArray(parsed.students)) parsed.students = [...DEFAULT_DATA.students];
                 return parsed;
             } catch (e) {
                 return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -496,6 +546,60 @@ function getDynamicPrices() {
 
         function saveData() {
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+        }
+
+        function ensureMonthlyInvoices(nowDate = new Date(), syncNewToSheet = true) {
+            if (!isBillingCycleTriggerDate(nowDate)) return false;
+
+            const cycleKey = getCycleKeyForDate(nowDate);
+            const defaultMonthLabel = getDefaultCurrentMonthLabel(nowDate);
+            const prices = getDynamicPrices();
+            let addedCount = 0;
+
+            const activeStudents = appData.students.filter(st => st.status === 'Aktif');
+            activeStudents.forEach((st, idx) => {
+                const alreadyExists = appData.payments.some(p =>
+                    String(p.studentId) === String(st.id) &&
+                    (p.cycleKey === cycleKey || String(p.id).includes(`-${cycleKey.replace('-', '')}-`))
+                );
+                if (!alreadyExists) {
+                    const invId = `INV-${cycleKey.replace('-', '')}-${String(appData.payments.length + idx + 1).padStart(3, '0')}`;
+                    const amt = prices[st.subject] || prices.Keduanya;
+                    const newInv = {
+                        id: invId,
+                        studentId: st.id,
+                        studentName: st.name,
+                        subject: st.subject || 'Keduanya',
+                        month: defaultMonthLabel,
+                        cycleKey: cycleKey,
+                        amount: amt,
+                        status: 'Belum Lunas',
+                        paidDate: null,
+                        method: '-',
+                        receiptName: ''
+                    };
+                    appData.payments.unshift(newInv);
+                    addedCount++;
+
+                    if (syncNewToSheet) {
+                        kirimKeSpreadsheet({
+                            action: 'buat_tagihan',
+                            invoiceId: invId,
+                            tanggal: formatTodayDateStr(nowDate),
+                            id: st.id,
+                            nama: st.name,
+                            bulan: defaultMonthLabel,
+                            nominal: amt,
+                            status: 'Belum Lunas'
+                        });
+                    }
+                }
+            });
+
+            if (addedCount > 0) {
+                saveData();
+            }
+            return addedCount > 0;
         }
 
         function resetDemoData() {
@@ -800,6 +904,10 @@ function getDynamicPrices() {
                 showToast('Silakan masuk sebagai Admin atau Orangtua untuk mengakses menu Keuangan.', 'info');
                 return;
             }
+            if (tab === 'payments') {
+                ensureMonthlyInvoices(new Date(), true);
+                syncPaymentsFromSheet(false);
+            }
             currentTab = tab;
             updateActiveNav();
             renderView();
@@ -833,6 +941,7 @@ function getDynamicPrices() {
                 setTimeout(initCharts, 50);
             } else if (currentTab === 'register') {
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderRegisterView()}</div>`;
+                updateFeePreview();
             } else if (currentTab === 'students') {
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderStudentsView()}</div>`;
             } else if (currentTab === 'attendance') {
@@ -853,7 +962,7 @@ function getDynamicPrices() {
             const s = appData.settings;
             const activeStu = appData.students.filter(st => st.status === 'Aktif').length;
             const attRatio = getAttendanceRatio();
-            const sppLunas = appData.payments.filter(p => p.status === 'Lunas').reduce((a, b) => a + b.amount, 0);
+            const sppLunas = appData.payments.filter(p => p.status === 'Lunas').reduce((a, b) => a + Number(b.amount || 0), 0);
             const reviewTasks = appData.assignments.filter(t => t.status === 'Menunggu Review').length;
 
             return `
@@ -939,12 +1048,12 @@ function getDynamicPrices() {
                     <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple hover:shadow-card-hover hover:-translate-y-1 transition-all">
                         <div class="flex items-start justify-between">
                             <div>
-                                <p class="text-xs font-extrabold text-by-navy/50 uppercase">SPP Lunas Bulan Ini</p>
+                                <p class="text-xs font-extrabold text-by-navy/50 uppercase">SPP Lunas</p>
                                 <h3 class="font-display font-extrabold text-2xl text-by-teal mt-1.5">${formatRp(sppLunas)}</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-by-purple-soft text-by-purple flex items-center justify-center text-xl"><i class="fa-solid fa-wallet"></i></div>
                         </div>
-                        <p class="text-xs font-bold text-by-navy/60 mt-3">Periode Desember 2026</p>
+                        <p class="text-xs font-bold text-by-navy/60 mt-3">Total terverifikasi Lunas</p>
                     </div>` : `
                     <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple hover:shadow-card-hover hover:-translate-y-1 transition-all">
                         <div class="flex items-start justify-between">
@@ -1027,7 +1136,7 @@ function getDynamicPrices() {
                         <div class="text-center p-4">
                             <div class="w-14 h-14 rounded-2xl bg-by-purple text-white font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-3 shadow-md">3</div>
                             <h4 class="font-display font-bold text-lg text-by-navy">Pembayaran SPP</h4>
-                            <p class="text-xs text-by-navy/70 mt-1 font-semibold">Tagihan otomatis terbit & cetak kuitansi resmi.</p>
+                            <p class="text-xs text-by-navy/70 mt-1 font-semibold">Pilih bulan, upload resi transfer & cetak kuitansi resmi.</p>
                         </div>
                         <div class="text-center p-4">
                             <div class="w-14 h-14 rounded-2xl bg-by-coral text-white font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-3 shadow-md">4</div>
@@ -1088,8 +1197,8 @@ function getDynamicPrices() {
         // ============================================================
         // 5. HALAMAN KHUSUS PENDAFTARAN & DATA SISWA
         // ============================================================
-      function renderRegisterView() {
-    const prices = getDynamicPrices();
+        function renderRegisterView() {
+            const prices = getDynamicPrices();
             return `
             <div class="max-w-3xl mx-auto">
                 <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1133,9 +1242,9 @@ function getDynamicPrices() {
                             <div>
                                 <label class="block text-xs font-bold text-by-navy mb-1">Pilihan Mapel *</label>
                                 <select id="stu-subject" onchange="updateFeePreview()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
-<option value="English">English (${formatRp(prices.English)})</option>
-<option value="Math">Math (${formatRp(prices.Math)})</option>
-<option value="Keduanya" selected>Keduanya / Bundling (${formatRp(prices.Keduanya)})</option>
+                                    <option value="English">English (${formatRp(prices.English)})</option>
+                                    <option value="Math">Math (${formatRp(prices.Math)})</option>
+                                    <option value="Keduanya" selected>Keduanya / Bundling (${formatRp(prices.Keduanya)})</option>
                                 </select>
                             </div>
                             <div>
@@ -1145,7 +1254,7 @@ function getDynamicPrices() {
                             <div>
                                 <label class="block text-xs font-bold text-by-navy mb-1">Biaya SPP / Bulan</label>
                                 <div id="stu-fee-preview" class="w-full px-3.5 py-2.5 text-sm font-extrabold text-by-teal bg-by-teal-soft rounded-xl border border-by-teal/20">
-${formatRp(prices.Keduanya)}
+                                    ${formatRp(prices.Keduanya)}
                                 </div>
                             </div>
                         </div>
@@ -1178,11 +1287,12 @@ ${formatRp(prices.Keduanya)}
         }
 
         function updateFeePreview() {
-function updateFeePreview() {
-    const prices = getDynamicPrices();
-    const s = document.getElementById('stu-subject').value;
-    document.getElementById('stu-fee-preview').textContent = formatRp(prices[s]);
-}
+            const prices = getDynamicPrices();
+            const subjEl = document.getElementById('stu-subject');
+            const prevEl = document.getElementById('stu-fee-preview');
+            if (!subjEl || !prevEl) return;
+            const s = subjEl.value;
+            prevEl.textContent = formatRp(prices[s] ?? prices.Keduanya);
         }
 
         async function handleSaveStudent(e) {
@@ -1196,9 +1306,13 @@ function updateFeePreview() {
             const password = document.getElementById('stu-password').value;
             const errEl = document.getElementById('stu-error');
             const btn = document.getElementById('stu-submit-btn');
-  const prices = getDynamicPrices();
-const nominal = prices[subject];
+            const prices = getDynamicPrices();
+            const nominal = prices[subject] ?? prices.Keduanya;
             const id = 'BY-' + String(appData.students.length + 1).padStart(3, '0');
+            const now = new Date();
+            const invId = 'INV-' + Date.now();
+            const currentMonthLabel = getDefaultCurrentMonthLabel(now);
+            const cycleKey = getCycleKeyForDate(now);
 
             errEl.classList.add('hidden');
             btn.disabled = true;
@@ -1216,6 +1330,8 @@ const nominal = prices[subject];
                         program: subject,
                         wa: phone,
                         nominal: nominal,
+                        invoiceId: invId,
+                        bulan: currentMonthLabel,
                         username: username,
                         password: password
                     })
@@ -1228,17 +1344,19 @@ const nominal = prices[subject];
                     return;
                 }
 
-                appData.students.unshift({ id, name, age, level, subject, phone, status: 'Aktif', joinDate: '2026-12-22' });
+                appData.students.unshift({ id, name, age, level, subject, phone, status: 'Aktif', joinDate: formatTodayDateStr(now) });
                 appData.payments.unshift({
-                    id: 'INV-2612-' + String(appData.payments.length + 1).padStart(3, '0'),
+                    id: json.invoiceId || invId,
                     studentId: id,
                     studentName: name,
                     subject,
-                    month: 'Desember 2026',
+                    month: currentMonthLabel,
+                    cycleKey: cycleKey,
                     amount: nominal,
                     status: 'Belum Lunas',
                     paidDate: null,
-                    method: '-'
+                    method: '-',
+                    receiptName: ''
                 });
                 saveData();
 
@@ -1433,19 +1551,33 @@ const nominal = prices[subject];
         }
 
         // ============================================================
-        // 7. PEMBAYARAN SPP & KUITANSI
+        // 7. PEMBAYARAN SPP, PILIH BULAN, UPLOAD RESI & KUITANSI
         // ============================================================
         function renderPaymentsView() {
             let list = appData.payments;
             if (currentRole === 'orangtua') {
                 const targetId = currentUser && currentUser.student_id ? currentUser.student_id : 'BY-001';
-                list = appData.payments.filter(p => p.studentId === targetId);
+                const targetName = currentUser && currentUser.nama ? currentUser.nama.replace(/^Orangtua\s+/i, '').trim().toLowerCase() : '';
+                list = appData.payments.filter(p =>
+                    String(p.studentId) === String(targetId) ||
+                    (targetName && String(p.studentName || '').trim().toLowerCase() === targetName)
+                );
             }
+
+            const now = new Date();
+            const defaultMonth = getDefaultCurrentMonthLabel(now);
+            const monthOptions = getMonthOptions(now);
+
             return `
             <div class="space-y-6">
-                <div>
-                    <h2 class="font-display font-extrabold text-3xl text-by-navy">Keuangan & Pembayaran SPP</h2>
-                    <p class="text-sm text-by-navy/60 font-semibold">Verifikasi pembayaran SPP dan cetak kuitansi resmi Belajar Yuuk!</p>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-3xl text-by-navy">Keuangan & Pembayaran SPP</h2>
+                        <p class="text-sm text-by-navy/60 font-semibold">Pilih bulan pembayaran, upload resi transfer pada invoice yang belum lunas, dan cetak kuitansi resmi. Riwayat invoice lama tetap tersimpan.</p>
+                    </div>
+                    <button type="button" onclick="ensureMonthlyInvoices(new Date(), true); syncPaymentsFromSheet(true);" class="px-4 py-2.5 rounded-xl bg-white hover:bg-by-cream text-by-navy border border-amber-200 text-xs font-extrabold shadow-sm self-start">
+                        <i class="fa-solid fa-arrows-rotate mr-1.5 text-by-teal"></i> Sinkronkan Keuangan
+                    </button>
                 </div>
 
                 <div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-hidden">
@@ -1453,33 +1585,58 @@ const nominal = prices[subject];
                         <table class="w-full text-left text-sm">
                             <thead class="bg-by-cream text-by-navy/70 text-[11px] uppercase font-extrabold">
                                 <tr>
-                                    <th class="px-6 py-4">No. Invoice</th>
-                                    <th class="px-6 py-4">Nama Siswa</th>
-                                    <th class="px-6 py-4">Mapel</th>
-                                    <th class="px-6 py-4">Nominal</th>
-                                    <th class="px-6 py-4">Status</th>
-                                    <th class="px-6 py-4 text-right">Aksi</th>
+                                    <th class="px-5 py-4">No. Invoice</th>
+                                    <th class="px-5 py-4">Nama Siswa</th>
+                                    <th class="px-5 py-4">Mapel</th>
+                                    <th class="px-5 py-4">Bulan Bayar</th>
+                                    <th class="px-5 py-4">Nominal</th>
+                                    <th class="px-5 py-4">Status</th>
+                                    <th class="px-5 py-4 text-right">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-amber-100/70">
-                                ${list.map(p => `
-                                <tr class="hover:bg-by-cream/40">
-                                    <td class="px-6 py-4 font-mono text-xs font-bold text-slate-500">${escapeHtml(p.id)}</td>
-                                    <td class="px-6 py-4 font-extrabold text-by-navy">${escapeHtml(p.studentName)}</td>
-                                    <td class="px-6 py-4">${getSubjectBadge(p.subject)}</td>
-                                    <td class="px-6 py-4 font-extrabold text-by-navy">${formatRp(p.amount)}</td>
-                                    <td class="px-6 py-4">
-                                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(p.status)}</span>
-                                    </td>
-                                    <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-                                        ${p.status !== 'Lunas' && currentRole === 'admin' ? `
-                                            <button onclick="verifyPayment('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-by-teal text-white hover:bg-by-navy transition-colors">Verifikasi Lunas</button>
-                                        ` : ''}
-                                        ${p.status === 'Lunas' ? `
-                                            <button onclick="openReceipt('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-by-cream text-by-navy border border-amber-200 hover:bg-by-yellow transition-colors"><i class="fa-solid fa-print mr-1"></i> Kuitansi</button>
-                                        ` : ''}
-                                    </td>
-                                </tr>`).join('')}
+                                ${list.length === 0 ? `
+                                <tr>
+                                    <td colspan="7" class="px-6 py-8 text-center text-sm font-bold text-by-navy/50">Belum ada data tagihan untuk akun ini.</td>
+                                </tr>` : list.map(p => {
+                                    const selectedMonth = monthOptions.includes(p.month) ? p.month : defaultMonth;
+                                    const canUpload = p.status !== 'Lunas' && (currentRole === 'orangtua' || currentRole === 'admin');
+                                    return `
+                                    <tr class="hover:bg-by-cream/40">
+                                        <td class="px-5 py-4 font-mono text-xs font-bold text-slate-500">${escapeHtml(p.id)}</td>
+                                        <td class="px-5 py-4 font-extrabold text-by-navy">
+                                            ${escapeHtml(p.studentName)}
+                                            ${p.receiptName ? `<p class="text-[10px] font-bold text-by-teal mt-0.5"><i class="fa-solid fa-paperclip mr-1"></i>${escapeHtml(p.receiptName)}</p>` : ''}
+                                        </td>
+                                        <td class="px-5 py-4">${getSubjectBadge(p.subject)}</td>
+                                        <td class="px-5 py-4">
+                                            ${canUpload ? `
+                                                <select id="pay-month-${escapeHtml(p.id)}" onchange="updatePaymentMonth('${escapeHtml(p.id)}', this.value)" class="px-3 py-1.5 text-xs font-extrabold rounded-xl border border-slate-200 bg-by-cream text-by-navy outline-none focus:ring-2 focus:ring-by-teal/30">
+                                                    ${monthOptions.map(m => `<option value="${escapeHtml(m)}" ${m === selectedMonth ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+                                                </select>
+                                            ` : `
+                                                <span class="text-xs font-extrabold text-by-navy">${escapeHtml(p.month || defaultMonth)}</span>
+                                            `}
+                                        </td>
+                                        <td class="px-5 py-4 font-extrabold text-by-navy">${formatRp(p.amount)}</td>
+                                        <td class="px-5 py-4">
+                                            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(p.status)}</span>
+                                        </td>
+                                        <td class="px-5 py-4 text-right whitespace-nowrap space-x-2">
+                                            ${canUpload ? `
+                                                <input type="file" id="resi-file-${escapeHtml(p.id)}" accept="image/*,application/pdf" class="hidden" onchange="handleReceiptUpload(event, '${escapeHtml(p.id)}')">
+                                                <button type="button" onclick="triggerReceiptInput('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-by-teal text-white hover:bg-by-navy transition-colors shadow-sm inline-flex items-center gap-1.5">
+                                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Resi
+                                                </button>
+                                            ` : ''}
+                                            ${p.status === 'Lunas' ? `
+                                                <button type="button" onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-by-cream text-by-navy border border-amber-200 hover:bg-by-yellow transition-colors inline-flex items-center gap-1">
+                                                    <i class="fa-solid fa-print"></i> Kuitansi
+                                                </button>
+                                            ` : ''}
+                                        </td>
+                                    </tr>`;
+                                }).join('')}
                             </tbody>
                         </table>
                     </div>
@@ -1487,29 +1644,144 @@ const nominal = prices[subject];
             </div>`;
         }
 
-        function verifyPayment(id) {
-            const p = appData.payments.find(x => x.id === id);
+        function updatePaymentMonth(invoiceId, newMonth) {
+            const p = appData.payments.find(x => String(x.id) === String(invoiceId));
             if (!p) return;
+            p.month = newMonth;
+            saveData();
+        }
+
+        function triggerReceiptInput(invoiceId) {
+            const selEl = document.getElementById(`pay-month-${invoiceId}`);
+            if (selEl) {
+                updatePaymentMonth(invoiceId, selEl.value);
+            }
+            const fileInput = document.getElementById(`resi-file-${invoiceId}`);
+            if (fileInput) {
+                fileInput.value = '';
+                fileInput.click();
+            }
+        }
+
+        function handleReceiptUpload(event, invoiceId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const maxBytes = 4 * 1024 * 1024;
+            if (file.size > maxBytes) {
+                showToast('Ukuran file resi maksimal 4 MB.', 'error');
+                return;
+            }
+
+            const p = appData.payments.find(x => String(x.id) === String(invoiceId));
+            if (!p) return;
+
+            const selEl = document.getElementById(`pay-month-${invoiceId}`);
+            const chosenMonth = (selEl && selEl.value) ? selEl.value : (p.month || getDefaultCurrentMonthLabel(new Date()));
+
+            p.month = chosenMonth;
             p.status = 'Lunas';
-            p.paidDate = '2026-12-22';
-            p.method = 'Transfer Bank';
+            p.paidDate = formatTodayDateStr(new Date());
+            p.method = 'Upload Resi';
+            p.receiptName = file.name;
+
+            saveData();
 
             kirimKeSpreadsheet({
                 action: 'bayar_spp',
+                invoiceId: p.id,
                 noKuitansi: p.id,
                 id: p.studentId,
                 nama: p.studentName,
                 bulan: p.month,
-                nominal: p.amount
+                nominal: p.amount,
+                tanggalBayar: p.paidDate,
+                metode: p.method,
+                namaFileResi: file.name
             });
 
-            saveData();
-            showToast(`SPP ${p.studentName} diverifikasi LUNAS!`, 'success');
+            showToast(`Resi "${file.name}" diunggah! Invoice ${p.id} (${p.month}) kini LUNAS.`, 'success');
             renderView();
         }
 
+        async function syncPaymentsFromSheet(notify = false) {
+            if (!SHEET_API_URL) return;
+            try {
+                const res = await fetch(`${SHEET_API_URL}?sheet=Keuangan&_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const rows = await res.json();
+                if (!Array.isArray(rows) || rows.length === 0) {
+                    if (notify) showToast('Data keuangan sudah tersinkron.', 'info');
+                    return;
+                }
+
+                const startIdx = (String(rows[0][0] || '').toLowerCase().includes('invoice') || String(rows[0][0] || '').toLowerCase() === 'id') ? 1 : 0;
+                const sheetMap = new Map();
+
+                for (let i = startIdx; i < rows.length; i++) {
+                    const r = rows[i];
+                    if (!r || !r[0]) continue;
+                    const invId = String(r[0]).trim();
+                    sheetMap.set(invId, {
+                        id: invId,
+                        studentId: String(r[2] || '').trim(),
+                        studentName: String(r[3] || '').trim(),
+                        month: String(r[4] || '').trim(),
+                        amount: parseRupiahNumber(r[5], 0),
+                        status: String(r[6] || 'Belum Lunas').trim(),
+                        receiptName: r[7] ? String(r[7]).trim() : ''
+                    });
+                }
+
+                sheetMap.forEach((sItem, invId) => {
+                    const localIdx = appData.payments.findIndex(x => String(x.id) === invId);
+                    if (localIdx >= 0) {
+                        const cur = appData.payments[localIdx];
+                        if (sItem.status === 'Lunas' || cur.status !== 'Lunas') {
+                            cur.status = sItem.status || cur.status;
+                        }
+                        if (sItem.month && sItem.month !== 'Bulan Pertama') {
+                            cur.month = sItem.month;
+                        }
+                        if (sItem.amount > 0) cur.amount = sItem.amount;
+                        if (sItem.receiptName) cur.receiptName = cur.receiptName || sItem.receiptName;
+                        if (cur.status === 'Lunas' && !cur.paidDate) {
+                            cur.paidDate = formatTodayDateStr(new Date());
+                        }
+                    } else if (sItem.studentName) {
+                        appData.payments.push({
+                            id: sItem.id,
+                            studentId: sItem.studentId,
+                            studentName: sItem.studentName,
+                            subject: 'Keduanya',
+                            month: sItem.month || getDefaultCurrentMonthLabel(new Date()),
+                            cycleKey: '',
+                            amount: sItem.amount,
+                            status: sItem.status || 'Belum Lunas',
+                            paidDate: sItem.status === 'Lunas' ? formatTodayDateStr(new Date()) : null,
+                            method: sItem.status === 'Lunas' ? 'Transfer / Resi' : '-',
+                            receiptName: sItem.receiptName
+                        });
+                    }
+                });
+
+                saveData();
+                if (!isFormFocused() && currentTab === 'payments') {
+                    renderView();
+                }
+                if (notify) {
+                    showToast('Data keuangan berhasil disinkronkan dari Google Sheets!', 'success');
+                }
+            } catch (err) {
+                console.error('Gagal sinkronisasi keuangan dari Sheets:', err);
+                if (notify) {
+                    showToast('Gagal mengambil data keuangan dari Google Sheets.', 'error');
+                }
+            }
+        }
+
         function openReceipt(id) {
-            const p = appData.payments.find(x => x.id === id);
+            const p = appData.payments.find(x => String(x.id) === String(id));
             if (!p) return;
             document.getElementById('receipt-print-area').innerHTML = `
                 <div class="flex items-start justify-between border-b-2 border-dashed border-amber-200 pb-5 mb-5">
@@ -1527,9 +1799,10 @@ const nominal = prices[subject];
                 </div>
                 <div class="space-y-3 text-sm mb-6">
                     <div class="flex justify-between"><span class="text-slate-500">Nama Siswa</span><span class="font-extrabold text-by-navy">${escapeHtml(p.studentName)}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Periode</span><span class="font-bold text-by-navy">${escapeHtml(p.month)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Bulan Pembayaran</span><span class="font-bold text-by-navy">${escapeHtml(p.month || '-')}</span></div>
                     <div class="flex justify-between"><span class="text-slate-500">Mapel</span><span class="font-bold text-by-navy">${escapeHtml(p.subject)}</span></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="font-bold text-by-navy">${escapeHtml(p.paidDate)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Tanggal Bayar</span><span class="font-bold text-by-navy">${escapeHtml(p.paidDate || formatTodayDateStr(new Date()))}</span></div>
+                    ${p.receiptName ? `<div class="flex justify-between"><span class="text-slate-500">Bukti Resi</span><span class="font-bold text-by-teal">${escapeHtml(p.receiptName)}</span></div>` : ''}
                 </div>
                 <div class="rounded-2xl bg-by-cream border border-amber-200 p-4 flex items-center justify-between">
                     <span class="font-extrabold text-by-navy">Total Pembayaran</span>
@@ -1977,13 +2250,16 @@ const nominal = prices[subject];
         }
 
         window.onload = function() {
+            ensureMonthlyInvoices(new Date(), true);
             renderFooter();
             applyRoleUI();
             syncSettingsFromSheet(false);
+            syncPaymentsFromSheet(false);
             verifyActiveSession();
 
             setInterval(() => {
                 if (document.visibilityState === 'visible' && !isFormFocused()) {
+                    ensureMonthlyInvoices(new Date(), true);
                     syncSettingsFromSheet(false);
                     verifyActiveSession();
                 }
