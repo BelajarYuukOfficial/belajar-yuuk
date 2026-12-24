@@ -211,17 +211,9 @@
                     </button>
                 </nav>
 
-                <!-- Right: Role Switcher + CTA Button + Mobile Toggle -->
+                <!-- Right: Auth Button + CTA Button + Mobile Toggle -->
                 <div class="flex items-center gap-2.5 shrink-0">
-                    <!-- Role Switcher Pill -->
-                    <div class="hidden sm:flex items-center bg-by-cream p-1 rounded-full border border-amber-200/80">
-                        <button onclick="switchRole('admin')" id="role-btn-admin" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition-all flex items-center gap-1.5 bg-by-teal text-white shadow-sm">
-                            <i class="fa-solid fa-chalkboard-user"></i> Admin
-                        </button>
-                        <button onclick="switchRole('siswa')" id="role-btn-siswa" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition-all flex items-center gap-1.5 text-by-navy/70 hover:text-by-navy">
-                            <i class="fa-solid fa-user-graduate"></i> Siswa
-                        </button>
-                    </div>
+                    <div id="auth-area-desktop" class="hidden sm:flex items-center gap-2"></div>
 
                     <!-- Prominent CTA Button -->
                     <button onclick="openModal('modal-student')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
@@ -238,10 +230,7 @@
 
         <!-- Mobile Slide-Down Menu -->
         <div id="mobile-menu" class="hidden lg:hidden border-t border-amber-100 bg-white px-4 py-4 space-y-2 shadow-lg">
-            <div class="flex items-center bg-by-cream p-1 rounded-full border border-amber-200/80 mb-3 sm:hidden">
-                <button onclick="switchRole('admin')" id="role-btn-admin-m" class="flex-1 py-1.5 rounded-full text-xs font-extrabold bg-by-teal text-white">Admin / Guru</button>
-                <button onclick="switchRole('siswa')" id="role-btn-siswa-m" class="flex-1 py-1.5 rounded-full text-xs font-extrabold text-by-navy/70">Portal Siswa</button>
-            </div>
+            <div id="auth-area-mobile" class="mb-3 sm:hidden"></div>
             <button onclick="navigateTo('dashboard'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Beranda</button>
             <button onclick="scrollToSection('section-program'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Program (English & Math)</button>
             <button onclick="navigateTo('students'); toggleMobileMenu();" id="nav-students-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pendaftaran & Data Siswa</button>
@@ -270,8 +259,39 @@
     </footer>
 
     <!-- ============================================================
-         4. MODALS (DAFTAR SISWA, KUITANSI SPP, KONFIRMASI)
+         4. MODALS (LOGIN, DAFTAR SISWA, KUITANSI SPP, KONFIRMASI)
          ============================================================ -->
+    <!-- Modal: Login Akun -->
+    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-amber-100 animate-view">
+            <div class="px-6 py-5 bg-by-navy text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-xl flex items-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket text-by-yellow"></i> Masuk Portal
+                    </h3>
+                    <p class="text-xs text-white/80">Gunakan akun Admin, Guru, atau Orangtua/Siswa.</p>
+                </div>
+                <button onclick="closeModal('modal-login')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-by-navy mb-1">Username</label>
+                    <input type="text" id="login-username" required placeholder="Contoh: admin_yuuk" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-by-navy mb-1">Password</label>
+                    <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                </div>
+                <p id="login-error" class="text-xs font-bold text-by-coral hidden"></p>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-sm font-extrabold text-white bg-by-teal hover:bg-by-navy transition-colors shadow-sm">
+                    <i class="fa-solid fa-lock-open mr-1"></i> Masuk Sekarang
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal: Daftar Siswa Baru -->
     <div id="modal-student" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/50 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-amber-100 animate-view">
@@ -374,6 +394,7 @@
         // 1. STATE & LOCALSTORAGE DATA
         // ============================================================
         const STORAGE_KEY = 'belajar_yuuk_official_v3';
+        const SESSION_KEY = 'belajar_yuuk_session_v1';
         const PRICES = { English: 250000, Math: 250000, Keduanya: 450000 };
 
         const DEFAULT_SETTINGS = {
@@ -387,7 +408,6 @@
             programTitle: 'Program Belajar Yuuk!',
             programDesc: 'Dirancang khusus agar anak belajar dengan percaya diri, aktif, dan menyenangkan.',
 
-            // Kotak 1: ENGLISH CLASS
             engTitle: 'ENGLISH CLASS',
             engItems: [
                 'Grammar Dasar & Terapan',
@@ -397,7 +417,6 @@
             ],
             engPrice: 'Rp 250.000',
 
-            // Kotak 2: MATH CLASS
             mathTitle: 'MATH CLASS',
             mathItems: [
                 'Numbers & Berhitung Cepat',
@@ -407,7 +426,6 @@
             ],
             mathPrice: 'Rp 250.000',
 
-            // Kotak 3: Paket Bundling Favorit
             bundleTitle: 'Paket Bundling Favorit',
             bundleAgeMin: '6',
             bundleAgeMax: '15',
@@ -416,7 +434,6 @@
             bundleDesc: 'English + Math lebih hemat Rp 50.000 setiap bulan!',
             bundlePrice: 'Rp 450.000',
 
-            // Footer / Kontak
             footerTagline: 'Fun, Learn, Grow',
             footerDesc: 'Making Learning Fun Every Day! Lembaga bimbingan belajar English & Math terbaik untuk anak usia 6–15 tahun.',
             footerWa: '0896-6394-0500, 0877-7239-6160',
@@ -488,8 +505,18 @@
             return merged;
         }
 
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
         let appData = loadData();
-        let currentRole = 'admin';
+        let currentUser = loadSession(); // null (guest) atau { username, role, nama, student_id }
+        let currentRole = currentUser ? currentUser.role : 'guest';
         let currentTab = 'dashboard';
         let studentFilter = 'Semua';
         let studentSearch = '';
@@ -585,7 +612,15 @@
             }
         }
 
-        function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openModal(id) {
+            if (id === 'modal-login') {
+                const errEl = document.getElementById('login-error');
+                if (errEl) errEl.classList.add('hidden');
+            }
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
         function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
 
         function openConfirm(title, msg, onYes) {
@@ -646,40 +681,153 @@
         }
 
         // ============================================================
-        // 3. ROLE SWITCHER & NAVIGATION
+        // 3. ROLE AUTHENTICATION & NAVIGATION
         // ============================================================
-        function switchRole(role) {
+        function saveSession(user) {
+            currentUser = user;
+            currentRole = user ? user.role : 'guest';
+            if (user) {
+                localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+            } else {
+                localStorage.removeItem(SESSION_KEY);
+            }
+            applyRoleUI();
+        }
+
+        function applyRoleUI() {
+            const role = currentUser ? currentUser.role : 'guest';
             currentRole = role;
-            const bA = document.getElementById('role-btn-admin');
-            const bS = document.getElementById('role-btn-siswa');
-            const bAm = document.getElementById('role-btn-admin-m');
-            const bSm = document.getElementById('role-btn-siswa-m');
 
             const isAdmin = role === 'admin';
-            bA.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-all flex items-center gap-1.5 ${isAdmin ? 'bg-by-teal text-white shadow-sm' : 'text-by-navy/70 hover:text-by-navy'}`;
-            bS.className = `px-3 py-1.5 rounded-full text-xs font-extrabold transition-all flex items-center gap-1.5 ${!isAdmin ? 'bg-by-purple text-white shadow-sm' : 'text-by-navy/70 hover:text-by-navy'}`;
-            if (bAm && bSm) {
-                bAm.className = `flex-1 py-1.5 rounded-full text-xs font-extrabold ${isAdmin ? 'bg-by-teal text-white' : 'text-by-navy/70'}`;
-                bSm.className = `flex-1 py-1.5 rounded-full text-xs font-extrabold ${!isAdmin ? 'bg-by-purple text-white' : 'text-by-navy/70'}`;
+            const isGuru = role === 'guru';
+
+            const authDesktop = document.getElementById('auth-area-desktop');
+            const authMobile = document.getElementById('auth-area-mobile');
+
+            if (!currentUser) {
+                if (authDesktop) {
+                    authDesktop.innerHTML = `
+                        <button onclick="openModal('modal-login')" class="px-4 py-2 rounded-full text-xs font-extrabold bg-by-teal text-white hover:bg-by-navy transition-all shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-to-bracket"></i> Masuk
+                        </button>`;
+                }
+                if (authMobile) {
+                    authMobile.innerHTML = `
+                        <button onclick="openModal('modal-login'); toggleMobileMenu();" class="w-full py-2.5 rounded-full text-xs font-extrabold bg-by-teal text-white shadow-sm">
+                            <i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk Akun
+                        </button>`;
+                }
+            } else {
+                const badgeColor = isAdmin ? 'bg-by-teal text-white' : isGuru ? 'bg-by-yellow text-by-navy' : 'bg-by-purple text-white';
+                const roleLabel = isAdmin ? 'Admin' : isGuru ? 'Guru' : 'Orangtua/Siswa';
+                const html = `
+                    <span class="px-3 py-1.5 rounded-full text-xs font-extrabold ${badgeColor} flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-user"></i> ${escapeHtml(currentUser.nama)} (${roleLabel})
+                    </span>
+                    <button onclick="handleLogout()" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-by-cream text-by-coral border border-by-coral/30 hover:bg-by-coral hover:text-white transition-colors">
+                        Keluar
+                    </button>`;
+                if (authDesktop) authDesktop.innerHTML = html;
+                if (authMobile) authMobile.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">${html}</div>`;
             }
 
-            // Show/hide admin-only links
-            document.getElementById('nav-students-desktop').style.display = isAdmin ? 'flex' : 'none';
-            document.getElementById('nav-att-drop').style.display = isAdmin ? 'flex' : 'none';
-            document.getElementById('nav-settings-desktop').style.display = isAdmin ? 'flex' : 'none';
-            document.getElementById('nav-students-mobile').style.display = isAdmin ? 'block' : 'none';
-            document.getElementById('nav-att-mobile').style.display = isAdmin ? 'block' : 'none';
-            document.getElementById('nav-settings-mobile').style.display = isAdmin ? 'block' : 'none';
+            const showStudents = isAdmin;
+            const showAtt = isAdmin || isGuru;
+            const showSettings = isAdmin;
 
-            if (!isAdmin && (currentTab === 'students' || currentTab === 'attendance' || currentTab === 'settings')) currentTab = 'dashboard';
-            showToast(isAdmin ? 'Beralih ke mode Admin / Guru' : 'Beralih ke mode Portal Siswa', 'info');
+            const elStuD = document.getElementById('nav-students-desktop');
+            const elAttDrop = document.getElementById('nav-att-drop');
+            const elSetD = document.getElementById('nav-settings-desktop');
+            const elStuM = document.getElementById('nav-students-mobile');
+            const elAttM = document.getElementById('nav-att-mobile');
+            const elSetM = document.getElementById('nav-settings-mobile');
+
+            if (elStuD) elStuD.style.display = showStudents ? 'flex' : 'none';
+            if (elAttDrop) elAttDrop.style.display = showAtt ? 'flex' : 'none';
+            if (elSetD) elSetD.style.display = showSettings ? 'flex' : 'none';
+            if (elStuM) elStuM.style.display = showStudents ? 'block' : 'none';
+            if (elAttM) elAttM.style.display = showAtt ? 'block' : 'none';
+            if (elSetM) elSetM.style.display = showSettings ? 'block' : 'none';
+
+            if ((currentTab === 'students' && !showStudents) ||
+                (currentTab === 'attendance' && !showAtt) ||
+                (currentTab === 'settings' && !showSettings)) {
+                currentTab = 'dashboard';
+            }
+
             updateActiveNav();
             renderView();
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-submit-btn');
+
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memeriksa...';
+
+            try {
+                const res = await fetch(SHEET_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ action: 'login', username, password })
+                });
+                const json = await res.json();
+                if (json.status === 'success' && json.user) {
+                    saveSession(json.user);
+                    closeModal('modal-login');
+                    document.getElementById('login-username').value = '';
+                    document.getElementById('login-password').value = '';
+                    showToast(`Selamat datang, ${json.user.nama}!`, 'success');
+                } else {
+                    errEl.textContent = json.message || 'Gagal masuk. Periksa kembali akun Anda.';
+                    errEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                errEl.textContent = 'Tidak dapat terhubung ke server. Coba lagi.';
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i> Masuk Sekarang';
+            }
+        }
+
+        function handleLogout() {
+            saveSession(null);
+            currentTab = 'dashboard';
+            updateActiveNav();
+            renderView();
+            showToast('Anda telah keluar dari akun.', 'info');
+        }
+
+        async function verifyActiveSession() {
+            if (!currentUser || !SHEET_API_URL) return;
+            try {
+                const res = await fetch(`${SHEET_API_URL}?action=cek_status&username=${encodeURIComponent(currentUser.username)}&_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const json = await res.json();
+                if (json.status === 'inactive') {
+                    handleLogout();
+                    showToast('Akun Anda telah dinonaktifkan oleh Admin.', 'error');
+                }
+            } catch (err) {}
         }
 
         function navigateTo(tab) {
             if (tab === 'settings' && currentRole !== 'admin') {
                 showToast('Menu Pengaturan khusus untuk mode Admin.', 'info');
+                return;
+            }
+            if (tab === 'students' && currentRole !== 'admin') {
+                showToast('Menu Pendaftaran khusus untuk mode Admin.', 'info');
+                return;
+            }
+            if (tab === 'attendance' && !(currentRole === 'admin' || currentRole === 'guru')) {
+                showToast('Menu Absensi khusus untuk Admin atau Guru.', 'info');
                 return;
             }
             currentTab = tab;
@@ -739,14 +887,12 @@
             return `
             <!-- Hero / Admissions Banner -->
             <section class="relative overflow-hidden bg-gradient-to-br from-[#FFF7EB] via-[#E6FAF8] to-[#FFF0E6] hero-dots pt-12 pb-16 lg:pt-16 lg:pb-20">
-                <!-- Soft Glowing Color Blobs -->
                 <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-by-teal/20 blur-3xl"></div>
                 <div class="pointer-events-none absolute top-10 right-10 w-80 h-80 rounded-full bg-by-yellow/25 blur-3xl"></div>
                 <div class="pointer-events-none absolute bottom-10 right-1/3 w-64 h-64 rounded-full bg-by-coral/15 blur-3xl"></div>
 
                 <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-                        <!-- Left Content -->
                         <div class="max-w-xl text-center lg:text-left">
                             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-by-teal border border-by-teal/30 text-xs font-extrabold uppercase tracking-wider mb-4 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-by-coral animate-pulse"></span>
@@ -768,17 +914,13 @@
                             </div>
                         </div>
 
-                        <!-- Right Content: Exact Authentic Mascot Tags + Floating Badges -->
                         <div class="relative flex items-end justify-center gap-4 sm:gap-6 shrink-0 pt-6">
-                            <!-- Floating ABC Bubble -->
                             <div class="hidden sm:flex animate-float-l absolute -top-2 -left-4 z-20 items-center justify-center w-16 h-16 rounded-2xl bg-by-teal text-white font-display font-extrabold text-xl shadow-lg border-4 border-white">
                                 ABC
                             </div>
-                            <!-- Floating 123 Bubble -->
                             <div class="hidden sm:flex animate-float-r absolute top-6 -right-4 z-20 items-center justify-center w-16 h-16 rounded-2xl bg-by-yellow text-by-navy font-display font-extrabold text-xl shadow-lg border-4 border-white">
                                 123
                             </div>
-                            <!-- Sparkles -->
                             <i class="fa-solid fa-star text-by-yellow text-2xl absolute -top-6 right-1/3 drop-shadow-sm hidden sm:block"></i>
                             <i class="fa-solid fa-heart text-by-coral text-xl absolute bottom-12 -left-6 drop-shadow-sm hidden sm:block"></i>
 
@@ -788,7 +930,6 @@
                     </div>
                 </div>
 
-                <!-- Smooth Wavy Bottom Divider -->
                 <div class="w-full overflow-hidden leading-none absolute bottom-0 left-0 right-0 pointer-events-none">
                     <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-14">
                         <path d="M0,32 C240,78 480,0 720,34 C960,68 1200,10 1440,36 L1440,70 L0,70 Z" fill="#FFF7EB" fill-opacity="0.9"/>
@@ -852,7 +993,6 @@
                         <p class="text-sm text-by-navy/70 mt-2 font-semibold">${escapeHtml(s.programDesc)}</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Kotak 1: English Class -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-teal hover:shadow-card-hover transition-all">
                             <span class="inline-block px-4 py-1 rounded-full bg-by-teal text-white font-display font-bold text-base mb-4">${escapeHtml(s.engTitle)}</span>
                             <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
@@ -861,7 +1001,6 @@
                             <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.engPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
                         </div>
 
-                        <!-- Kotak 2: Math Class -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-yellow hover:shadow-card-hover transition-all">
                             <span class="inline-block px-4 py-1 rounded-full bg-by-yellow text-by-navy font-display font-bold text-base mb-4">${escapeHtml(s.mathTitle)}</span>
                             <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
@@ -870,7 +1009,6 @@
                             <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.mathPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
                         </div>
 
-                        <!-- Kotak 3: Paket Bundling Favorit -->
                         <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-purple flex flex-col justify-between items-center text-center hover:shadow-card-hover transition-all">
                             <div>
                                 <p class="font-display font-bold text-lg text-by-navy">${escapeHtml(s.bundleTitle)}</p>
@@ -1186,7 +1324,11 @@
         // 7. PEMBAYARAN SPP & KUITANSI
         // ============================================================
         function renderPaymentsView() {
-            const list = currentRole === 'admin' ? appData.payments : appData.payments.filter(p => p.studentId === 'BY-001');
+            let list = appData.payments;
+            if (currentRole === 'orangtua') {
+                const targetId = currentUser && currentUser.student_id ? currentUser.student_id : 'BY-001';
+                list = appData.payments.filter(p => p.studentId === targetId);
+            }
             return `
             <div class="space-y-6">
                 <div>
@@ -1292,6 +1434,7 @@
             const mats = appData.materials.filter(m => m.subject === materialTab);
             const tasks = appData.assignments.filter(t => t.subject === materialTab);
             const isEng = materialTab === 'English';
+            const canManageMaterials = currentRole === 'admin' || currentRole === 'guru';
 
             return `
             <div class="space-y-6">
@@ -1306,7 +1449,7 @@
                     </div>
                 </div>
 
-                ${currentRole === 'admin' ? `
+                ${canManageMaterials ? `
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-white p-6 rounded-3xl shadow-soft border border-amber-100">
                         <h4 class="font-display font-bold text-lg text-by-navy mb-3">+ Tambah Materi ${materialTab}</h4>
@@ -1361,7 +1504,7 @@
                             </div>
                             <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(t.deadline)}</p>
                             <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
-                            ${currentRole === 'siswa' && t.status === 'Belum Dikumpulkan' ? `
+                            ${currentRole === 'orangtua' && t.status === 'Belum Dikumpulkan' ? `
                                 <button onclick="submitTask('${t.id}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors">Kumpulkan Tugas</button>
                             ` : ''}
                         </div>`).join('')}
@@ -1435,7 +1578,6 @@
                 </div>
 
                 <form onsubmit="handleSaveSettings(event)" class="space-y-6">
-                    <!-- Bagian 1: 3 Kotak Program -->
                     <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-amber-100 space-y-6">
                         <div class="border-b border-amber-100 pb-3">
                             <h3 class="font-display font-bold text-xl text-by-navy">1. Keterangan Kotak Program Belajar Yuuk!</h3>
@@ -1458,7 +1600,6 @@
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                            <!-- Kotak 1: English -->
                             <div class="p-5 rounded-2xl bg-by-teal-soft/45 border border-by-teal/25 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="px-3 py-1 rounded-full bg-by-teal text-white text-xs font-extrabold">Kotak 1: English</span>
@@ -1478,7 +1619,6 @@
                                 </div>
                             </div>
 
-                            <!-- Kotak 2: Math -->
                             <div class="p-5 rounded-2xl bg-by-yellow-soft/60 border border-by-yellow/35 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="px-3 py-1 rounded-full bg-by-yellow text-by-navy text-xs font-extrabold">Kotak 2: Math</span>
@@ -1498,7 +1638,6 @@
                                 </div>
                             </div>
 
-                            <!-- Kotak 3: Bundling -->
                             <div class="p-5 rounded-2xl bg-by-purple-soft/55 border border-by-purple/25 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="px-3 py-1 rounded-full bg-by-purple text-white text-xs font-extrabold">Kotak 3: Bundling</span>
@@ -1537,7 +1676,6 @@
                         </div>
                     </div>
 
-                    <!-- Bagian 2: Hero & Kontak Footer -->
                     <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-soft border border-amber-100 space-y-5">
                         <div class="border-b border-amber-100 pb-3">
                             <h3 class="font-display font-bold text-xl text-by-navy">2. Teks Beranda Utama (Hero) & Kontak Footer</h3>
@@ -1672,7 +1810,6 @@
         // ============================================================
         // 10. KONFIGURASI INTEGRASI GOOGLE SHEETS
         // ============================================================
-        // URL Web App Google Apps Script Belajar Yuuk!
         const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwJIf7G5pIzIep4LVSdcdKUHCBdPcFiQ1ABcjOUa123VnfetH9zyRVcxQUMrH3YCDmd/exec";
 
         async function kirimKeSpreadsheet(payload) {
@@ -1729,13 +1866,14 @@
 
         window.onload = function() {
             renderFooter();
-            updateActiveNav();
-            renderView();
+            applyRoleUI();
             syncSettingsFromSheet(false);
+            verifyActiveSession();
 
             setInterval(() => {
                 if (document.visibilityState === 'visible' && !isFormFocused()) {
                     syncSettingsFromSheet(false);
+                    verifyActiveSession();
                 }
             }, 15000);
         };
