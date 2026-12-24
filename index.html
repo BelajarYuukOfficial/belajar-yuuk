@@ -1088,7 +1088,8 @@ function getDynamicPrices() {
         // ============================================================
         // 5. HALAMAN KHUSUS PENDAFTARAN & DATA SISWA
         // ============================================================
-        function renderRegisterView() {
+      function renderRegisterView() {
+    const prices = getDynamicPrices();
             return `
             <div class="max-w-3xl mx-auto">
                 <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
