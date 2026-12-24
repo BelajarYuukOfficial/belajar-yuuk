@@ -1195,6 +1195,7 @@ function updateFeePreview() {
             const username = document.getElementById('stu-username').value.trim();
             const password = document.getElementById('stu-password').value;
             const errEl = document.getElementById('stu-error');
+            const btn = document.getElementById('stu-submit-btn');
   const prices = getDynamicPrices();
 const nominal = prices[subject];
             const id = 'BY-' + String(appData.students.length + 1).padStart(3, '0');
