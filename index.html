@@ -335,7 +335,20 @@
         const STORAGE_KEY = 'belajar_yuuk_official_v3';
         const SESSION_KEY = 'belajar_yuuk_session_v1';
         const PRICES = { English: 250000, Math: 250000, Keduanya: 450000 };
+function parseRupiahNumber(text, fallback) {
+    const digits = String(text ?? '').replace(/[^\d]/g, '');
+    const num = Number(digits);
+    return num > 0 ? num : fallback;
+}
 
+function getDynamicPrices() {
+    const s = appData.settings || DEFAULT_SETTINGS;
+    return {
+        English: parseRupiahNumber(s.engPrice, PRICES.English),
+        Math: parseRupiahNumber(s.mathPrice, PRICES.Math),
+        Keduanya: parseRupiahNumber(s.bundlePrice, PRICES.Keduanya)
+    };
+}
         const DEFAULT_SETTINGS = {
             heroBadge: 'Pendaftaran Siswa Baru Dibuka',
             heroTitleLine1: 'Learning is',
@@ -1119,9 +1132,9 @@
                             <div>
                                 <label class="block text-xs font-bold text-by-navy mb-1">Pilihan Mapel *</label>
                                 <select id="stu-subject" onchange="updateFeePreview()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-by-teal/30">
-                                    <option value="English">English (Rp 250.000)</option>
-                                    <option value="Math">Math (Rp 250.000)</option>
-                                    <option value="Keduanya" selected>Keduanya / Bundling (Rp 450.000)</option>
+<option value="English">English (${formatRp(prices.English)})</option>
+<option value="Math">Math (${formatRp(prices.Math)})</option>
+<option value="Keduanya" selected>Keduanya / Bundling (${formatRp(prices.Keduanya)})</option>
                                 </select>
                             </div>
                             <div>
@@ -1131,7 +1144,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-by-navy mb-1">Biaya SPP / Bulan</label>
                                 <div id="stu-fee-preview" class="w-full px-3.5 py-2.5 text-sm font-extrabold text-by-teal bg-by-teal-soft rounded-xl border border-by-teal/20">
-                                    Rp 450.000
+${formatRp(prices.Keduanya)}
                                 </div>
                             </div>
                         </div>
@@ -1164,8 +1177,11 @@
         }
 
         function updateFeePreview() {
-            const s = document.getElementById('stu-subject').value;
-            document.getElementById('stu-fee-preview').textContent = formatRp(PRICES[s]);
+function updateFeePreview() {
+    const prices = getDynamicPrices();
+    const s = document.getElementById('stu-subject').value;
+    document.getElementById('stu-fee-preview').textContent = formatRp(prices[s]);
+}
         }
 
         async function handleSaveStudent(e) {
@@ -1178,10 +1194,9 @@
             const username = document.getElementById('stu-username').value.trim();
             const password = document.getElementById('stu-password').value;
             const errEl = document.getElementById('stu-error');
-            const btn = document.getElementById('stu-submit-btn');
-
+  const prices = getDynamicPrices();
+const nominal = prices[subject];
             const id = 'BY-' + String(appData.students.length + 1).padStart(3, '0');
-            const nominal = PRICES[subject];
 
             errEl.classList.add('hidden');
             btn.disabled = true;
