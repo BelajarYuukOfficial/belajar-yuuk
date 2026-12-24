@@ -127,11 +127,11 @@
             <div class="h-20 flex items-center justify-between gap-4">
 
                 <!-- Left: Brand Logo -->
-                <a href="#" onclick="navigateTo('dashboard'); return false;" class="flex items-center gap-2.5 shrink-0">
-                    <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-12 w-12 rounded-xl object-contain bg-[#FFFBF5] p-0.5 shadow-sm border border-amber-100">
-                    <div class="hidden sm:block leading-tight">
-                        <span class="font-display font-extrabold text-lg text-by-navy block -mb-1">Belajar <span class="text-by-coral">Yuuk!</span></span>
-                        <span class="text-[10px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
+                <a href="#" onclick="navigateTo('dashboard'); return false;" class="flex items-center gap-3 shrink-0">
+                    <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-contain bg-[#FFFBF5] p-1 shadow-sm border border-amber-100">
+                    <div class="leading-tight">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-by-navy block -mb-0.5">Belajar <span class="text-by-coral">Yuuk!</span></span>
+                        <span class="text-[10px] sm:text-[11px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
                     </div>
                 </a>
 
@@ -1323,7 +1323,7 @@
         // 9. KONFIGURASI INTEGRASI GOOGLE SHEETS
         // ============================================================
         // URL Web App Google Apps Script Belajar Yuuk!
-const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwJIf7G5pIzIep4LVSdcdKUHCBdPcFiQ1ABcjOUa123VnfetH9zyRVcxQUMrH3YCDmd/exec";
+        const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwNdEYeddP9vla1hW3qwB2J5sdxhs4IqRggONyCcrj94UGw2r_7e0AwJqPvUhdc6kjf/exec";
 
         async function kirimKeSpreadsheet(payload) {
             if (!SHEET_API_URL) {
