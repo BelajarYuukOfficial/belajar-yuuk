@@ -293,20 +293,7 @@
     </div>
 
     <!-- Modal: Daftar Siswa Baru -->
-    <div id="modal-student" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden border border-amber-100 animate-view">
-            <div class="px-6 py-5 bg-by-navy text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-display font-bold text-xl flex items-center gap-2">
-                        <i class="fa-solid fa-user-plus text-by-yellow"></i> Formulir Pendaftaran Siswa Baru
-                    </h3>
-                    <p class="text-xs text-white/80">Tagihan SPP bulan berjalan akan dibuat otomatis.</p>
-                </div>
-                <button onclick="closeModal('modal-student')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form onsubmit="handleSaveStudent(event)" class="p-6 space-y-4">
+<form onsubmit="handleSaveStudent(event)" class="p-6 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-by-navy mb-1">Nama Lengkap Siswa *</label>
@@ -343,14 +330,31 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Buat Akun Login Orangtua/Siswa -->
+                <div class="pt-3 border-t border-dashed border-amber-200">
+                    <p class="text-xs font-extrabold text-by-teal mb-2.5"><i class="fa-solid fa-user-lock mr-1"></i> Buat Akun Login (Bebas Ditentukan Sendiri)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-by-navy mb-1">Username *</label>
+                            <input type="text" id="stu-username" required placeholder="Contoh: ortu_nadia" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-by-navy mb-1">Password *</label>
+                            <input type="password" id="stu-password" required placeholder="Buat password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+                        </div>
+                    </div>
+                    <p id="stu-error" class="text-xs font-bold text-by-coral mt-2 hidden"></p>
+                </div>
+
                 <div class="pt-3 flex justify-end gap-2.5 border-t border-slate-100">
                     <button type="button" onclick="closeModal('modal-student')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-by-navy/60 hover:bg-slate-100">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-500 transition-colors shadow-sm">
-                        <i class="fa-solid fa-check mr-1"></i> Kirim Pendaftaran
+                    <button type="submit" id="stu-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-500 transition-colors shadow-sm">
+                        <i class="fa-solid fa-check mr-1"></i> Daftar & Aktifkan Akun
                     </button>
                 </div>
             </form>
-        </div>
+</div>
     </div>
 
     <!-- Modal: Printable Kuitansi SPP -->
@@ -1110,46 +1114,82 @@
             document.getElementById('stu-fee-preview').textContent = formatRp(PRICES[s]);
         }
 
-        function handleSaveStudent(e) {
+async function handleSaveStudent(e) {
             e.preventDefault();
             const name = document.getElementById('stu-name').value.trim();
             const age = Number(document.getElementById('stu-age').value);
             const level = document.getElementById('stu-level').value;
             const subject = document.getElementById('stu-subject').value;
             const phone = document.getElementById('stu-phone').value.trim();
+            const username = document.getElementById('stu-username').value.trim();
+            const password = document.getElementById('stu-password').value;
+            const errEl = document.getElementById('stu-error');
+            const btn = document.getElementById('stu-submit-btn');
+
             const id = 'BY-' + String(appData.students.length + 1).padStart(3, '0');
             const nominal = PRICES[subject];
 
-            appData.students.unshift({ id, name, age, level, subject, phone, status: 'Aktif', joinDate: '2026-12-22' });
-            appData.payments.unshift({
-                id: 'INV-2612-' + String(appData.payments.length + 1).padStart(3, '0'),
-                studentId: id,
-                studentName: name,
-                subject,
-                month: 'Desember 2026',
-                amount: nominal,
-                status: 'Belum Lunas',
-                paidDate: null,
-                method: '-'
-            });
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Mendaftarkan...';
 
-            kirimKeSpreadsheet({
-                action: 'tambah_siswa',
-                id: id,
-                nama: name,
-                usia: age + ' thn (' + level + ')',
-                program: subject,
-                wa: phone,
-                nominal: nominal
-            });
+            try {
+                const res = await fetch(SHEET_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({
+                        action: 'tambah_siswa',
+                        id: id,
+                        nama: name,
+                        usia: age + ' thn (' + level + ')',
+                        program: subject,
+                        wa: phone,
+                        nominal: nominal,
+                        username: username,
+                        password: password
+                    })
+                });
+                const json = await res.json();
 
-            saveData();
-            closeModal('modal-student');
-            e.target.reset();
-            showToast(`Siswa "${name}" terdaftar & tagihan SPP otomatis dibuat!`, 'success');
-            renderView();
+                if (json.status !== 'success') {
+                    errEl.textContent = json.message || 'Gagal mendaftar. Coba username lain.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                appData.students.unshift({ id, name, age, level, subject, phone, status: 'Aktif', joinDate: '2026-12-22' });
+                appData.payments.unshift({
+                    id: 'INV-2612-' + String(appData.payments.length + 1).padStart(3, '0'),
+                    studentId: id,
+                    studentName: name,
+                    subject,
+                    month: 'Desember 2026',
+                    amount: nominal,
+                    status: 'Belum Lunas',
+                    paidDate: null,
+                    method: '-'
+                });
+                saveData();
+
+                closeModal('modal-student');
+                e.target.reset();
+                updateFeePreview();
+
+                if (currentRole === 'guest' && json.user) {
+                    saveSession(json.user);
+                    showToast(`Pendaftaran berhasil! Akun "${username}" aktif & Anda sudah masuk.`, 'success');
+                } else {
+                    showToast(`Siswa "${name}" terdaftar & akun "${username}" aktif di tab User!`, 'success');
+                    renderView();
+                }
+            } catch (err) {
+                errEl.textContent = 'Tidak dapat terhubung ke server. Coba lagi.';
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Daftar & Aktifkan Akun';
+            }
         }
-
         function renderStudentsView() {
             const list = appData.students.filter(s => {
                 const mF = studentFilter === 'Semua' || s.subject === studentFilter;
