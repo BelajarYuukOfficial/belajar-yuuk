@@ -195,7 +195,7 @@
                                     <span class="w-8 h-8 rounded-lg bg-by-purple-soft text-by-purple flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-book-open-reader"></i></span>
                                     <div>
                                         <p class="text-xs font-extrabold text-by-navy">Materi & Tugas</p>
-                                        <p class="text-[10px] text-by-navy/60">Modul & pengumpulan tugas</p>
+                                        <p class="text-[10px] text-by-navy/60">Modul & pemeriksaan/pengumpulan tugas</p>
                                     </div>
                                 </button>
                             </div>
@@ -259,7 +259,7 @@
     </footer>
 
     <!-- ============================================================
-         4. MODALS (LOGIN, KUITANSI SPP, KONFIRMASI, UPLOAD TUGAS)
+         4. MODALS (LOGIN, KUITANSI SPP, KONFIRMASI, UPLOAD & REVIEW TUGAS)
          ============================================================ -->
     <!-- Modal: Login Akun -->
     <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
@@ -389,6 +389,45 @@
         </div>
     </div>
 
+    <!-- Modal: Pemeriksaan Tugas oleh Admin / Guru -->
+    <div id="modal-review-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-amber-100 animate-view">
+            <div class="px-6 py-4 bg-by-purple text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check"></i> Periksa Tugas User
+                    </h3>
+                    <p id="review-task-title" class="text-xs text-white/90 font-semibold"></p>
+                </div>
+                <button type="button" onclick="closeModal('modal-review-task')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleConfirmReviewTask(event)" class="p-6 space-y-4">
+                <input type="hidden" id="review-task-id">
+                <div class="p-3.5 rounded-2xl bg-by-cream border border-amber-100 space-y-1">
+                    <p class="text-[11px] font-extrabold text-by-navy/60 uppercase">Detail Kiriman User</p>
+                    <p id="review-task-submission" class="text-xs font-bold text-by-navy break-words"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-by-navy mb-1">Catatan Pemeriksaan / Umpan Balik</label>
+                    <textarea
+                        id="review-task-feedback"
+                        rows="2"
+                        placeholder="Contoh: Bagus sekali, pelafalan dan jawaban sudah tepat."
+                        class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-purple/30 focus:border-by-purple outline-none"
+                    ></textarea>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('modal-review-task')" class="px-4 py-2 rounded-xl text-xs font-bold text-by-navy/70 hover:bg-slate-100">Tutup</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-by-purple hover:bg-by-navy transition-colors shadow-sm">
+                        <i class="fa-solid fa-check-double mr-1"></i> Tandai Sudah Diperiksa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // ============================================================
         // 1. STATE & LOCALSTORAGE DATA
@@ -442,7 +481,7 @@
 
         function isBillingCycleTriggerDate(d = new Date()) {
             const day = d.getDate();
-            const month = d.getMonth(); // 0-indexed (1 = Februari)
+            const month = d.getMonth();
             const year = d.getFullYear();
             if (month === 1) {
                 const lastDayOfFeb = new Date(year, 2, 0).getDate();
@@ -703,6 +742,20 @@
             if (sub === 'English') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-teal-soft text-by-teal border border-by-teal/30">English</span>`;
             if (sub === 'Math') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-yellow-soft text-amber-700 border border-by-yellow/40">Math</span>`;
             return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-purple-soft text-by-purple border border-by-purple/30">Keduanya</span>`;
+        }
+
+        function getTaskStatusBadge(status) {
+            const st = String(status || 'Belum Dikumpulkan').trim();
+            if (st === 'Sudah Diperiksa' || st === 'Diperiksa') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${escapeHtml(st)}</span>`;
+            }
+            if (st === 'Dikumpulkan') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-teal-soft text-by-teal">${escapeHtml(st)}</span>`;
+            }
+            if (st === 'Menunggu Review') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-yellow-soft text-amber-700">${escapeHtml(st)}</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-coral-soft text-by-coral">${escapeHtml(st)}</span>`;
         }
 
         function getAttendanceRatio() {
@@ -1040,7 +1093,7 @@
             const activeStu = appData.students.filter(st => st.status === 'Aktif').length;
             const attRatio = getAttendanceRatio();
             const sppLunas = appData.payments.filter(p => p.status === 'Lunas').reduce((a, b) => a + Number(b.amount || 0), 0);
-            const reviewTasks = appData.assignments.filter(t => t.status === 'Menunggu Review').length;
+            const reviewTasks = appData.assignments.filter(t => t.status === 'Menunggu Review' || t.status === 'Dikumpulkan').length;
 
             return `
             <!-- Hero / Admissions Banner -->
@@ -1145,12 +1198,12 @@
                     <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-coral hover:shadow-card-hover hover:-translate-y-1 transition-all">
                         <div class="flex items-start justify-between">
                             <div>
-                                <p class="text-xs font-extrabold text-by-navy/50 uppercase">Tugas Menunggu Review</p>
+                                <p class="text-xs font-extrabold text-by-navy/50 uppercase">Tugas Perlu Diperiksa</p>
                                 <h3 class="font-display font-extrabold text-3xl text-by-coral mt-1">${reviewTasks}</h3>
                             </div>
                             <div class="w-12 h-12 rounded-2xl bg-by-coral-soft text-by-coral flex items-center justify-center text-xl"><i class="fa-solid fa-list-check"></i></div>
                         </div>
-                        <p class="text-xs font-bold text-by-coral mt-3">Perlu dinilai guru</p>
+                        <p class="text-xs font-bold text-by-coral mt-3">Kiriman tugas user</p>
                     </div>
                 </section>
 
@@ -1707,7 +1760,7 @@
                                                 </button>
                                             ` : ''}
                                             ${p.status === 'Lunas' ? `
-                                                <button type="button" onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-by-cream text-by-navy border border-amber-200 hover:bg-by-yellow transition-colors inline-flex items-center gap-1">
+                                                <button type="button" onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-by-cream text-by-navy border border-amber-200 hover:bg-by-yellow transition-colors inline-flex items-center gap-1">
                                                     <i class="fa-solid fa-print"></i> Kuitansi
                                                 </button>
                                             ` : ''}
@@ -1890,11 +1943,11 @@
         }
 
         // ============================================================
-        // 8. MATERI & TUGAS
+        // 8. MATERI & TUGAS (PENGUMPULAN USER & PEMERIKSAAN ADMIN/GURU)
         // ============================================================
         function renderMaterialsView() {
-            const mats = appData.materials.filter(m => m.subject === materialTab);
-            const tasks = appData.assignments.filter(t => t.subject === materialTab);
+            const mats = appData.materials.filter(m => String(m.subject).trim().toLowerCase() === materialTab.toLowerCase());
+            const tasks = appData.assignments.filter(t => String(t.subject).trim().toLowerCase() === materialTab.toLowerCase());
             const isEng = materialTab === 'English';
             const canManageMaterials = currentRole === 'admin' || currentRole === 'guru';
 
@@ -1903,7 +1956,11 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="font-display font-extrabold text-3xl text-by-navy">Materi & Tugas Pembelajaran</h2>
-                        <p class="text-sm text-by-navy/60 font-semibold">Modul belajar dan daftar tugas terpisah untuk English & Math.</p>
+                        <p class="text-sm text-by-navy/60 font-semibold">${
+                            canManageMaterials
+                                ? 'Kelola modul belajar, buat tugas baru, dan periksa tugas yang sudah dikumpulkan user.'
+                                : 'Modul belajar dan daftar tugas terpisah untuk English & Math.'
+                        }</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="syncMaterialsAndTasksFromSheet(true)" class="px-4 py-2 rounded-xl bg-white hover:bg-by-cream text-by-navy border border-amber-200 text-xs font-extrabold shadow-sm">
@@ -1963,24 +2020,102 @@
 
                     <div class="space-y-4">
                         <h4 class="font-display font-bold text-lg text-by-navy">Daftar Tugas (${tasks.length})</h4>
-                        ${tasks.length === 0 ? `<div class="bg-white p-6 rounded-2xl border border-amber-100 text-xs font-bold text-by-navy/50">Belum ada tugas untuk ${materialTab}.</div>` : tasks.map(t => `
-                        <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <h5 class="font-extrabold text-by-navy">${escapeHtml(t.title)}</h5>
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.status === 'Dikumpulkan' ? 'bg-by-teal-soft text-by-teal' : t.status === 'Menunggu Review' ? 'bg-by-yellow-soft text-amber-700' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(t.status)}</span>
-                            </div>
-                            <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(formatDeadlineDisplay(t.deadline))}</p>
-                            <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
-                            ${t.submissionNote ? `<p class="text-[11px] font-bold text-by-teal bg-by-teal-soft/70 px-3 py-2 rounded-xl mb-3"><i class="fa-solid fa-paperclip mr-1"></i>${escapeHtml(t.submissionNote)}</p>` : ''}
-                            ${t.status === 'Belum Dikumpulkan' ? `
-                                <button type="button" onclick="submitTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> Kumpulkan Tugas
-                                </button>
-                            ` : ''}
-                        </div>`).join('')}
+                        ${tasks.length === 0 ? `<div class="bg-white p-6 rounded-2xl border border-amber-100 text-xs font-bold text-by-navy/50">Belum ada tugas untuk ${materialTab}.</div>` : tasks.map(t => {
+                            const isSubmitted = t.status === 'Dikumpulkan' || t.status === 'Menunggu Review';
+                            const isChecked = t.status === 'Sudah Diperiksa' || t.status === 'Diperiksa';
+
+                            let actionBtnHtml = '';
+                            if (canManageMaterials) {
+                                if (isSubmitted) {
+                                    actionBtnHtml = `
+                                        <button type="button" onclick="openReviewTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-purple text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-clipboard-check"></i> Periksa Tugas
+                                        </button>
+                                    `;
+                                } else if (isChecked) {
+                                    actionBtnHtml = `
+                                        <button type="button" onclick="openReviewTask('${escapeHtml(t.id)}')" class="px-3.5 py-1.5 rounded-xl bg-by-cream text-by-purple border border-by-purple/30 text-xs font-extrabold hover:bg-by-purple-soft transition-colors inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-circle-check"></i> Lihat / Edit Pemeriksaan
+                                        </button>
+                                    `;
+                                } else {
+                                    actionBtnHtml = `
+                                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-by-navy/50">
+                                            <i class="fa-regular fa-clock"></i> Menunggu user mengumpulkan tugas
+                                        </span>
+                                    `;
+                                }
+                            } else {
+                                if (t.status === 'Belum Dikumpulkan') {
+                                    actionBtnHtml = `
+                                        <button type="button" onclick="submitTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Kumpulkan Tugas
+                                        </button>
+                                    `;
+                                }
+                            }
+
+                            return `
+                            <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <h5 class="font-extrabold text-by-navy">${escapeHtml(t.title)}</h5>
+                                    ${getTaskStatusBadge(t.status)}
+                                </div>
+                                <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(formatDeadlineDisplay(t.deadline))}</p>
+                                <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
+                                ${t.submissionNote ? `<p class="text-[11px] font-bold text-by-teal bg-by-teal-soft/70 px-3 py-2 rounded-xl mb-3"><i class="fa-solid fa-paperclip mr-1"></i>${escapeHtml(t.submissionNote)}</p>` : ''}
+                                ${actionBtnHtml}
+                            </div>`;
+                        }).join('')}
                     </div>
                 </div>
             </div>`;
+        }
+
+        function openReviewTask(id) {
+            const t = appData.assignments.find(x => String(x.id) === String(id));
+            if (!t) return;
+            document.getElementById('review-task-id').value = t.id;
+            document.getElementById('review-task-title').textContent = `${t.title} (${t.subject})`;
+            document.getElementById('review-task-submission').textContent = t.submissionNote || 'Belum ada catatan kiriman dari user.';
+            document.getElementById('review-task-feedback').value = '';
+            openModal('modal-review-task');
+        }
+
+        function handleConfirmReviewTask(e) {
+            e.preventDefault();
+            const id = document.getElementById('review-task-id').value;
+            const feedback = document.getElementById('review-task-feedback').value.trim();
+            const t = appData.assignments.find(x => String(x.id) === String(id));
+            if (!t) return;
+
+            const reviewerName = currentUser ? (currentUser.nama || currentUser.username) : 'Admin/Guru';
+            const checkedAt = formatTodayDateStr(new Date());
+            const reviewNote = `Diperiksa oleh ${reviewerName} (${checkedAt})${feedback ? ` — Catatan: ${feedback}` : ''}`;
+
+            t.status = 'Sudah Diperiksa';
+            t.submissionNote = t.submissionNote
+                ? `${t.submissionNote} || ${reviewNote}`
+                : reviewNote;
+
+            saveData();
+
+            kirimKeSpreadsheet({
+                action: 'simpan_tugas',
+                task: {
+                    id: t.id,
+                    subject: t.subject || 'English',
+                    title: t.title || '',
+                    deadline: t.deadline || '',
+                    instruction: t.instruction || '',
+                    status: t.status,
+                    submissionNote: t.submissionNote
+                }
+            });
+
+            closeModal('modal-review-task');
+            showToast(`Tugas "${t.title}" telah ditandai Sudah Diperiksa.`, 'success');
+            renderView();
         }
 
         function handleAddMaterial(e) {
