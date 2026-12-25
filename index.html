@@ -898,10 +898,14 @@
             }
             if (tab === 'attendance' && !(currentRole === 'admin' || currentRole === 'guru')) {
                 showToast('Menu Absensi khusus untuk Admin atau Guru.', 'info');
+ }
                 return;
             }
             if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'orangtua')) {
                 showToast('Silakan masuk sebagai Admin atau Orangtua untuk mengakses menu Keuangan.', 'info');
+                if (tab === 'materials') {
+    syncMaterialsAndTasksFromSheet(false);
+}
                 return;
             }
             if (tab === 'payments') {
@@ -909,6 +913,9 @@
                 syncPaymentsFromSheet(false);
             }
             currentTab = tab;
+        if (tab === 'materials') {
+    syncMaterialsAndTasksFromSheet(false);
+}
             updateActiveNav();
             renderView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
