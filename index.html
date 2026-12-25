@@ -680,6 +680,17 @@
         // ============================================================
         const formatRp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
+        function formatDeadlineDisplay(dl) {
+            if (!dl) return '-';
+            const s = String(dl).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                return formatTodayDateStr(parsed);
+            }
+            return s.split('T')[0] || s;
+        }
+
         function escapeHtml(str) {
             return String(str ?? '')
                 .replace(/&/g, '&amp;')
@@ -1958,11 +1969,11 @@
                                 <h5 class="font-extrabold text-by-navy">${escapeHtml(t.title)}</h5>
                                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.status === 'Dikumpulkan' ? 'bg-by-teal-soft text-by-teal' : t.status === 'Menunggu Review' ? 'bg-by-yellow-soft text-amber-700' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(t.status)}</span>
                             </div>
-                            <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(t.deadline)}</p>
+                            <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(formatDeadlineDisplay(t.deadline))}</p>
                             <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
                             ${t.submissionNote ? `<p class="text-[11px] font-bold text-by-teal bg-by-teal-soft/70 px-3 py-2 rounded-xl mb-3"><i class="fa-solid fa-paperclip mr-1"></i>${escapeHtml(t.submissionNote)}</p>` : ''}
-                            ${currentRole === 'orangtua' && t.status === 'Belum Dikumpulkan' ? `
-                                <button onclick="submitTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5">
+                            ${t.status === 'Belum Dikumpulkan' ? `
+                                <button type="button" onclick="submitTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-cloud-arrow-up"></i> Kumpulkan Tugas
                                 </button>
                             ` : ''}
@@ -2104,8 +2115,11 @@
                         if (parsedMats.length > 0) {
                             const mapById = new Map(appData.materials.map(m => [String(m.id), m]));
                             parsedMats.forEach(pm => mapById.set(String(pm.id), pm));
-                            appData.materials = Array.from(mapById.values());
-                            updated = true;
+                            const nextMats = Array.from(mapById.values());
+                            if (JSON.stringify(nextMats) !== JSON.stringify(appData.materials)) {
+                                appData.materials = nextMats;
+                                updated = true;
+                            }
                         }
                     }
                 }
@@ -2122,7 +2136,7 @@
                                 id: String(r[0]).trim(),
                                 subject: String(r[1] || 'English').trim(),
                                 title: String(r[2] || '').trim(),
-                                deadline: String(r[3] || '').trim(),
+                                deadline: formatDeadlineDisplay(String(r[3] || '').trim()),
                                 instruction: String(r[4] || '').trim(),
                                 status: String(r[5] || 'Belum Dikumpulkan').trim(),
                                 submissionNote: r[6] ? String(r[6]).trim() : ''
@@ -2130,9 +2144,19 @@
                         }
                         if (parsedTasks.length > 0) {
                             const mapById = new Map(appData.assignments.map(t => [String(t.id), t]));
-                            parsedTasks.forEach(pt => mapById.set(String(pt.id), pt));
-                            appData.assignments = Array.from(mapById.values());
-                            updated = true;
+                            parsedTasks.forEach(pt => {
+                                const existing = mapById.get(String(pt.id));
+                                mapById.set(String(pt.id), {
+                                    ...existing,
+                                    ...pt,
+                                    submissionNote: pt.submissionNote || (existing ? existing.submissionNote : '')
+                                });
+                            });
+                            const nextTasks = Array.from(mapById.values());
+                            if (JSON.stringify(nextTasks) !== JSON.stringify(appData.assignments)) {
+                                appData.assignments = nextTasks;
+                                updated = true;
+                            }
                         }
                     }
                 }
@@ -2144,6 +2168,7 @@
                     }
                     if (notify) showToast('Materi & tugas tersinkronkan dari Google Sheets!', 'success');
                 } else if (notify) {
+                    if (!isFormFocused() && currentTab === 'materials') renderView();
                     showToast('Materi & tugas sudah paling baru.', 'info');
                 }
             } catch (err) {
