@@ -4268,17 +4268,17 @@
 
             if (fileUrl) {
 
-                linksHtml += `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-by-purple text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-up-right-from-square"></i> Buka File di Google Drive${t.submissionFileName ? `: ${escapeHtml(t.submissionFileName)}` : ''}</a>`;
+                linksHtml += `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-by-purple text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-up-right-from-square"></i> Periksa Lampiran di Folder Tugas Siswa${t.submissionFileName ? ` (${escapeHtml(t.submissionFileName)})` : ''}</a>`;
 
             } else if (t.submissionFileName) {
 
-                linksHtml += `<span class="text-[11px] font-bold text-by-navy/70"><i class="fa-solid fa-paperclip mr-1"></i>Nama File: ${escapeHtml(t.submissionFileName)} (tautan Drive belum tersedia/belum tersinkron)</span>`;
+                linksHtml += `<span class="text-[11px] font-bold text-by-navy/70"><i class="fa-solid fa-paperclip mr-1"></i>File: ${escapeHtml(t.submissionFileName)} (belum ada link Drive—pastikan Code.gs menyimpan ke FOLDER_TUGAS_SISWA & mengisi kolom submissionFileUrl)</span>`;
 
             }
 
             if (linkUrl && linkUrl !== fileUrl) {
 
-                linksHtml += `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-link"></i> Buka Tautan</a>`;
+                linksHtml += `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-link"></i> Buka Tautan Jawaban</a>`;
 
             }
 
@@ -4456,11 +4456,9 @@
 
                 appData.materials.unshift(newMat);
 
-                saveData();
 
 
-
-                kirimKeSpreadsheet({
+                const resp = await kirimKeSpreadsheet({
 
                     action: 'simpan_materi',
 
@@ -4473,6 +4471,18 @@
                 });
 
 
+
+                const returnedUrl = resp && (resp.fileUrl || (resp.material && resp.material.fileUrl));
+
+                if (returnedUrl) {
+
+                    newMat.fileUrl = returnedUrl;
+
+                }
+
+
+
+                saveData();
 
                 showToast('Materi baru berhasil ditambahkan!', 'success');
 
@@ -4572,11 +4582,9 @@
 
                 appData.assignments.unshift(newTask);
 
-                saveData();
 
 
-
-                kirimKeSpreadsheet({
+                const resp = await kirimKeSpreadsheet({
 
                     action: 'simpan_tugas',
 
@@ -4589,6 +4597,18 @@
                 });
 
 
+
+                const returnedUrl = resp && (resp.taskFileUrl || resp.fileUrl || (resp.task && resp.task.taskFileUrl));
+
+                if (returnedUrl) {
+
+                    newTask.taskFileUrl = returnedUrl;
+
+                }
+
+
+
+                saveData();
 
                 showToast('Tugas baru berhasil dibuat!', 'success');
 
@@ -4726,11 +4746,9 @@
 
                 t.submissionLink = link || '';
 
-                saveData();
 
 
-
-                kirimKeSpreadsheet({
+                const resp = await kirimKeSpreadsheet({
 
                     action: 'simpan_tugas',
 
@@ -4769,6 +4787,18 @@
                 });
 
 
+
+                const returnedUrl = resp && (resp.submissionFileUrl || resp.fileUrl || (resp.task && resp.task.submissionFileUrl));
+
+                if (returnedUrl) {
+
+                    t.submissionFileUrl = returnedUrl;
+
+                }
+
+
+
+                saveData();
 
                 closeModal('modal-submit-task');
 
@@ -5542,17 +5572,15 @@
 
                 console.log("SHEET_API_URL belum diisi. Data hanya disimpan di LocalStorage:", payload);
 
-                return;
+                return null;
 
             }
 
             try {
 
-                await fetch(SHEET_API_URL, {
+                const res = await fetch(SHEET_API_URL, {
 
                     method: "POST",
-
-                    mode: "no-cors",
 
                     headers: { "Content-Type": "text/plain" },
 
@@ -5560,11 +5588,23 @@
 
                 });
 
-                console.log("Berhasil dikirim ke Google Sheets:", payload.action);
+                const text = await res.text();
+
+                try {
+
+                    return JSON.parse(text);
+
+                } catch (_) {
+
+                    return { raw: text };
+
+                }
 
             } catch (err) {
 
                 console.error("Gagal mengirim ke Spreadsheet:", err);
+
+                return null;
 
             }
 
