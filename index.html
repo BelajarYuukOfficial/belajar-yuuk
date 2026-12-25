@@ -538,6 +538,8 @@
                 parsed.settings = normalizeSettings(parsed.settings);
                 if (!Array.isArray(parsed.payments)) parsed.payments = [...DEFAULT_DATA.payments];
                 if (!Array.isArray(parsed.students)) parsed.students = [...DEFAULT_DATA.students];
+                if (!Array.isArray(parsed.materials)) parsed.materials = [...DEFAULT_DATA.materials];
+                if (!Array.isArray(parsed.assignments)) parsed.assignments = [...DEFAULT_DATA.assignments];
                 return parsed;
             } catch (e) {
                 return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -898,24 +900,20 @@
             }
             if (tab === 'attendance' && !(currentRole === 'admin' || currentRole === 'guru')) {
                 showToast('Menu Absensi khusus untuk Admin atau Guru.', 'info');
- }
                 return;
             }
             if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'orangtua')) {
                 showToast('Silakan masuk sebagai Admin atau Orangtua untuk mengakses menu Keuangan.', 'info');
-                if (tab === 'materials') {
-    syncMaterialsAndTasksFromSheet(false);
-}
                 return;
             }
             if (tab === 'payments') {
                 ensureMonthlyInvoices(new Date(), true);
                 syncPaymentsFromSheet(false);
             }
+            if (tab === 'materials') {
+                syncMaterialsAndTasksFromSheet(false);
+            }
             currentTab = tab;
-        if (tab === 'materials') {
-    syncMaterialsAndTasksFromSheet(false);
-}
             updateActiveNav();
             renderView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1835,9 +1833,14 @@
                         <h2 class="font-display font-extrabold text-3xl text-by-navy">Materi & Tugas Pembelajaran</h2>
                         <p class="text-sm text-by-navy/60 font-semibold">Modul belajar dan daftar tugas terpisah untuk English & Math.</p>
                     </div>
-                    <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-amber-100 shadow-soft w-fit">
-                        <button onclick="materialTab='English'; renderView();" class="px-5 py-2 rounded-xl text-sm font-extrabold transition-all ${isEng ? 'bg-by-teal text-white shadow-sm' : 'text-by-navy hover:bg-by-cream'}">English</button>
-                        <button onclick="materialTab='Math'; renderView();" class="px-5 py-2 rounded-xl text-sm font-extrabold transition-all ${!isEng ? 'bg-by-yellow text-by-navy shadow-sm' : 'text-by-navy hover:bg-by-cream'}">Math</button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="syncMaterialsAndTasksFromSheet(true)" class="px-4 py-2 rounded-xl bg-white hover:bg-by-cream text-by-navy border border-amber-200 text-xs font-extrabold shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate mr-1.5 text-by-teal"></i> Sinkronkan
+                        </button>
+                        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-amber-100 shadow-soft w-fit">
+                            <button onclick="materialTab='English'; renderView();" class="px-5 py-2 rounded-xl text-sm font-extrabold transition-all ${isEng ? 'bg-by-teal text-white shadow-sm' : 'text-by-navy hover:bg-by-cream'}">English</button>
+                            <button onclick="materialTab='Math'; renderView();" class="px-5 py-2 rounded-xl text-sm font-extrabold transition-all ${!isEng ? 'bg-by-yellow text-by-navy shadow-sm' : 'text-by-navy hover:bg-by-cream'}">Math</button>
+                        </div>
                     </div>
                 </div>
 
@@ -1875,7 +1878,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="space-y-4">
                         <h4 class="font-display font-bold text-lg text-by-navy">Daftar Materi (${mats.length})</h4>
-                        ${mats.map(m => `
+                        ${mats.length === 0 ? `<div class="bg-white p-6 rounded-2xl border border-amber-100 text-xs font-bold text-by-navy/50">Belum ada materi untuk ${materialTab}.</div>` : mats.map(m => `
                         <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
                             <div class="flex items-center justify-between mb-2">
                                 <h5 class="font-extrabold text-by-navy">${escapeHtml(m.title)}</h5>
@@ -1888,7 +1891,7 @@
 
                     <div class="space-y-4">
                         <h4 class="font-display font-bold text-lg text-by-navy">Daftar Tugas (${tasks.length})</h4>
-                        ${tasks.map(t => `
+                        ${tasks.length === 0 ? `<div class="bg-white p-6 rounded-2xl border border-amber-100 text-xs font-bold text-by-navy/50">Belum ada tugas untuk ${materialTab}.</div>` : tasks.map(t => `
                         <div class="bg-white p-5 rounded-2xl shadow-soft border border-amber-100">
                             <div class="flex items-center justify-between gap-2 mb-1">
                                 <h5 class="font-extrabold text-by-navy">${escapeHtml(t.title)}</h5>
@@ -1897,7 +1900,7 @@
                             <p class="text-[11px] font-extrabold text-by-coral mb-2">Deadline: ${escapeHtml(t.deadline)}</p>
                             <p class="text-xs text-by-navy/70 mb-3">${escapeHtml(t.instruction)}</p>
                             ${currentRole === 'orangtua' && t.status === 'Belum Dikumpulkan' ? `
-                                <button onclick="submitTask('${t.id}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors">Kumpulkan Tugas</button>
+                                <button onclick="submitTask('${escapeHtml(t.id)}')" class="px-4 py-1.5 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-navy transition-colors">Kumpulkan Tugas</button>
                             ` : ''}
                         </div>`).join('')}
                     </div>
@@ -1907,41 +1910,151 @@
 
         function handleAddMaterial(e) {
             e.preventDefault();
-            appData.materials.unshift({
+            const newMat = {
                 id: 'MAT-' + Date.now(),
                 subject: materialTab,
                 level: document.getElementById('mat-level').value,
                 title: document.getElementById('mat-title').value.trim(),
                 link: document.getElementById('mat-link').value.trim(),
                 desc: document.getElementById('mat-desc').value.trim()
-            });
+            };
+            appData.materials.unshift(newMat);
             saveData();
+
+            kirimKeSpreadsheet({
+                action: 'tambah_materi',
+                id: newMat.id,
+                mapel: newMat.subject,
+                level: newMat.level,
+                judul: newMat.title,
+                link: newMat.link,
+                deskripsi: newMat.desc
+            });
+
             showToast('Materi baru berhasil ditambahkan!', 'success');
             renderView();
         }
 
         function handleAddTask(e) {
             e.preventDefault();
-            appData.assignments.unshift({
+            const newTask = {
                 id: 'TSK-' + Date.now(),
                 subject: materialTab,
                 title: document.getElementById('tsk-title').value.trim(),
                 deadline: document.getElementById('tsk-deadline').value,
                 instruction: document.getElementById('tsk-desc').value.trim(),
                 status: 'Belum Dikumpulkan'
-            });
+            };
+            appData.assignments.unshift(newTask);
             saveData();
+
+            kirimKeSpreadsheet({
+                action: 'tambah_tugas',
+                id: newTask.id,
+                mapel: newTask.subject,
+                judul: newTask.title,
+                deadline: newTask.deadline,
+                instruksi: newTask.instruction,
+                status: newTask.status
+            });
+
             showToast('Tugas baru berhasil dibuat!', 'success');
             renderView();
         }
 
         function submitTask(id) {
-            const t = appData.assignments.find(x => x.id === id);
+            const t = appData.assignments.find(x => String(x.id) === String(id));
             if (!t) return;
             t.status = 'Dikumpulkan';
             saveData();
+
+            kirimKeSpreadsheet({
+                action: 'kumpulkan_tugas',
+                id: t.id,
+                status: t.status,
+                dikumpulkanOleh: currentUser ? (currentUser.nama || currentUser.username) : 'Orangtua/Siswa',
+                tanggalKumpul: formatTodayDateStr(new Date())
+            });
+
             showToast(`Tugas "${t.title}" berhasil dikumpulkan!`, 'success');
             renderView();
+        }
+
+        async function syncMaterialsAndTasksFromSheet(notify = false) {
+            if (!SHEET_API_URL) return;
+            try {
+                const [resMat, resTask] = await Promise.all([
+                    fetch(`${SHEET_API_URL}?sheet=Materi&_t=${Date.now()}`, { cache: 'no-store' }),
+                    fetch(`${SHEET_API_URL}?sheet=Tugas&_t=${Date.now()}`, { cache: 'no-store' })
+                ]);
+
+                let updated = false;
+
+                if (resMat.ok) {
+                    const matRows = await resMat.json();
+                    if (Array.isArray(matRows) && matRows.length > 0) {
+                        const startIdx = (String(matRows[0][0] || '').toLowerCase() === 'id') ? 1 : 0;
+                        const parsedMats = [];
+                        for (let i = startIdx; i < matRows.length; i++) {
+                            const r = matRows[i];
+                            if (!r || !r[0] || !r[3]) continue;
+                            parsedMats.push({
+                                id: String(r[0]).trim(),
+                                subject: String(r[1] || 'English').trim(),
+                                level: String(r[2] || 'Beginner').trim(),
+                                title: String(r[3] || '').trim(),
+                                link: String(r[4] || '').trim(),
+                                desc: String(r[5] || '').trim()
+                            });
+                        }
+                        if (parsedMats.length > 0) {
+                            const mapById = new Map(appData.materials.map(m => [String(m.id), m]));
+                            parsedMats.forEach(pm => mapById.set(String(pm.id), pm));
+                            appData.materials = Array.from(mapById.values());
+                            updated = true;
+                        }
+                    }
+                }
+
+                if (resTask.ok) {
+                    const taskRows = await resTask.json();
+                    if (Array.isArray(taskRows) && taskRows.length > 0) {
+                        const startIdx = (String(taskRows[0][0] || '').toLowerCase() === 'id') ? 1 : 0;
+                        const parsedTasks = [];
+                        for (let i = startIdx; i < taskRows.length; i++) {
+                            const r = taskRows[i];
+                            if (!r || !r[0] || !r[2]) continue;
+                            parsedTasks.push({
+                                id: String(r[0]).trim(),
+                                subject: String(r[1] || 'English').trim(),
+                                title: String(r[2] || '').trim(),
+                                deadline: String(r[3] || '').trim(),
+                                instruction: String(r[4] || '').trim(),
+                                status: String(r[5] || 'Belum Dikumpulkan').trim()
+                            });
+                        }
+                        if (parsedTasks.length > 0) {
+                            const mapById = new Map(appData.assignments.map(t => [String(t.id), t]));
+                            parsedTasks.forEach(pt => mapById.set(String(pt.id), pt));
+                            appData.assignments = Array.from(mapById.values());
+                            updated = true;
+                        }
+                    }
+                }
+
+                if (updated) {
+                    saveData();
+                    if (!isFormFocused() && (currentTab === 'materials' || currentTab === 'dashboard')) {
+                        renderView();
+                    }
+                    if (notify) showToast('Materi & tugas tersinkronkan dari Google Sheets!', 'success');
+                } else if (notify) {
+                    showToast('Materi & tugas sudah paling baru.', 'info');
+                }
+            } catch (err) {
+                console.error('Gagal sinkronisasi Materi & Tugas:', err);
+                if (notify) showToast('Gagal mengambil data Materi & Tugas dari Google Sheets.', 'error');
+            }
         }
 
         // ============================================================
@@ -2262,12 +2375,14 @@
             applyRoleUI();
             syncSettingsFromSheet(false);
             syncPaymentsFromSheet(false);
+            syncMaterialsAndTasksFromSheet(false);
             verifyActiveSession();
 
             setInterval(() => {
                 if (document.visibilityState === 'visible' && !isFormFocused()) {
                     ensureMonthlyInvoices(new Date(), true);
                     syncSettingsFromSheet(false);
+                    syncMaterialsAndTasksFromSheet(false);
                     verifyActiveSession();
                 }
             }, 15000);
