@@ -491,10 +491,10 @@
                 { id: 'MAT-4', subject: 'Math', level: 'Advanced', title: 'Problem Solving & Logic Puzzles', link: 'https://docs.google.com', desc: 'Latihan logika matematika dan soal cerita bertahap untuk melatih daya nalar.' }
             ],
             assignments: [
-                { id: 'TSK-1', subject: 'English', title: 'Speaking Video: My Favorite Hobby', deadline: '2026-12-28', instruction: 'Rekam video berdurasi 1 menit menceritakan hobi favoritmu dalam Bahasa Inggris.', status: 'Menunggu Review' },
-                { id: 'TSK-2', subject: 'English', title: 'Vocabulary Match: At School', deadline: '2026-12-30', instruction: 'Pasangkan 15 kosakata perlengkapan sekolah dengan arti dan gambarnya.', status: 'Belum Dikumpulkan' },
-                { id: 'TSK-3', subject: 'Math', title: 'Tantangan Logika: Soal Cerita Pecahan', deadline: '2026-12-27', instruction: 'Selesaikan 10 soal cerita pecahan langkah demi langkah di buku tugas.', status: 'Menunggu Review' },
-                { id: 'TSK-4', subject: 'Math', title: 'Kuis Cepat: Perkalian & Pembagian', deadline: '2026-12-31', instruction: 'Kerjakan 20 soal latihan dasar tanpa kalkulator untuk melatih kecepatan berhitung.', status: 'Belum Dikumpulkan' }
+                { id: 'TSK-1', subject: 'English', title: 'Speaking Video: My Favorite Hobby', deadline: '2026-12-28', instruction: 'Rekam video berdurasi 1 menit menceritakan hobi favoritmu dalam Bahasa Inggris.', status: 'Menunggu Review', submissionNote: '' },
+                { id: 'TSK-2', subject: 'English', title: 'Vocabulary Match: At School', deadline: '2026-12-30', instruction: 'Pasangkan 15 kosakata perlengkapan sekolah dengan arti dan gambarnya.', status: 'Belum Dikumpulkan', submissionNote: '' },
+                { id: 'TSK-3', subject: 'Math', title: 'Tantangan Logika: Soal Cerita Pecahan', deadline: '2026-12-27', instruction: 'Selesaikan 10 soal cerita pecahan langkah demi langkah di buku tugas.', status: 'Menunggu Review', submissionNote: '' },
+                { id: 'TSK-4', subject: 'Math', title: 'Kuis Cepat: Perkalian & Pembagian', deadline: '2026-12-31', instruction: 'Kerjakan 20 soal latihan dasar tanpa kalkulator untuk melatih kecepatan berhitung.', status: 'Belum Dikumpulkan', submissionNote: '' }
             ]
         };
 
@@ -1922,13 +1922,8 @@
             saveData();
 
             kirimKeSpreadsheet({
-                action: 'tambah_materi',
-                id: newMat.id,
-                mapel: newMat.subject,
-                level: newMat.level,
-                judul: newMat.title,
-                link: newMat.link,
-                deskripsi: newMat.desc
+                action: 'simpan_materi',
+                material: newMat
             });
 
             showToast('Materi baru berhasil ditambahkan!', 'success');
@@ -1943,19 +1938,15 @@
                 title: document.getElementById('tsk-title').value.trim(),
                 deadline: document.getElementById('tsk-deadline').value,
                 instruction: document.getElementById('tsk-desc').value.trim(),
-                status: 'Belum Dikumpulkan'
+                status: 'Belum Dikumpulkan',
+                submissionNote: ''
             };
             appData.assignments.unshift(newTask);
             saveData();
 
             kirimKeSpreadsheet({
-                action: 'tambah_tugas',
-                id: newTask.id,
-                mapel: newTask.subject,
-                judul: newTask.title,
-                deadline: newTask.deadline,
-                instruksi: newTask.instruction,
-                status: newTask.status
+                action: 'simpan_tugas',
+                task: newTask
             });
 
             showToast('Tugas baru berhasil dibuat!', 'success');
@@ -1965,15 +1956,23 @@
         function submitTask(id) {
             const t = appData.assignments.find(x => String(x.id) === String(id));
             if (!t) return;
+            const collectorName = currentUser ? (currentUser.nama || currentUser.username) : 'Orangtua/Siswa';
+            const submittedAt = formatTodayDateStr(new Date());
             t.status = 'Dikumpulkan';
+            t.submissionNote = `Dikumpulkan oleh ${collectorName} pada ${submittedAt}`;
             saveData();
 
             kirimKeSpreadsheet({
-                action: 'kumpulkan_tugas',
-                id: t.id,
-                status: t.status,
-                dikumpulkanOleh: currentUser ? (currentUser.nama || currentUser.username) : 'Orangtua/Siswa',
-                tanggalKumpul: formatTodayDateStr(new Date())
+                action: 'simpan_tugas',
+                task: {
+                    id: t.id,
+                    subject: t.subject || 'English',
+                    title: t.title || '',
+                    deadline: t.deadline || '',
+                    instruction: t.instruction || '',
+                    status: t.status,
+                    submissionNote: t.submissionNote
+                }
             });
 
             showToast(`Tugas "${t.title}" berhasil dikumpulkan!`, 'success');
@@ -2030,7 +2029,8 @@
                                 title: String(r[2] || '').trim(),
                                 deadline: String(r[3] || '').trim(),
                                 instruction: String(r[4] || '').trim(),
-                                status: String(r[5] || 'Belum Dikumpulkan').trim()
+                                status: String(r[5] || 'Belum Dikumpulkan').trim(),
+                                submissionNote: r[6] ? String(r[6]).trim() : ''
                             });
                         }
                         if (parsedTasks.length > 0) {
