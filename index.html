@@ -147,27 +147,36 @@
                             Program <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
                         </button>
                         <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full pt-2 w-60">
-                            <div class="bg-white rounded-2xl shadow-xl border border-amber-100 p-2 space-y-1">
-                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-lg bg-by-teal text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-language"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">English Class</p>
-                                        <p class="text-[10px] text-by-navy/60">Grammar, Speaking & Listening</p>
+                            <div id="program-dropdown-content" class="bg-white rounded-2xl shadow-xl border border-amber-100 p-2.5 space-y-1.5">
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-by-teal text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-language"></i></span>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-by-navy">Bahasa Inggris</p>
+                                            <p class="text-[10px] text-by-navy/60">Grammar, Speaking & Listening</p>
+                                        </div>
                                     </div>
+                                    <span id="drop-price-eng" class="text-[11px] font-extrabold text-by-teal shrink-0">Rp 250.000</span>
                                 </button>
-                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-yellow-soft transition-colors flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-lg bg-by-yellow text-by-navy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-square-root-variable"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Math Class</p>
-                                        <p class="text-[10px] text-by-navy/60">Numbers, Logic & Problem Solving</p>
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-yellow-soft transition-colors flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-by-yellow text-by-navy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-square-root-variable"></i></span>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-by-navy">Matematika</p>
+                                            <p class="text-[10px] text-by-navy/60">Numbers, Logic & Problem Solving</p>
+                                        </div>
                                     </div>
+                                    <span id="drop-price-math" class="text-[11px] font-extrabold text-amber-600 shrink-0">Rp 250.000</span>
                                 </button>
-                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-lg bg-by-purple text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-child-reaching"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Paket Bundling & Biaya</p>
-                                        <p class="text-[10px] text-by-navy/60">Usia 6–15 Tahun • Info SPP</p>
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-8 h-8 rounded-lg bg-by-purple text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-child-reaching"></i></span>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-by-navy">Paket Bundling</p>
+                                            <p class="text-[10px] text-by-navy/60">English + Math • Usia 6–15 thn</p>
+                                        </div>
                                     </div>
+                                    <span id="drop-price-bundle" class="text-[11px] font-extrabold text-by-purple shrink-0">Rp 450.000</span>
                                 </button>
                             </div>
                         </div>
@@ -750,6 +759,7 @@
                 localStorage.removeItem(STORAGE_KEY);
                 appData = loadData();
                 renderFooter();
+            syncProgramDropdownPrices();
                 showToast('Data demo berhasil direset!', 'success');
                 renderView();
             });
@@ -1205,7 +1215,7 @@
                                 <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-lg shadow-by-coral/30 transition-all hover:-translate-y-0.5 flex items-center gap-2">
                                     <i class="fa-solid fa-user-plus"></i> Daftar Siswa Baru
                                 </button>
-                                <button onclick="scrollToSection('section-program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-cream text-by-navy border-2 border-by-navy/15 text-sm font-extrabold shadow-sm transition-all flex items-center gap-2">
+                                <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-cream text-by-navy border-2 border-by-navy/15 text-sm font-extrabold shadow-sm transition-all flex items-center gap-2">
                                     <i class="fa-solid fa-compass text-by-teal"></i> Lihat Program
                                 </button>
                             </div>
@@ -1292,43 +1302,7 @@
                     </div>
                 </section>
 
-                <section id="section-program" class="scroll-mt-24">
-                    <div class="text-center max-w-2xl mx-auto mb-8">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-by-teal">${escapeHtml(s.programKicker)}</span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-by-navy mt-1">${escapeHtml(s.programTitle)}</h2>
-                        <p class="text-sm text-by-navy/70 mt-2 font-semibold">${escapeHtml(s.programDesc)}</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-teal hover:shadow-card-hover transition-all">
-                            <span class="inline-block px-4 py-1 rounded-full bg-by-teal text-white font-display font-bold text-base mb-4">${escapeHtml(s.engTitle)}</span>
-                            <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
-                                ${s.engItems.map(item => `<li><i class="fa-solid fa-circle-check text-by-teal mr-2"></i>${escapeHtml(item)}</li>`).join('')}
-                            </ul>
-                            <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.engPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
-                        </div>
 
-                        <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-yellow hover:shadow-card-hover transition-all">
-                            <span class="inline-block px-4 py-1 rounded-full bg-by-yellow text-by-navy font-display font-bold text-base mb-4">${escapeHtml(s.mathTitle)}</span>
-                            <ul class="space-y-2.5 text-sm font-bold text-by-navy/80 mb-5">
-                                ${s.mathItems.map(item => `<li><i class="fa-solid fa-circle-check text-by-yellow mr-2"></i>${escapeHtml(item)}</li>`).join('')}
-                            </ul>
-                            <p class="font-display font-extrabold text-xl text-by-navy">${escapeHtml(s.mathPrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
-                        </div>
-
-                        <div class="bg-white rounded-3xl p-7 shadow-soft border-t-4 border-by-purple flex flex-col justify-between items-center text-center hover:shadow-card-hover transition-all">
-                            <div>
-                                <p class="font-display font-bold text-lg text-by-navy">${escapeHtml(s.bundleTitle)}</p>
-                                <p class="font-display font-extrabold text-4xl my-2">
-                                    <span class="text-by-teal">${escapeHtml(s.bundleAgeMin)}</span><span class="text-by-navy">–</span><span class="text-by-yellow">${escapeHtml(s.bundleAgeMax)}</span>
-                                    <span class="text-lg text-by-navy font-bold">${escapeHtml(s.bundleAgeUnit)}</span>
-                                </p>
-                                <span class="inline-block px-4 py-1 rounded-full bg-by-purple text-white text-xs font-extrabold shadow-sm mb-3">${escapeHtml(s.bundleBadge)}</span>
-                                <p class="text-xs font-bold text-by-navy/60">${escapeHtml(s.bundleDesc)}</p>
-                            </div>
-                            <p class="font-display font-extrabold text-2xl text-by-purple mt-4">${escapeHtml(s.bundlePrice)} <span class="text-xs font-sans text-by-navy/50">/ bulan</span></p>
-                        </div>
-                    </div>
-                </section>
 
                 <section class="bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-amber-100">
                     <div class="text-center max-w-xl mx-auto mb-8">
@@ -2652,6 +2626,18 @@
         // ============================================================
         // 8B. HALAMAN PROGRAM & INFO BIAYA + GALERI KEGIATAN
         // ============================================================
+        
+        function syncProgramDropdownPrices() {
+            const s = (appData && appData.settings) ? appData.settings : DEFAULT_SETTINGS;
+            const prices = getDynamicPrices();
+            const eEl = document.getElementById('drop-price-eng');
+            const mEl = document.getElementById('drop-price-math');
+            const bEl = document.getElementById('drop-price-bundle');
+            if (eEl) eEl.textContent = s.engPrice || formatRp(prices.English);
+            if (mEl) mEl.textContent = s.mathPrice || formatRp(prices.Math);
+            if (bEl) bEl.textContent = s.bundlePrice || formatRp(prices.Keduanya);
+        }
+
         function renderProgramView() {
             const s = appData.settings || DEFAULT_SETTINGS;
             const prices = getDynamicPrices();
