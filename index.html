@@ -143,35 +143,39 @@
 
                     <!-- Program Dropdown -->
                     <div class="relative nav-dropdown">
-                        <button onclick="scrollToSection('section-program')" class="px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
+                        <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
                             Program <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
                         </button>
                         <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full pt-2 w-60">
                             <div class="bg-white rounded-2xl shadow-xl border border-amber-100 p-2 space-y-1">
-                                <button onclick="scrollToSection('section-program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center gap-3">
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center gap-3">
                                     <span class="w-8 h-8 rounded-lg bg-by-teal text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-language"></i></span>
                                     <div>
                                         <p class="text-xs font-extrabold text-by-navy">English Class</p>
                                         <p class="text-[10px] text-by-navy/60">Grammar, Speaking & Listening</p>
                                     </div>
                                 </button>
-                                <button onclick="scrollToSection('section-program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-yellow-soft transition-colors flex items-center gap-3">
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-yellow-soft transition-colors flex items-center gap-3">
                                     <span class="w-8 h-8 rounded-lg bg-by-yellow text-by-navy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-square-root-variable"></i></span>
                                     <div>
                                         <p class="text-xs font-extrabold text-by-navy">Math Class</p>
                                         <p class="text-[10px] text-by-navy/60">Numbers, Logic & Problem Solving</p>
                                     </div>
                                 </button>
-                                <button onclick="scrollToSection('section-program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center gap-3">
+                                <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center gap-3">
                                     <span class="w-8 h-8 rounded-lg bg-by-purple text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-child-reaching"></i></span>
                                     <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Usia 6–15 Tahun</p>
-                                        <p class="text-[10px] text-by-navy/60">Beginner to Advanced</p>
+                                        <p class="text-xs font-extrabold text-by-navy">Paket Bundling & Biaya</p>
+                                        <p class="text-[10px] text-by-navy/60">Usia 6–15 Tahun • Info SPP</p>
                                     </div>
                                 </button>
                             </div>
                         </div>
                     </div>
+
+                    <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
+                        <i class="fa-regular fa-images text-xs opacity-75"></i> Galeri
+                    </button>
 
                     <button onclick="navigateTo('students')" data-nav="students" id="nav-students-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
                         Pendaftaran
@@ -217,8 +221,8 @@
                 <div class="flex items-center gap-2.5 shrink-0">
                     <div id="auth-area-desktop" class="hidden sm:flex items-center gap-2"></div>
 
-                    <!-- Prominent CTA Button -->
-                    <button onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
+                    <!-- Prominent CTA Button (Tampil untuk pengunjung) -->
+                    <button id="btn-cta-register" onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
                         <i class="fa-solid fa-user-plus"></i> Daftar Sekarang
                     </button>
 
@@ -234,14 +238,15 @@
         <div id="mobile-menu" class="hidden lg:hidden border-t border-amber-100 bg-white px-4 py-4 space-y-2 shadow-lg">
             <div id="auth-area-mobile" class="mb-3 sm:hidden"></div>
             <button onclick="navigateTo('dashboard'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Beranda</button>
-            <button onclick="scrollToSection('section-program'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Program (English & Math)</button>
+            <button onclick="navigateTo('program'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Program & Biaya (English & Math)</button>
+            <button onclick="navigateTo('gallery'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Galeri Kegiatan</button>
             <button onclick="navigateTo('students'); toggleMobileMenu();" id="nav-students-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pendaftaran & Data Siswa</button>
             <button onclick="navigateTo('attendance'); toggleMobileMenu();" id="nav-att-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Absensi Pembelajaran</button>
             <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Materi & Tugas</button>
             <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Keuangan & SPP</button>
             <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pengaturan Teks (Admin)</button>
             <button onclick="navigateTo('accounts'); toggleMobileMenu();" id="nav-accounts-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Pengaturan Akun (Admin)</button>
-            <button onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
+            <button id="btn-cta-register-mobile" onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
                 <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Sekarang
             </button>
         </div>
@@ -984,6 +989,12 @@
             if (elAttM) elAttM.style.display = showAtt ? 'block' : 'none';
             if (elPayM) elPayM.style.display = showPayments ? 'block' : 'none';
             if (elSetM) elSetM.style.display = showSettings ? 'block' : 'none';
+
+            const ctaDesktop = document.getElementById('btn-cta-register');
+            const ctaMobile = document.getElementById('btn-cta-register-mobile');
+            const hideRegisterCta = (role === 'orangtua');
+            if (ctaDesktop) ctaDesktop.style.display = hideRegisterCta ? 'none' : '';
+            if (ctaMobile) ctaMobile.style.display = hideRegisterCta ? 'none' : '';
 
             if ((currentTab === 'students' && !showStudents) ||
                 (currentTab === 'accounts' && !showAccounts) ||
@@ -2924,16 +2935,14 @@
             if (!confirm(`Hapus data pembayaran ${paymentId}? Tindakan ini tidak bisa dibatalkan.`)) return;
 
             appData.payments = (appData.payments || []).filter(p => String(p.id) !== String(paymentId));
-            try {
-                localStorage.setItem('by_payments_cache_v1', JSON.stringify(appData.payments));
-            } catch (e) {}
+            saveData();
 
             renderView();
             showToast('Data pembayaran dihapus.', 'success');
 
-            if (typeof GAS_WEB_APP_URL !== 'undefined' && GAS_WEB_APP_URL) {
+            if (typeof SHEET_API_URL !== 'undefined' && SHEET_API_URL) {
                 try {
-                    await fetch(GAS_WEB_APP_URL, {
+                    await fetch(SHEET_API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
@@ -3014,9 +3023,9 @@
 
         async function loadAccountsFromSheet(showNotification) {
             if (currentRole !== 'admin') return;
-            if (typeof GAS_WEB_APP_URL === 'undefined' || !GAS_WEB_APP_URL) return;
+            if (typeof SHEET_API_URL === 'undefined' || !SHEET_API_URL) return;
             try {
-                const url = `${GAS_WEB_APP_URL}?action=daftar_akun&t=${Date.now()}`;
+                const url = `${SHEET_API_URL}?action=daftar_akun&t=${Date.now()}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 if (data && Array.isArray(data.accounts)) {
@@ -3040,9 +3049,9 @@
             );
             if (currentTab === 'accounts') renderView();
 
-            if (typeof GAS_WEB_APP_URL !== 'undefined' && GAS_WEB_APP_URL) {
+            if (typeof SHEET_API_URL !== 'undefined' && SHEET_API_URL) {
                 try {
-                    const res = await fetch(GAS_WEB_APP_URL, {
+                    const res = await fetch(SHEET_API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
@@ -3065,36 +3074,7 @@
                 }
             }
         }
-async function deletePaymentRecord(paymentId) {
-    if (currentRole !== 'admin') return;
-    if (!paymentId) return;
-    if (!confirm(`Hapus data pembayaran ${paymentId}? Tindakan ini tidak bisa dibatalkan.`)) return;
 
-    appData.payments = (appData.payments || []).filter(p => String(p.id) !== String(paymentId));
-    try {
-        localStorage.setItem('by_payments_cache_v1', JSON.stringify(appData.payments));
-    } catch (e) {}
-
-    renderView();
-    showToast('Data pembayaran dihapus.', 'success');
-
-    if (typeof SHEET_API_URL !== 'undefined' && SHEET_API_URL) {
-        try {
-            await fetch(SHEET_API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                    action: 'hapus_pembayaran',
-                    id: paymentId,
-                    actorRole: currentRole,
-                    actorUser: currentUser ? currentUser.username : ''
-                })
-            });
-        } catch (err) {
-            console.warn('Gagal sinkron hapus pembayaran ke Sheet:', err);
-        }
-    }
-}
         window.onload = function() {
             ensureMonthlyInvoices(new Date(), true);
             renderFooter();
