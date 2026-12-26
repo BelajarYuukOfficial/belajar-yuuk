@@ -208,6 +208,8 @@
 
                     <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
                         <i class="fa-solid fa-sliders text-xs opacity-75"></i> Pengaturan
+                    </button> <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5" style="display:none;">
+                        <i class="fa-solid fa-user-gear text-xs opacity-75"></i> Akun
                     </button>
                 </nav>
 
@@ -238,6 +240,7 @@
             <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Materi & Tugas</button>
             <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Keuangan & SPP</button>
             <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pengaturan Teks (Admin)</button>
+            <button onclick="navigateTo('accounts'); toggleMobileMenu();" id="nav-accounts-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Pengaturan Akun (Admin)</button>
             <button onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
                 <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Sekarang
             </button>
@@ -958,6 +961,7 @@
             const showAtt = isAdmin || isGuru;
             const showPayments = isAdmin || role === 'orangtua';
             const showSettings = isAdmin;
+            const showAccounts = isAdmin;
 
             const elStuD = document.getElementById('nav-students-desktop');
             const elAttDrop = document.getElementById('nav-att-drop');
@@ -966,6 +970,8 @@
             const elStuM = document.getElementById('nav-students-mobile');
             const elAttM = document.getElementById('nav-att-mobile');
             const elPayM = document.getElementById('nav-payments-mobile');
+            const elAccD = document.getElementById('nav-accounts-desktop');
+            const elAccM = document.getElementById('nav-accounts-mobile');
             const elSetM = document.getElementById('nav-settings-mobile');
 
             if (elStuD) elStuD.style.display = showStudents ? 'flex' : 'none';
@@ -973,11 +979,14 @@
             if (elPayD) elPayD.style.display = showPayments ? 'flex' : 'none';
             if (elSetD) elSetD.style.display = showSettings ? 'flex' : 'none';
             if (elStuM) elStuM.style.display = showStudents ? 'block' : 'none';
+            if (elAccD) elAccD.style.display = showAccounts ? 'flex' : 'none';
+            if (elAccM) elAccM.style.display = showAccounts ? 'block' : 'none';
             if (elAttM) elAttM.style.display = showAtt ? 'block' : 'none';
             if (elPayM) elPayM.style.display = showPayments ? 'block' : 'none';
             if (elSetM) elSetM.style.display = showSettings ? 'block' : 'none';
 
             if ((currentTab === 'students' && !showStudents) ||
+                (currentTab === 'accounts' && !showAccounts) ||
                 (currentTab === 'attendance' && !showAtt) ||
                 (currentTab === 'payments' && !showPayments) ||
                 (currentTab === 'settings' && !showSettings)) {
@@ -1114,6 +1123,9 @@
                 main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderMaterialsView()}</div>`;
             } else if (currentTab === 'settings') {
                 main.innerHTML = `<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderSettingsView()}</div>`;
+                } else if (currentTab === 'accounts') {
+            main.innerHTML = `<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderAccountsView()}</div>`;
+            loadAccountsFromSheet(false);
             }
         }
 
@@ -1789,6 +1801,11 @@
                                                 <button type="button" onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-by-cream text-by-navy border border-amber-200 hover:bg-by-yellow transition-colors inline-flex items-center gap-1">
                                                     <i class="fa-solid fa-print"></i> Kuitansi
                                                 </button>
+                                                ${currentRole === 'admin' ? `
+                        <button type="button" onclick="deletePaymentRecord('${escapeHtml(p.id)}')" title="Hapus data pembayaran" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 transition-colors">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    ` : ''}
                                             ` : ''}
                                         </td>
                                     </tr>`;
@@ -2901,7 +2918,183 @@
                 }
             }
         }
+        async function deletePaymentRecord(paymentId) {
+            if (currentRole !== 'admin') return;
+            if (!paymentId) return;
+            if (!confirm(`Hapus data pembayaran ${paymentId}? Tindakan ini tidak bisa dibatalkan.`)) return;
 
+            appData.payments = (appData.payments || []).filter(p => String(p.id) !== String(paymentId));
+            try {
+                localStorage.setItem('by_payments_cache_v1', JSON.stringify(appData.payments));
+            } catch (e) {}
+
+            renderView();
+            showToast('Data pembayaran dihapus.', 'success');
+
+            if (typeof GAS_WEB_APP_URL !== 'undefined' && GAS_WEB_APP_URL) {
+                try {
+                    await fetch(GAS_WEB_APP_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'hapus_pembayaran',
+                            id: paymentId,
+                            actorRole: currentRole,
+                            actorUser: currentUser ? currentUser.username : ''
+                        })
+                    });
+                } catch (err) {
+                    console.warn('Gagal sinkron hapus pembayaran ke Sheet:', err);
+                }
+            }
+        }
+
+        let managedAccountsCache = [];
+
+        function renderAccountsView() {
+            if (currentRole !== 'admin') {
+                return `<div class="bg-white rounded-3xl p-8 border border-amber-100 text-center font-bold text-by-navy/70">Akses khusus Admin.</div>`;
+            }
+
+            const rowsHtml = managedAccountsCache.length === 0
+                ? `<tr><td colspan="5" class="px-6 py-8 text-center text-sm font-bold text-by-navy/50">Memuat data akun...</td></tr>`
+                : managedAccountsCache.map(acc => {
+                    const isActive = String(acc.status || 'aktif').toLowerCase() !== 'nonaktif';
+                    return `
+                        <tr class="hover:bg-by-cream/40">
+                            <td class="px-5 py-4 font-mono text-xs font-bold text-by-navy">${escapeHtml(acc.username || '')}</td>
+                            <td class="px-5 py-4 font-extrabold text-by-navy">${escapeHtml(acc.nama || '-')}</td>
+                            <td class="px-5 py-4 text-xs font-extrabold uppercase text-by-navy/70">${escapeHtml(acc.role || '-')}</td>
+                            <td class="px-5 py-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${isActive ? 'bg-by-teal-soft text-by-teal' : 'bg-red-100 text-red-600'}">
+                                    ${isActive ? 'Aktif' : 'Nonaktif'}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4 text-right">
+                                <button type="button" onclick="toggleAccountStatus('${escapeHtml(acc.username || '')}', '${isActive ? 'aktif' : 'nonaktif'}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${isActive ? 'bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200' : 'bg-by-teal text-white hover:bg-by-navy'}">
+                                    ${isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-display font-extrabold text-3xl text-by-navy">Manajemen Akun</h2>
+                            <p class="text-sm text-by-navy/60 font-semibold">Aktifkan atau nonaktifkan akses login akun Guru dan Orangtua/Siswa.</p>
+                        </div>
+                        <button type="button" onclick="loadAccountsFromSheet(true)" class="px-4 py-2.5 rounded-xl bg-white hover:bg-by-cream text-by-navy text-xs font-extrabold border border-amber-200 shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate mr-1.5 text-by-teal"></i> Muat Ulang Akun
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-by-cream text-by-navy/70 text-[11px] uppercase font-extrabold">
+                                    <tr>
+                                        <th class="px-5 py-4">Username</th>
+                                        <th class="px-5 py-4">Nama</th>
+                                        <th class="px-5 py-4">Role</th>
+                                        <th class="px-5 py-4">Status</th>
+                                        <th class="px-5 py-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-amber-100/70">
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadAccountsFromSheet(showNotification) {
+            if (currentRole !== 'admin') return;
+            if (typeof GAS_WEB_APP_URL === 'undefined' || !GAS_WEB_APP_URL) return;
+            try {
+                const url = `${GAS_WEB_APP_URL}?action=daftar_akun&t=${Date.now()}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && Array.isArray(data.accounts)) {
+                    managedAccountsCache = data.accounts;
+                    if (currentTab === 'accounts') {
+                        renderView();
+                    }
+                    if (showNotification) showToast('Daftar akun diperbarui.', 'success');
+                }
+            } catch (err) {
+                console.warn('Gagal memuat daftar akun:', err);
+                if (showNotification) showToast('Gagal memuat daftar akun.', 'error');
+            }
+        }
+
+        async function toggleAccountStatus(username, currentStatus) {
+            if (currentRole !== 'admin' || !username) return;
+            const nextStatus = currentStatus === 'aktif' ? 'nonaktif' : 'aktif';
+            managedAccountsCache = managedAccountsCache.map(acc =>
+                String(acc.username) === String(username) ? { ...acc, status: nextStatus } : acc
+            );
+            if (currentTab === 'accounts') renderView();
+
+            if (typeof GAS_WEB_APP_URL !== 'undefined' && GAS_WEB_APP_URL) {
+                try {
+                    const res = await fetch(GAS_WEB_APP_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'ubah_status_akun',
+                            username: username,
+                            status: nextStatus,
+                            actorRole: currentRole
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (data && data.ok === false) {
+                        showToast(data.message || 'Gagal mengubah status akun.', 'error');
+                        loadAccountsFromSheet(false);
+                        return;
+                    }
+                    showToast(`Akun ${username} diubah menjadi ${nextStatus}.`, 'success');
+                } catch (err) {
+                    console.warn('Gagal sinkron status akun:', err);
+                    showToast('Gagal menyimpan status akun ke server.', 'error');
+                }
+            }
+        }
+async function deletePaymentRecord(paymentId) {
+    if (currentRole !== 'admin') return;
+    if (!paymentId) return;
+    if (!confirm(`Hapus data pembayaran ${paymentId}? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+    appData.payments = (appData.payments || []).filter(p => String(p.id) !== String(paymentId));
+    try {
+        localStorage.setItem('by_payments_cache_v1', JSON.stringify(appData.payments));
+    } catch (e) {}
+
+    renderView();
+    showToast('Data pembayaran dihapus.', 'success');
+
+    if (typeof SHEET_API_URL !== 'undefined' && SHEET_API_URL) {
+        try {
+            await fetch(SHEET_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'hapus_pembayaran',
+                    id: paymentId,
+                    actorRole: currentRole,
+                    actorUser: currentUser ? currentUser.username : ''
+                })
+            });
+        } catch (err) {
+            console.warn('Gagal sinkron hapus pembayaran ke Sheet:', err);
+        }
+    }
+}
         window.onload = function() {
             ensureMonthlyInvoices(new Date(), true);
             renderFooter();
