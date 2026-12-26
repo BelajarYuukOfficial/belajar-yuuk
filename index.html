@@ -1127,6 +1127,7 @@
             }
             if (tab === 'materials') {
                 syncMaterialsAndTasksFromSheet(false);
+            syncGalleryFromSheet(false);
             }
             currentTab = tab;
             updateActiveNav();
@@ -2808,9 +2809,9 @@
                         return `
                         <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-amber-100 flex flex-col justify-between hover:shadow-card-hover transition-all">
                             <div>
-                                <div class="h-48 bg-gradient-to-br from-by-teal-soft via-by-cream to-by-yellow-soft flex items-center justify-center relative overflow-hidden">
+                                <div class="min-h-[220px] max-h-[360px] bg-[#FFFBF5] flex items-center justify-center relative overflow-hidden p-2 border-b border-amber-100">
                                     ${hasImg
-                                        ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">`
+                                        ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" onclick="openGalleryPreview('${escapeHtml(item.id)}')" title="Klik untuk memperbesar" class="max-h-[340px] w-full object-contain rounded-xl cursor-zoom-in">`
                                         : `<div class="text-center p-4"><i class="fa-regular fa-image text-4xl text-by-teal/60 mb-2"></i><p class="text-xs font-extrabold text-by-navy/60">${escapeHtml(item.subject)} Class</p></div>`
                                     }
                                     ${canManageGallery ? `
@@ -2879,6 +2880,10 @@
             appData.galleryItems = Array.isArray(appData.galleryItems) ? appData.galleryItems : [];
             appData.galleryItems.unshift(newItem);
             saveData();
+            kirimKeSpreadsheet({
+                action: 'simpan_galeri',
+                galleryItem: newItem
+            });
             showToast('Foto kegiatan ditambahkan ke Galeri!', 'success');
             renderView();
         }
@@ -2888,9 +2893,73 @@
             openConfirm('Hapus Foto Galeri?', `Hapus "${title}" dari galeri jika salah upload?`, () => {
                 appData.galleryItems = (appData.galleryItems || []).filter(g => String(g.id) !== String(id));
                 saveData();
+                kirimKeSpreadsheet({
+                    action: 'hapus_galeri',
+                    id: id
+                });
                 showToast(`"${title}" dihapus dari galeri.`, 'success');
                 renderView();
             });
+        }
+
+        function openGalleryPreview(id) {
+            const item = (appData.galleryItems || []).find(g => String(g.id) === String(id));
+            if (!item || !item.imageUrl) return;
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(item.title)}</title><style>body{margin:0;background:#1E3A5F;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;}img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45);}</style></head><body><img src="${item.imageUrl}" alt="${escapeHtml(item.title)}"></body></html>`);
+                win.document.close();
+            }
+        }
+
+        async function syncGalleryFromSheet(notify = false) {
+            if (!SHEET_API_URL) return;
+            try {
+                const res = await fetch(`${SHEET_API_URL}?sheet=Galeri&_t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                let remoteItems = [];
+                if (Array.isArray(data)) {
+                    const startIdx = (data[0] && String(data[0][0] || '').toLowerCase() === 'id') ? 1 : 0;
+                    for (let i = startIdx; i < data.length; i++) {
+                        const r = data[i];
+                        if (!r || !r[0] || !r[1]) continue;
+                        remoteItems.push({
+                            id: String(r[0]).trim(),
+                            title: String(r[1] || '').trim(),
+                            subject: String(r[2] || 'Keduanya').trim(),
+                            caption: String(r[3] || '').trim(),
+                            imageUrl: String(r[4] || '').trim(),
+                            date: String(r[5] || '').trim()
+                        });
+                    }
+                } else if (data && Array.isArray(data.galleryItems)) {
+                    remoteItems = data.galleryItems;
+                }
+
+                if (remoteItems.length > 0) {
+                    const mapById = new Map((appData.galleryItems || []).map(g => [String(g.id), g]));
+                    remoteItems.forEach(ri => {
+                        const prev = mapById.get(String(ri.id));
+                        mapById.set(String(ri.id), {
+                            ...prev,
+                            ...ri,
+                            imageUrl: ri.imageUrl || (prev ? prev.imageUrl : '')
+                        });
+                    });
+                    const merged = Array.from(mapById.values());
+                    if (JSON.stringify(merged) !== JSON.stringify(appData.galleryItems)) {
+                        appData.galleryItems = merged;
+                        saveData();
+                        if (!isFormFocused() && currentTab === 'gallery') {
+                            renderView();
+                        }
+                    }
+                }
+                if (notify) showToast('Galeri disinkronkan dari Google Sheets.', 'success');
+            } catch (err) {
+                console.warn('Gagal sinkronisasi galeri:', err);
+            }
         }
 
         function renderSettingsView() {
