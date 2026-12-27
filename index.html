@@ -230,19 +230,33 @@
 
     <div class="h-1 rainbow-bar"></div>
 
+    <!-- Greeting Bar saat user sudah login -->
+
+    <div id="header-greeting-bar" class="hidden bg-by-ink text-white text-[11px] font-bold">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-7 flex items-center justify-between">
+
+            <span id="header-greeting-text" class="flex items-center gap-1.5"></span>
+
+            <span class="hidden sm:inline text-white/60">Belajar Yuuk! • English & Math</span>
+
+        </div>
+
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="h-20 flex items-center justify-between gap-3">
+        <div class="h-16 sm:h-[72px] flex items-center justify-between gap-2 overflow-hidden">
 
-            <a href="#" onclick="navigateTo('dashboard'); return false;" class="flex items-center gap-3 shrink-0">
+            <a href="#" onclick="navigateTo('dashboard'); return false;" class="flex items-center gap-2.5 shrink-0">
 
-                <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl object-contain bg-by-teal-soft p-1 shadow-sm border border-by-teal/30">
+                <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl object-contain bg-by-teal-soft p-1 shadow-sm border border-by-teal/30">
 
                 <div class="leading-tight">
 
-                    <span class="font-display font-extrabold text-xl sm:text-2xl text-by-ink block -mb-0.5">Belajar <span class="text-by-orange">Yuuk!</span></span>
+                    <span class="font-display font-extrabold text-lg sm:text-xl text-by-ink block -mb-0.5">Belajar <span class="text-by-orange">Yuuk!</span></span>
 
-                    <span class="text-[10px] sm:text-[11px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
+                    <span class="text-[9px] sm:text-[10px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
 
                 </div>
 
@@ -250,23 +264,23 @@
 
 
 
-            <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+            <nav class="hidden lg:flex items-center gap-0.5 shrink" id="desktop-nav">
 
-                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors">Beranda</button>
+                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors whitespace-nowrap">Beranda</button>
 
-                <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors">Program</button>
+                <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors whitespace-nowrap">Program</button>
 
-                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors flex items-center gap-1.5"><i class="fa-regular fa-images text-xs"></i> Galeri</button>
+                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors flex items-center gap-1 whitespace-nowrap"><i class="fa-regular fa-images text-[11px]"></i> Galeri</button>
 
-                <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-open-reader text-xs"></i> Akademik</button>
+                <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft transition-colors flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-book-open-reader text-[11px]"></i> Akademik</button>
 
-                <button onclick="navigateTo('certificates')" data-nav="certificates" id="nav-cert-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors" style="display:none;">Sertifikat</button>
+                <button onclick="navigateTo('certificates')" data-nav="certificates" id="nav-cert-desktop" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors whitespace-nowrap" style="display:none;">Sertifikat</button>
 
-                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors" style="display:none;">Keuangan</button>
+                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors whitespace-nowrap" style="display:none;">Keuangan</button>
 
-                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors" style="display:none;"><i class="fa-solid fa-users text-xs mr-1"></i> Pengguna</button>
+                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors whitespace-nowrap" style="display:none;"><i class="fa-solid fa-users text-[11px] mr-1"></i>Pengguna</button>
 
-                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors" style="display:none;"><i class="fa-solid fa-sliders text-xs mr-1"></i> Pengaturan</button>
+                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-2.5 py-2 rounded-xl text-[13px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors whitespace-nowrap" style="display:none;"><i class="fa-solid fa-sliders text-[11px] mr-1"></i>Pengaturan</button>
 
             </nav>
 
@@ -276,7 +290,7 @@
 
                 <div id="auth-area-desktop" class="hidden sm:flex items-center gap-2"></div>
 
-                <button id="btn-cta-register" onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-by-orange hover:bg-orange-600 text-white text-xs font-extrabold shadow-md transition-all">
+                <button id="btn-cta-register" onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-by-orange hover:bg-orange-600 text-white text-xs font-extrabold shadow-md transition-all whitespace-nowrap">
 
                     <i class="fa-solid fa-user-plus"></i> Daftar
 
@@ -388,7 +402,7 @@
 
 
 
-<!-- MODAL PROFIL SISWA -->
+<!-- MODAL PROFIL PENGGUNA -->
 
 <div id="modal-profile" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
 
@@ -420,7 +434,7 @@
 
                 <input type="url" id="profile-photo-url" placeholder="https://..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none">
 
-                <p class="text-[10px] text-slate-500 mt-1">Atau pilih foto kecil dari perangkat (otomatis disimpan):</p>
+                <p class="text-[10px] text-slate-500 mt-1">Atau pilih foto kecil dari perangkat (&lt; 250KB):</p>
 
                 <input type="file" id="profile-photo-file" accept="image/*" class="w-full text-xs mt-1">
 
@@ -616,8 +630,6 @@
 
 
 
-    // KONFIGURASI FIREBASE BELAJARYUUK-3F141 (100% Gratis - Firestore Only)
-
     const firebaseConfig = {
 
         apiKey: "AIzaSyAntdYRtLQyEa9oRuHgW8X0yM-yIl1pMbg",
@@ -651,8 +663,6 @@
     };
 
 
-
-    // HANYA 1 AKUN ADMIN UTAMA (Tanpa akun dummy guru/siswa)
 
     const ADMIN_ACCOUNT = {
 
@@ -777,8 +787,6 @@
     };
 
 
-
-    // Data awal BERSIH (tanpa data dummy)
 
     const DEFAULT_DATA = {
 
@@ -913,8 +921,6 @@
     }
 
 
-
-    // Tagihan otomatis muncul tanggal 1 - 10 setiap bulannya untuk siswa aktif
 
     function ensureMonthlyInvoices() {
 
@@ -1096,13 +1102,31 @@
 
 
 
+        const greetBar = document.getElementById('header-greeting-bar');
+
+        const greetText = document.getElementById('header-greeting-text');
+
+        if (currentUser && greetBar && greetText) {
+
+            greetBar.classList.remove('hidden');
+
+            greetText.innerHTML = `<i class="fa-solid fa-hand-sparkles text-by-sky"></i> Selamat datang, <span class="text-by-teal font-extrabold">${escapeHtml(currentUser.username)}</span>`;
+
+        } else if (greetBar) {
+
+            greetBar.classList.add('hidden');
+
+        }
+
+
+
         const authD = document.getElementById('auth-area-desktop');
 
         const authM = document.getElementById('auth-area-mobile');
 
         if (!currentUser) {
 
-            authD.innerHTML = `<button onclick="openModal('modal-login')" class="px-4 py-2 rounded-full text-xs font-extrabold bg-by-teal text-white hover:bg-by-ink shadow-sm"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>`;
+            authD.innerHTML = `<button onclick="openModal('modal-login')" class="px-4 py-2 rounded-full text-xs font-extrabold bg-by-teal text-white hover:bg-by-ink shadow-sm whitespace-nowrap"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>`;
 
             authM.innerHTML = `<button onclick="openModal('modal-login'); toggleMobileMenu();" class="w-full py-2.5 rounded-full text-xs font-extrabold bg-by-teal text-white">Masuk Akun</button>`;
 
@@ -1114,19 +1138,27 @@
 
             const avatar = currentUser.photoUrl
 
-                ? `<img src="${escapeHtml(currentUser.photoUrl)}" class="w-6 h-6 rounded-full object-cover border border-white">`
+                ? `<img src="${escapeHtml(currentUser.photoUrl)}" class="w-7 h-7 rounded-full object-cover border-2 border-white shadow-sm shrink-0">`
 
-                : `<i class="fa-solid fa-circle-user"></i>`;
+                : `<span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-extrabold shrink-0">${escapeHtml((currentUser.username || 'U')[0].toUpperCase())}</span>`;
 
             const html = `
 
-                <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${roleColor} flex items-center gap-1.5 hover:opacity-90">
+                <button onclick="openProfileModal()" title="Klik untuk ganti foto profil" class="pl-1.5 pr-3 py-1 rounded-full text-xs font-extrabold ${roleColor} flex items-center gap-2 hover:opacity-90 whitespace-nowrap max-w-[175px]">
 
-                    ${avatar} ${escapeHtml(currentUser.nama)} (${roleLabel})
+                    ${avatar}
+
+                    <span class="truncate text-left leading-tight">
+
+                        <span class="block text-[11px] font-extrabold">${escapeHtml(currentUser.username)}</span>
+
+                        <span class="block text-[9px] opacity-85 uppercase">${roleLabel}</span>
+
+                    </span>
 
                 </button>
 
-                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-by-orange-soft text-by-orange border border-by-orange/30 hover:bg-by-orange hover:text-white">Keluar</button>
+                <button onclick="handleLogout()" title="Keluar" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-by-orange-soft text-by-orange border border-by-orange/30 hover:bg-by-orange hover:text-white whitespace-nowrap shrink-0">Keluar</button>
 
             `;
 
@@ -1158,13 +1190,15 @@
 
 
 
+        // Sembunyikan tombol Daftar ketika user sudah login agar header tidak keluar frame
+
         const ctaD = document.getElementById('btn-cta-register');
 
         const ctaM = document.getElementById('btn-cta-register-mobile');
 
-        if (ctaD) ctaD.style.display = isSiswa ? 'none' : '';
+        if (ctaD) ctaD.style.display = currentUser ? 'none' : '';
 
-        if (ctaM) ctaM.style.display = isSiswa ? 'none' : '';
+        if (ctaM) ctaM.style.display = currentUser ? 'none' : '';
 
 
 
@@ -1186,7 +1220,7 @@
 
             ? `<img src="${escapeHtml(currentUser.photoUrl)}" class="w-full h-full object-cover">`
 
-            : escapeHtml((currentUser.nama || 'U')[0].toUpperCase());
+            : escapeHtml((currentUser.username || 'U')[0].toUpperCase());
 
         document.getElementById('profile-name-display').textContent = currentUser.nama;
 
@@ -1248,13 +1282,19 @@
 
             let user = null;
 
-            // Cek akun Admin utama terlebih dahulu
-
             if (username === ADMIN_ACCOUNT.username && password === ADMIN_ACCOUNT.password) {
 
                 user = { ...ADMIN_ACCOUNT };
 
-                if (db) fbSetDoc('accounts', ADMIN_ACCOUNT.username, ADMIN_ACCOUNT);
+                if (db) {
+
+                    const snap = await getDoc(doc(db, 'accounts', ADMIN_ACCOUNT.username));
+
+                    if (snap.exists() && snap.data().photoUrl) user.photoUrl = snap.data().photoUrl;
+
+                    fbSetDoc('accounts', ADMIN_ACCOUNT.username, user);
+
+                }
 
             } else if (db) {
 
@@ -1288,7 +1328,7 @@
 
                 document.getElementById('login-password').value = '';
 
-                showToast(`Selamat datang, ${user.nama}!`, 'success');
+                showToast(`Selamat datang, ${user.username}!`, 'success');
 
             } else {
 
