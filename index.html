@@ -652,6 +652,28 @@
 
 
 
+    // HANYA 1 AKUN ADMIN UTAMA (Tanpa akun dummy guru/siswa)
+
+    const ADMIN_ACCOUNT = {
+
+        username: 'riandyju',
+
+        password: 'riandy_1981',
+
+        nama: 'Admin Belajar Yuuk!',
+
+        role: 'admin',
+
+        status: 'aktif',
+
+        student_id: '',
+
+        photoUrl: ''
+
+    };
+
+
+
     let db = null;
 
     try {
@@ -704,21 +726,9 @@
 
 
 
-    const FALLBACK_ACCOUNTS = [
+    const STORAGE_KEY = 'belajar_yuuk_v5_real';
 
-        { username: 'admin_yuuk', password: '123', nama: 'Admin Belajar Yuuk!', role: 'admin', status: 'aktif', student_id: '', photoUrl: '' },
-
-        { username: 'guru_yuuk', password: '123', nama: 'Guru Belajar Yuuk!', role: 'guru', status: 'aktif', student_id: '', photoUrl: '' },
-
-        { username: 'siswa_alya', password: '123', nama: 'Alya Putri', role: 'siswa', status: 'aktif', student_id: 'BY-001', photoUrl: '' }
-
-    ];
-
-
-
-    const STORAGE_KEY = 'belajar_yuuk_v4_gdrive';
-
-    const SESSION_KEY = 'belajar_yuuk_session_v4';
+    const SESSION_KEY = 'belajar_yuuk_session_v5';
 
     const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -768,21 +778,15 @@
 
 
 
+    // Data awal BERSIH (tanpa data dummy)
+
     const DEFAULT_DATA = {
 
         settings: { ...DEFAULT_SETTINGS },
 
-        students: [
+        students: [],
 
-            { id: 'BY-001', name: 'Alya Putri', age: 11, subject: 'Bundling', phone: '0812-3456-7890', status: 'Aktif', joinDate: '2026-12-01' }
-
-        ],
-
-        payments: [
-
-            { id: 'INV-2612-001', studentId: 'BY-001', studentName: 'Alya Putri', subject: 'Bundling', month: 'Desember 2026', cycleKey: '2026-12', amount: 185000, status: 'Belum Lunas', paidDate: '', proofUrl: '' }
-
-        ],
+        payments: [],
 
         materials: [],
 
@@ -807,8 +811,6 @@
     let materialTab = 'Bahasa Inggris';
 
     let managedAccountsCache = [];
-
-    let chartPkg = null;
 
 
 
@@ -864,8 +866,6 @@
 
 
 
-    // Mengubah link Google Drive file menjadi link thumbnail / download langsung bila memungkinkan
-
     function extractDriveFileId(url) {
 
         const s = String(url || '');
@@ -914,7 +914,7 @@
 
 
 
-    // Tagihan otomatis muncul tanggal 1 - 10 setiap bulannya
+    // Tagihan otomatis muncul tanggal 1 - 10 setiap bulannya untuk siswa aktif
 
     function ensureMonthlyInvoices() {
 
@@ -1248,7 +1248,15 @@
 
             let user = null;
 
-            if (db) {
+            // Cek akun Admin utama terlebih dahulu
+
+            if (username === ADMIN_ACCOUNT.username && password === ADMIN_ACCOUNT.password) {
+
+                user = { ...ADMIN_ACCOUNT };
+
+                if (db) fbSetDoc('accounts', ADMIN_ACCOUNT.username, ADMIN_ACCOUNT);
+
+            } else if (db) {
 
                 const snap = await getDoc(doc(db, 'accounts', username));
 
@@ -1270,19 +1278,15 @@
 
             }
 
-            if (!user) {
-
-                const demo = FALLBACK_ACCOUNTS.find(a => a.username === username && a.password === password);
-
-                if (demo) user = demo;
-
-            }
-
             if (user) {
 
                 saveSession({ username: user.username, nama: user.nama, role: user.role, student_id: user.student_id || '', photoUrl: user.photoUrl || '' });
 
                 closeModal('modal-login');
+
+                document.getElementById('login-username').value = '';
+
+                document.getElementById('login-password').value = '';
 
                 showToast(`Selamat datang, ${user.nama}!`, 'success');
 
@@ -1446,7 +1450,7 @@
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
 
-                        <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-user-plus mr-1"></i> Daftar Siswa Baru</button>
+                        <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-user-plus mr-1"></i> Daftar Akun Baru</button>
 
                         <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-purple-soft text-by-purple border-2 border-by-purple/30 text-sm font-extrabold shadow-sm"><i class="fa-solid fa-compass mr-1"></i> Lihat Program</button>
 
@@ -1576,6 +1580,18 @@
 
 
 
+    function toggleRegRoleFields() {
+
+        const role = document.getElementById('reg-role')?.value || 'siswa';
+
+        const stuBox = document.getElementById('reg-student-fields');
+
+        if (stuBox) stuBox.style.display = role === 'siswa' ? 'contents' : 'none';
+
+    }
+
+
+
     function renderRegisterView() {
 
         const s = appData.settings;
@@ -1586,9 +1602,9 @@
 
             <div class="px-6 py-5 bg-by-ink text-white">
 
-                <h2 class="font-display font-extrabold text-2xl">Pendaftaran Akun Siswa Baru</h2>
+                <h2 class="font-display font-extrabold text-2xl">Buat Akun Baru (Siswa / Guru)</h2>
 
-                <p class="text-xs text-white/75">Akun langsung aktif setelah daftar & tagihan tampil otomatis setiap tanggal 1–10.</p>
+                <p class="text-xs text-white/75">Akun langsung aktif setelah mendaftar dan otomatis tersimpan di database.</p>
 
             </div>
 
@@ -1596,21 +1612,39 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-                    <input type="text" id="reg-name" required placeholder="Nama Lengkap Siswa" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+                    <div class="sm:col-span-2">
 
-                    <input type="number" id="reg-age" required min="5" max="17" value="10" placeholder="Usia" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+                        <label class="block text-xs font-extrabold text-by-ink mb-1">Daftar Sebagai</label>
 
-                    <select id="reg-subject" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+                        <select id="reg-role" onchange="toggleRegRoleFields()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-by-teal-soft font-bold text-by-ink">
 
-                        <option value="Bahasa Inggris">Bahasa Inggris (${formatRp(s.engPrice)}/bln)</option>
+                            <option value="siswa" selected>Siswa</option>
 
-                        <option value="Matematika">Matematika (${formatRp(s.mathPrice)}/bln)</option>
+                            <option value="guru">Guru</option>
 
-                        <option value="Bundling" selected>Paket Bundling (${formatRp(s.bundlePrice)}/bln)</option>
+                        </select>
 
-                    </select>
+                    </div>
+
+                    <input type="text" id="reg-name" required placeholder="Nama Lengkap" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
 
                     <input type="tel" id="reg-phone" required placeholder="No. WhatsApp" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                    <div id="reg-student-fields" style="display:contents;">
+
+                        <input type="number" id="reg-age" min="5" max="17" value="10" placeholder="Usia Siswa" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                        <select id="reg-subject" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+
+                            <option value="Bahasa Inggris">Bahasa Inggris (${formatRp(s.engPrice)}/bln)</option>
+
+                            <option value="Matematika">Matematika (${formatRp(s.mathPrice)}/bln)</option>
+
+                            <option value="Bundling" selected>Paket Bundling (${formatRp(s.bundlePrice)}/bln)</option>
+
+                        </select>
+
+                    </div>
 
                     <input type="text" id="reg-username" required placeholder="Buat Username Login" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
 
@@ -1634,11 +1668,9 @@
 
         e.preventDefault();
 
+        const role = document.getElementById('reg-role').value;
+
         const name = document.getElementById('reg-name').value.trim();
-
-        const age = Number(document.getElementById('reg-age').value);
-
-        const subject = document.getElementById('reg-subject').value;
 
         const phone = document.getElementById('reg-phone').value.trim();
 
@@ -1652,6 +1684,14 @@
 
 
 
+        if (username === ADMIN_ACCOUNT.username) {
+
+            err.textContent = 'Username tidak tersedia.';
+
+            return err.classList.remove('hidden');
+
+        }
+
         if (db && (await getDoc(doc(db, 'accounts', username))).exists()) {
 
             err.textContent = 'Username sudah terdaftar, silakan pilih username lain.';
@@ -1660,13 +1700,37 @@
 
         }
 
+
+
+        if (role === 'guru') {
+
+            const acc = { username, password, nama: name, phone, role: 'guru', status: 'aktif', student_id: '', photoUrl: '' };
+
+            await fbSetDoc('accounts', username, acc);
+
+            saveSession(acc);
+
+            navigateTo('dashboard');
+
+            showToast(`Pendaftaran Guru berhasil! Akun @${username} langsung aktif.`, 'success');
+
+            return;
+
+        }
+
+
+
+        const age = Number(document.getElementById('reg-age').value) || 10;
+
+        const subject = document.getElementById('reg-subject').value;
+
         const stuId = 'BY-' + String(Date.now()).slice(-5);
 
         const now = new Date();
 
         const stu = { id: stuId, name, age, subject, phone, status: 'Aktif', joinDate: formatToday() };
 
-        const acc = { username, password, nama: name, role: 'siswa', status: 'aktif', student_id: stuId, photoUrl: '' };
+        const acc = { username, password, nama: name, phone, role: 'siswa', status: 'aktif', student_id: stuId, photoUrl: '' };
 
         const invId = 'INV-' + getCycleKey(now).replace('-', '') + '-' + String(Date.now()).slice(-4);
 
@@ -1682,11 +1746,11 @@
 
         await Promise.all([fbSetDoc('students', stuId, stu), fbSetDoc('accounts', username, acc), fbSetDoc('payments', invId, inv)]);
 
-        saveSession({ username, nama: name, role: 'siswa', student_id: stuId, photoUrl: '' });
+        saveSession(acc);
 
         navigateTo('dashboard');
 
-        showToast(`Pendaftaran berhasil! Akun @${username} langsung aktif.`, 'success');
+        showToast(`Pendaftaran Siswa berhasil! Akun @${username} langsung aktif.`, 'success');
 
     }
 
@@ -2336,7 +2400,13 @@
 
         <div class="space-y-6">
 
-            <h2 class="font-display font-extrabold text-3xl text-by-ink">Menu Pengguna (Admin)</h2>
+            <div>
+
+                <h2 class="font-display font-extrabold text-3xl text-by-ink">Menu Pengguna (Admin)</h2>
+
+                <p class="text-sm text-slate-600">Daftar seluruh akun Siswa dan Guru yang sudah mendaftar. Admin dapat menonaktifkan atau menghapus akun yang tidak terpakai.</p>
+
+            </div>
 
             <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
 
@@ -2364,13 +2434,19 @@
 
                             <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${a.status === 'aktif' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-orange-soft text-by-orange'}">${escapeHtml(a.status)}</span></td>
 
-                            <td class="px-5 py-4 text-right">
+                            <td class="px-5 py-4 text-right space-x-2">
 
-                                <button onclick="toggleAccountStatus('${escapeHtml(a.username)}','${escapeHtml(a.status)}')" class="px-3 py-1 rounded-lg bg-by-purple text-white text-xs font-bold">${a.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                                ${a.username !== ADMIN_ACCOUNT.username ? `
+
+                                    <button onclick="toggleAccountStatus('${escapeHtml(a.username)}','${escapeHtml(a.status)}')" class="px-3 py-1 rounded-lg bg-by-purple text-white text-xs font-bold">${a.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>
+
+                                    <button onclick="deleteAccount('${escapeHtml(a.username)}','${escapeHtml(a.nama)}','${escapeHtml(a.student_id || '')}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange hover:bg-by-orange hover:text-white" title="Hapus Akun"><i class="fa-solid fa-trash"></i></button>
+
+                                ` : `<span class="text-xs font-bold text-by-teal">Admin Utama</span>`}
 
                             </td>
 
-                        </tr>`).join('')}
+                        </tr>`).join('') || `<tr><td colspan="6" class="text-center py-8 text-slate-400">Belum ada akun terdaftar.</td></tr>`}
 
                     </tbody>
 
@@ -2384,9 +2460,13 @@
 
     async function loadAccounts() {
 
-        managedAccountsCache = db ? await fbGetCollection('accounts') : [...FALLBACK_ACCOUNTS];
+        managedAccountsCache = db ? await fbGetCollection('accounts') : [{ ...ADMIN_ACCOUNT }];
 
-        if (managedAccountsCache.length === 0) managedAccountsCache = [...FALLBACK_ACCOUNTS];
+        if (!managedAccountsCache.some(a => a.username === ADMIN_ACCOUNT.username)) {
+
+            managedAccountsCache.unshift({ ...ADMIN_ACCOUNT });
+
+        }
 
         if (currentTab === 'accounts') renderView();
 
@@ -2403,6 +2483,32 @@
         showToast(`Status @${username} diubah menjadi ${next}.`, 'success');
 
         renderView();
+
+    }
+
+    function deleteAccount(username, nama, studentId) {
+
+        openConfirm('Hapus Akun?', `Hapus permanen akun "${nama}" (@${username}) dari Belajar Yuuk!?`, async () => {
+
+            managedAccountsCache = managedAccountsCache.filter(a => a.username !== username);
+
+            await fbDeleteDoc('accounts', username);
+
+            if (studentId) {
+
+                appData.students = appData.students.filter(s => String(s.id) !== String(studentId));
+
+                await fbDeleteDoc('students', studentId);
+
+                saveData();
+
+            }
+
+            showToast(`Akun @${username} berhasil dihapus.`, 'success');
+
+            renderView();
+
+        });
 
     }
 
@@ -2510,17 +2616,17 @@
 
         if (setSnap.exists()) appData.settings = { ...DEFAULT_SETTINGS, ...setSnap.data() };
 
-        if (gal.length) appData.galleryItems = gal;
+        appData.galleryItems = gal;
 
-        if (mat.length) appData.materials = mat;
+        appData.materials = mat;
 
-        if (tsk.length) appData.assignments = tsk;
+        appData.assignments = tsk;
 
-        if (cer.length) appData.certificates = cer;
+        appData.certificates = cer;
 
-        if (pay.length) appData.payments = pay;
+        appData.payments = pay;
 
-        if (stu.length) appData.students = stu;
+        appData.students = stu;
 
         saveData(); renderFooter(); renderView();
 
@@ -2534,11 +2640,11 @@
 
         handleLogin, handleLogout, openProfileModal, handleUpdateProfilePhoto,
 
-        handleRegister, handleAddGallery, handleAddMaterial, handleAddTask,
+        toggleRegRoleFields, handleRegister, handleAddGallery, handleAddMaterial, handleAddTask,
 
         openSubmitTask, handleConfirmSubmitTask, openReviewTask, handleConfirmReviewTask,
 
-        handleAddCertificate, uploadPaymentProof, openReceipt, toggleAccountStatus,
+        handleAddCertificate, uploadPaymentProof, openReceipt, toggleAccountStatus, deleteAccount,
 
         handleSaveSettings, deleteDocItem, renderView
 
