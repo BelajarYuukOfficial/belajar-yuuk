@@ -1,1214 +1,2565 @@
 <!DOCTYPE html>
+
 <html lang="id">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Belajar Yuuk! — English & Math</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
+
 <body class="min-h-screen flex flex-col">
 
+
+
 <script>
+
     tailwind.config = {
+
         theme: {
+
             extend: {
+
                 fontFamily: {
+
                     display: ['"Baloo 2"', 'cursive'],
+
                     sans: ['Nunito', 'sans-serif'],
+
                 },
+
                 colors: {
+
                     by: {
-                        teal: '#1FB5AE',
-                        'teal-soft': '#E6F8F7',
-                        yellow: '#F6B624',
-                        'yellow-soft': '#FEF7E0',
-                        coral: '#FF6B6B',
-                        'coral-soft': '#FFF0F0',
-                        purple: '#7D6BC6',
-                        'purple-soft': '#F2EFFB',
-                        navy: '#1E3A5F',
-                        cream: '#FFF7EB',
+
+                        teal: '#14B8A6',
+
+                        'teal-soft': '#E6FAF8',
+
+                        purple: '#7C3AED',
+
+                        'purple-soft': '#F3E8FF',
+
+                        orange: '#F97316',
+
+                        'orange-soft': '#FFF1E6',
+
+                        sky: '#38BDF8',
+
+                        'sky-soft': '#E0F2FE',
+
+                        ink: '#0F172A',
+
+                        cream: '#F8FAFC',
+
                     }
+
                 },
+
                 boxShadow: {
-                    'soft': '0 6px 24px -4px rgba(30, 58, 95, 0.08), 0 2px 6px -1px rgba(30, 58, 95, 0.04)',
-                    'card-hover': '0 14px 30px -6px rgba(30, 58, 95, 0.14)',
-                    'nav': '0 4px 20px -2px rgba(30, 58, 95, 0.07)',
+
+                    'soft': '0 8px 28px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+
+                    'nav': '0 4px 20px -2px rgba(15, 23, 42, 0.07)',
+
                 }
+
             }
+
         }
+
     }
+
 </script>
 
+
+
 <style>
+
     body {
-        background-color: #FFF7EB;
+
+        background-color: #FFFFFF;
+
         background-image:
-            radial-gradient(at 0% 0%, rgba(31, 181, 174, 0.14) 0px, transparent 50%),
-            radial-gradient(at 100% 10%, rgba(246, 182, 36, 0.18) 0px, transparent 48%),
-            radial-gradient(at 100% 90%, rgba(125, 107, 198, 0.14) 0px, transparent 50%),
-            radial-gradient(at 0% 85%, rgba(255, 107, 107, 0.12) 0px, transparent 50%),
-            url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='4' cy='4' r='1.5' fill='%231FB5AE' fill-opacity='0.14'/%3E%3Ccircle cx='18' cy='18' r='1.2' fill='%23F6B624' fill-opacity='0.16'/%3E%3C/svg%3E");
+
+            radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.14) 0px, transparent 48%),
+
+            radial-gradient(at 100% 8%, rgba(56, 189, 248, 0.16) 0px, transparent 46%),
+
+            radial-gradient(at 100% 90%, rgba(124, 58, 237, 0.12) 0px, transparent 50%),
+
+            radial-gradient(at 0% 85%, rgba(249, 115, 22, 0.12) 0px, transparent 48%);
+
         background-attachment: fixed;
-        color: #1E3A5F;
+
+        color: #0F172A;
+
         font-family: 'Nunito', sans-serif;
+
         scroll-behavior: smooth;
+
     }
+
     h1, h2, h3, h4, .font-display { font-family: 'Baloo 2', cursive; }
+
     .hero-dots {
-        background-image: radial-gradient(rgba(31, 181, 174, 0.16) 2px, transparent 2px);
+
+        background-image: radial-gradient(rgba(20, 184, 166, 0.18) 2px, transparent 2px);
+
         background-size: 24px 24px;
+
     }
+
     .rainbow-bar {
-        background: linear-gradient(90deg, #1FB5AE 0%, #F6B624 33%, #FF6B6B 66%, #7D6BC6 100%);
+
+        background: linear-gradient(90deg, #14B8A6 0%, #38BDF8 33%, #F97316 66%, #7C3AED 100%);
+
     }
+
     @keyframes floatSlow {
-        0%, 100% { transform: translateY(0px) rotate(-6deg); }
-        50% { transform: translateY(-8px) rotate(-3deg); }
+
+        0%, 100% { transform: translateY(0px) rotate(-5deg); }
+
+        50% { transform: translateY(-10px) rotate(-2deg); }
+
     }
+
     @keyframes floatSlowAlt {
-        0%, 100% { transform: translateY(0px) rotate(6deg); }
-        50% { transform: translateY(-10px) rotate(3deg); }
+
+        0%, 100% { transform: translateY(0px) rotate(5deg); }
+
+        50% { transform: translateY(-12px) rotate(2deg); }
+
     }
+
+    @keyframes tickerSlide {
+
+        0% { transform: translateY(10px); opacity: 0; }
+
+        15%, 85% { transform: translateY(0); opacity: 1; }
+
+        100% { transform: translateY(-10px); opacity: 0; }
+
+    }
+
     .animate-float-l { animation: floatSlow 4.5s ease-in-out infinite; }
+
     .animate-float-r { animation: floatSlowAlt 5s ease-in-out infinite; }
+
+    .animate-ticker { animation: tickerSlide 3.5s ease-in-out infinite; }
+
     .nav-dropdown:hover .nav-dropdown-menu {
+
         opacity: 1;
+
         visibility: visible;
+
         transform: translateY(0);
+
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #FFF7EB; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
     @keyframes fadeUp {
+
         from { opacity: 0; transform: translateY(10px); }
+
         to { opacity: 1; transform: translateY(0); }
+
     }
+
     .animate-view { animation: fadeUp 0.25s ease-out; }
+
     @media print {
+
         body * { visibility: hidden; }
+
         #receipt-print-area, #receipt-print-area * { visibility: visible; }
+
         #receipt-print-area {
+
             position: absolute;
+
             left: 0;
+
             top: 0;
+
             width: 100%;
+
             box-shadow: none !important;
+
             border: none !important;
+
             padding: 24px !important;
+
             background: #FFFFFF !important;
+
         }
+
         .no-print { display: none !important; }
+
     }
+
 </style>
 
+
+
 <!-- Toast Notification Container -->
+
 <div id="toast-container" class="fixed top-20 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+
+
 <!-- 1. STICKY TOP NAVIGATION BAR -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-nav">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-nav">
+
+    <div class="h-1 rainbow-bar"></div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="h-20 flex items-center justify-between gap-4">
+
+        <div class="h-20 flex items-center justify-between gap-3">
+
             <a href="#" onclick="navigateTo('dashboard'); return false;" class="flex items-center gap-3 shrink-0">
-                <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-contain bg-[#FFFBF5] p-1 shadow-sm border border-amber-100">
+
+                <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl object-contain bg-by-teal-soft p-1 shadow-sm border border-by-teal/30">
+
                 <div class="leading-tight">
-                    <span class="font-display font-extrabold text-xl sm:text-2xl text-by-navy block -mb-0.5">Belajar <span class="text-by-coral">Yuuk!</span></span>
+
+                    <span class="font-display font-extrabold text-xl sm:text-2xl text-by-ink block -mb-0.5">Belajar <span class="text-by-orange">Yuuk!</span></span>
+
                     <span class="text-[10px] sm:text-[11px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
+
                 </div>
+
             </a>
 
+
+
             <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
-                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">Beranda</button>
-                <div class="relative nav-dropdown">
-                    <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
-                        Program <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
-                    </button>
-                    <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full pt-2 w-60">
-                        <div id="program-dropdown-content" class="bg-white rounded-2xl shadow-xl border border-amber-100 p-2.5 space-y-1.5">
-                            <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-8 h-8 rounded-lg bg-by-teal text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-language"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Bahasa Inggris</p>
-                                        <p class="text-[10px] text-by-navy/60">Grammar, Speaking & Listening</p>
-                                    </div>
-                                </div>
-                                <span id="drop-price-eng" class="text-[11px] font-extrabold text-by-teal shrink-0">Rp 250.000</span>
-                            </button>
-                            <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-yellow-soft transition-colors flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-8 h-8 rounded-lg bg-by-yellow text-by-navy flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-square-root-variable"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Matematika</p>
-                                        <p class="text-[10px] text-by-navy/60">Numbers, Logic & Problem Solving</p>
-                                    </div>
-                                </div>
-                                <span id="drop-price-math" class="text-[11px] font-extrabold text-amber-600 shrink-0">Rp 250.000</span>
-                            </button>
-                            <button onclick="navigateTo('program')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-8 h-8 rounded-lg bg-by-purple text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-child-reaching"></i></span>
-                                    <div>
-                                        <p class="text-xs font-extrabold text-by-navy">Paket Bundling</p>
-                                        <p class="text-[10px] text-by-navy/60">English + Math • Usia 6–15 thn</p>
-                                    </div>
-                                </div>
-                                <span id="drop-price-bundle" class="text-[11px] font-extrabold text-by-purple shrink-0">Rp 450.000</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
-                    <i class="fa-regular fa-images text-xs opacity-75"></i> Galeri
-                </button>
-                <button onclick="navigateTo('students')" data-nav="students" id="nav-students-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">Pendaftaran</button>
-                <div class="relative nav-dropdown">
-                    <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
-                        Akademik <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
-                    </button>
-                    <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full pt-2 w-60">
-                        <div class="bg-white rounded-2xl shadow-xl border border-amber-100 p-2 space-y-1">
-                            <button onclick="navigateTo('attendance')" id="nav-att-drop" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-teal-soft transition-colors flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-by-teal-soft text-by-teal flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-clipboard-check"></i></span>
-                                <div>
-                                    <p class="text-xs font-extrabold text-by-navy">Absensi Pembelajaran</p>
-                                    <p class="text-[10px] text-by-navy/60">Rekap kehadiran kelas</p>
-                                </div>
-                            </button>
-                            <button onclick="navigateTo('materials')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-by-purple-soft transition-colors flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-by-purple-soft text-by-purple flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-book-open-reader"></i></span>
-                                <div>
-                                    <p class="text-xs font-extrabold text-by-navy">Materi & Tugas</p>
-                                    <p class="text-[10px] text-by-navy/60">Modul & pemeriksaan/pengumpulan tugas</p>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5" style="display:none;">Keuangan</button>
-                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders text-xs opacity-75"></i> Pengaturan
-                </button>
-                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-3.5 py-2 rounded-xl text-sm font-extrabold text-by-navy hover:text-by-teal hover:bg-by-teal-soft transition-colors flex items-center gap-1.5" style="display:none;">
-                    <i class="fa-solid fa-user-gear text-xs opacity-75"></i> Akun
-                </button>
+
+                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors">Beranda</button>
+
+                <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors">Program</button>
+
+                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors flex items-center gap-1.5"><i class="fa-regular fa-images text-xs"></i> Galeri</button>
+
+                <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft transition-colors flex items-center gap-1.5"><i class="fa-solid fa-book-open-reader text-xs"></i> Akademik</button>
+
+                <button onclick="navigateTo('certificates')" data-nav="certificates" id="nav-cert-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors" style="display:none;">Sertifikat</button>
+
+                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft transition-colors" style="display:none;">Keuangan</button>
+
+                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft transition-colors" style="display:none;"><i class="fa-solid fa-users text-xs mr-1"></i> Pengguna</button>
+
+                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-3 py-2 rounded-xl text-sm font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft transition-colors" style="display:none;"><i class="fa-solid fa-sliders text-xs mr-1"></i> Pengaturan</button>
+
             </nav>
 
-            <div class="flex items-center gap-2.5 shrink-0">
+
+
+            <div class="flex items-center gap-2 shrink-0">
+
                 <div id="auth-area-desktop" class="hidden sm:flex items-center gap-2"></div>
-                <button id="btn-cta-register" onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-xs font-extrabold shadow-md shadow-by-coral/30 transition-all hover:-translate-y-0.5">
-                    <i class="fa-solid fa-user-plus"></i> Daftar Sekarang
+
+                <button id="btn-cta-register" onclick="navigateTo('register')" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-by-orange hover:bg-orange-600 text-white text-xs font-extrabold shadow-md transition-all">
+
+                    <i class="fa-solid fa-user-plus"></i> Daftar
+
                 </button>
-                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-by-cream text-by-navy flex items-center justify-center hover:bg-amber-200/60 transition-colors">
+
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-by-cream text-by-ink flex items-center justify-center border border-slate-200">
+
                     <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+
                 </button>
+
             </div>
+
         </div>
+
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-amber-100 bg-white px-4 py-4 space-y-2 shadow-lg">
+
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+
         <div id="auth-area-mobile" class="mb-3 sm:hidden"></div>
-        <button onclick="navigateTo('dashboard'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Beranda</button>
-        <button onclick="navigateTo('program'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Program & Biaya (English & Math)</button>
-        <button onclick="navigateTo('gallery'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Galeri Kegiatan</button>
-        <button onclick="navigateTo('students'); toggleMobileMenu();" id="nav-students-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pendaftaran & Data Siswa</button>
-        <button onclick="navigateTo('attendance'); toggleMobileMenu();" id="nav-att-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Absensi Pembelajaran</button>
-        <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Materi & Tugas</button>
-        <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Keuangan & SPP</button>
-        <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream">Pengaturan Teks (Admin)</button>
-        <button onclick="navigateTo('accounts'); toggleMobileMenu();" id="nav-accounts-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-by-navy hover:bg-by-cream" style="display:none;">Pengaturan Akun (Admin)</button>
-        <button id="btn-cta-register-mobile" onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold shadow-md">
-            <i class="fa-solid fa-user-plus mr-1.5"></i> Daftar Sekarang
-        </button>
+
+        <button onclick="navigateTo('dashboard'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-teal-soft">Beranda</button>
+
+        <button onclick="navigateTo('program'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-purple-soft">Program & Biaya</button>
+
+        <button onclick="navigateTo('gallery'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-orange-soft">Galeri</button>
+
+        <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-sky-soft">Akademik (Materi & Tugas)</button>
+
+        <button onclick="navigateTo('certificates'); toggleMobileMenu();" id="nav-cert-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-purple-soft" style="display:none;">Sertifikat Pembelajaran</button>
+
+        <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-teal-soft" style="display:none;">Keuangan & SPP</button>
+
+        <button onclick="navigateTo('accounts'); toggleMobileMenu();" id="nav-accounts-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-purple-soft" style="display:none;">Pengguna (Admin)</button>
+
+        <button onclick="navigateTo('settings'); toggleMobileMenu();" id="nav-settings-mobile" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold hover:bg-by-orange-soft" style="display:none;">Pengaturan (Admin)</button>
+
+        <button id="btn-cta-register-mobile" onclick="navigateTo('register'); toggleMobileMenu();" class="w-full mt-2 py-3 rounded-full bg-by-orange text-white text-sm font-extrabold shadow-md">Daftar Sekarang</button>
+
     </div>
+
 </header>
+
+
 
 <main id="main-content" class="flex-1 w-full"></main>
 
-<footer class="bg-by-navy text-white mt-16 relative overflow-hidden">
-    <div class="h-2 w-full rainbow-bar"></div>
+
+
+<footer class="bg-by-ink text-white mt-16">
+
+    <div class="h-1.5 w-full rainbow-bar"></div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" id="footer-dynamic"></div>
+
 </footer>
 
-<!-- MODALS -->
-<div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-amber-100 animate-view">
-        <div class="px-6 py-5 bg-by-navy text-white flex items-center justify-between">
+
+
+<!-- MODAL LOGIN -->
+
+<div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200 animate-view">
+
+        <div class="px-6 py-5 bg-by-ink text-white flex items-center justify-between">
+
             <div>
-                <h3 class="font-display font-bold text-xl flex items-center gap-2">
-                    <i class="fa-solid fa-right-to-bracket text-by-yellow"></i> Masuk Portal
-                </h3>
-                <p class="text-xs text-white/80">Gunakan akun Admin, Guru, atau Orangtua/Siswa.</p>
+
+                <h3 class="font-display font-bold text-xl flex items-center gap-2"><i class="fa-solid fa-right-to-bracket text-by-sky"></i> Masuk Portal</h3>
+
+                <p class="text-xs text-white/75">Admin, Guru, atau Siswa.</p>
+
             </div>
+
             <button onclick="closeModal('modal-login')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
         </div>
+
         <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+
             <div>
-                <label class="block text-xs font-bold text-by-navy mb-1">Username</label>
-                <input type="text" id="login-username" required placeholder="Contoh: admin_yuuk" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">Username</label>
+
+                <input type="text" id="login-username" required placeholder="Masukkan username" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-by-teal/30 outline-none">
+
             </div>
+
             <div>
-                <label class="block text-xs font-bold text-by-navy mb-1">Password</label>
-                <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">Password</label>
+
+                <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-by-teal/30 outline-none">
+
             </div>
-            <p id="login-error" class="text-xs font-bold text-by-coral hidden"></p>
-            <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-sm font-extrabold text-white bg-by-teal hover:bg-by-navy transition-colors shadow-sm">
-                <i class="fa-solid fa-lock-open mr-1"></i> Masuk Sekarang
-            </button>
+
+            <p id="login-error" class="text-xs font-bold text-by-orange hidden"></p>
+
+            <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl text-sm font-extrabold text-white bg-by-teal hover:bg-by-ink transition-colors shadow-sm">Masuk Sekarang</button>
+
         </form>
+
     </div>
+
 </div>
 
-<div id="modal-receipt" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-amber-100 animate-view">
-        <div class="px-6 py-4 bg-by-cream border-b border-amber-100 flex items-center justify-between no-print">
-            <h3 class="font-display font-bold text-lg text-by-navy flex items-center gap-2"><i class="fa-solid fa-receipt text-by-teal"></i> Kuitansi Resmi SPP</h3>
-            <button onclick="closeModal('modal-receipt')" class="w-8 h-8 rounded-full hover:bg-amber-200/50 text-by-navy flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="receipt-print-area" class="p-7 bg-white"></div>
-        <div class="px-6 py-4 bg-by-cream border-t border-amber-100 flex justify-end gap-2.5 no-print">
-            <button onclick="closeModal('modal-receipt')" class="px-4 py-2 rounded-xl text-sm font-bold text-by-navy/70 hover:bg-amber-200/50">Tutup</button>
-            <button onclick="window.print()" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-by-navy hover:bg-by-teal transition-colors flex items-center gap-2"><i class="fa-solid fa-print"></i> Cetak Kuitansi</button>
-        </div>
-    </div>
-</div>
 
-<div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-view">
-        <div class="w-14 h-14 rounded-2xl bg-by-coral-soft text-by-coral flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <h3 id="confirm-title" class="font-display font-bold text-xl text-by-navy mb-2">Konfirmasi</h3>
-        <p id="confirm-message" class="text-sm text-by-navy/70 mb-6">Apakah Anda yakin?</p>
-        <div class="flex gap-3">
-            <button onclick="closeModal('modal-confirm')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-by-navy/70 bg-slate-100 hover:bg-slate-200">Batal</button>
-            <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-600 shadow-sm">Ya, Lanjutkan</button>
-        </div>
-    </div>
-</div>
 
-<div id="modal-submit-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-amber-100 animate-view">
-        <div class="px-6 py-4 bg-by-teal text-white flex items-center justify-between">
-            <div>
-                <h3 class="font-display font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> Kumpulkan Tugas</h3>
-                <p id="submit-task-title" class="text-xs text-white/90 font-semibold"></p>
-            </div>
-            <button type="button" onclick="closeModal('modal-submit-task')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <form onsubmit="handleConfirmSubmitTask(event)" class="p-6 space-y-4">
-            <input type="hidden" id="submit-task-id">
-            <div>
-                <label class="block text-xs font-extrabold text-by-navy mb-1">Upload File (Gambar / PDF / DOC / Audio / Video)</label>
-                <input type="file" id="submit-task-file" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.txt" class="w-full text-xs text-by-navy file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-by-teal-soft file:text-by-teal hover:file:bg-by-teal hover:file:text-white cursor-pointer border border-slate-200 rounded-xl p-1.5">
-                <p class="text-[10px] text-by-navy/50 mt-1">File akan disimpan ke Firebase Storage (disarankan maks. 8 MB).</p>
-            </div>
-            <div>
-                <label class="block text-xs font-extrabold text-by-navy mb-1">Tautan Jawaban / Video / Voice Note (Opsional)</label>
-                <input type="url" id="submit-task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none">
-            </div>
-            <div>
-                <label class="block text-xs font-extrabold text-by-navy mb-1">Catatan untuk Guru</label>
-                <textarea id="submit-task-note" rows="2" placeholder="Contoh: Tugas sudah selesai dikerjakan di buku halaman 5." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-teal/30 focus:border-by-teal outline-none"></textarea>
-            </div>
-            <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2 rounded-xl text-xs font-bold text-by-navy/70 hover:bg-slate-100">Batal</button>
-                <button type="submit" id="submit-task-btn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-by-teal hover:bg-by-navy transition-colors shadow-sm"><i class="fa-solid fa-paper-plane mr-1"></i> Kirim Jawaban</button>
-            </div>
-        </form>
-    </div>
-</div>
+<!-- MODAL PROFIL SISWA -->
 
-<div id="modal-review-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-navy/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-amber-100 animate-view">
+<div id="modal-profile" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200 animate-view">
+
         <div class="px-6 py-4 bg-by-purple text-white flex items-center justify-between">
-            <div>
-                <h3 class="font-display font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-clipboard-check"></i> Periksa Tugas User</h3>
-                <p id="review-task-title" class="text-xs text-white/90 font-semibold"></p>
-            </div>
-            <button type="button" onclick="closeModal('modal-review-task')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+            <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-id-badge mr-1.5"></i> Profil Saya</h3>
+
+            <button onclick="closeModal('modal-profile')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
         </div>
-        <form onsubmit="handleConfirmReviewTask(event)" class="p-6 space-y-4">
-            <input type="hidden" id="review-task-id">
-            <div class="p-3.5 rounded-2xl bg-by-cream border border-amber-100 space-y-2">
-                <p class="text-[11px] font-extrabold text-by-navy/60 uppercase">Detail Kiriman User</p>
-                <p id="review-task-submission" class="text-xs font-bold text-by-navy break-words"></p>
-                <div id="review-task-file-box" class="hidden pt-1 flex flex-wrap gap-2"></div>
-            </div>
+
+        <form onsubmit="handleUpdateProfilePhoto(event)" class="p-6 space-y-4 text-center">
+
+            <div id="profile-preview-box" class="w-24 h-24 rounded-full mx-auto bg-by-purple-soft text-by-purple flex items-center justify-center overflow-hidden border-4 border-white shadow-md text-3xl font-extrabold"></div>
+
             <div>
-                <label class="block text-xs font-extrabold text-by-navy mb-1">Catatan Pemeriksaan / Umpan Balik</label>
-                <textarea id="review-task-feedback" rows="2" placeholder="Contoh: Bagus sekali, pelafalan dan jawaban sudah tepat." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:ring-2 focus:ring-by-purple/30 focus:border-by-purple outline-none"></textarea>
+
+                <p id="profile-name-display" class="font-display font-bold text-lg text-by-ink"></p>
+
+                <p id="profile-username-display" class="text-xs font-mono text-slate-500"></p>
+
             </div>
-            <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="closeModal('modal-review-task')" class="px-4 py-2 rounded-xl text-xs font-bold text-by-navy/70 hover:bg-slate-100">Tutup</button>
-                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-by-purple hover:bg-by-navy transition-colors shadow-sm"><i class="fa-solid fa-check-double mr-1"></i> Tandai Sudah Diperiksa</button>
+
+            <div class="text-left">
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">Link Foto Profil (Google Drive / URL Gambar)</label>
+
+                <input type="url" id="profile-photo-url" placeholder="https://..." class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none">
+
+                <p class="text-[10px] text-slate-500 mt-1">Atau pilih foto kecil dari perangkat (otomatis disimpan):</p>
+
+                <input type="file" id="profile-photo-file" accept="image/*" class="w-full text-xs mt-1">
+
             </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-by-purple text-white text-xs font-extrabold hover:bg-by-ink">Simpan Foto Profil</button>
+
         </form>
+
     </div>
+
 </div>
+
+
+
+<!-- MODAL KUITANSI -->
+
+<div id="modal-receipt" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-view">
+
+        <div class="px-6 py-4 bg-by-cream border-b flex items-center justify-between no-print">
+
+            <h3 class="font-display font-bold text-lg text-by-ink"><i class="fa-solid fa-receipt text-by-teal mr-1.5"></i> Kuitansi Resmi SPP</h3>
+
+            <button onclick="closeModal('modal-receipt')" class="w-8 h-8 rounded-full hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+        </div>
+
+        <div id="receipt-print-area" class="p-7 bg-white"></div>
+
+        <div class="px-6 py-4 bg-by-cream border-t flex justify-end gap-2.5 no-print">
+
+            <button onclick="closeModal('modal-receipt')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200">Tutup</button>
+
+            <button onclick="window.print()" class="px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-by-ink hover:bg-by-teal"><i class="fa-solid fa-print mr-1"></i> Cetak Kuitansi</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL KONFIRMASI -->
+
+<div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/50 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-view">
+
+        <div class="w-14 h-14 rounded-2xl bg-by-orange-soft text-by-orange flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+
+        <h3 id="confirm-title" class="font-display font-bold text-xl text-by-ink mb-2">Konfirmasi</h3>
+
+        <p id="confirm-message" class="text-sm text-slate-600 mb-6">Apakah Anda yakin?</p>
+
+        <div class="flex gap-3">
+
+            <button onclick="closeModal('modal-confirm')" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Batal</button>
+
+            <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white bg-by-orange hover:bg-orange-600">Ya, Lanjutkan</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL SUBMIT TUGAS SISWA -->
+
+<div id="modal-submit-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-view">
+
+        <div class="px-6 py-4 bg-by-teal text-white flex items-center justify-between">
+
+            <div>
+
+                <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Kirim Jawaban Tugas</h3>
+
+                <p id="submit-task-title" class="text-xs text-white/90"></p>
+
+            </div>
+
+            <button type="button" onclick="closeModal('modal-submit-task')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+        </div>
+
+        <form onsubmit="handleConfirmSubmitTask(event)" class="p-6 space-y-4">
+
+            <input type="hidden" id="submit-task-id">
+
+            <div class="p-3 rounded-2xl bg-by-sky-soft border border-by-sky/40 text-xs text-by-ink">
+
+                <p class="font-extrabold mb-1"><i class="fa-brands fa-google-drive text-by-teal mr-1"></i> Langkah Upload File (doc, pdf, jpg, video):</p>
+
+                <p>1. Unggah file tugas ke folder Google Drive <b>TUGAS SISWA</b> di bawah ini, lalu ubah akses ke <i>Anyone with the link</i>.</p>
+
+                <a href="https://drive.google.com/drive/folders/1zH0Citf1-tIJQdF5n6LmVeQ5s0dFkixf?usp=drive_link" target="_blank" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-white text-by-teal font-extrabold border border-by-teal/30 hover:bg-by-teal hover:text-white"><i class="fa-solid fa-folder-open"></i> Buka Folder TUGAS SISWA</a>
+
+            </div>
+
+            <div>
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">2. Tempel Link File Jawaban (Google Drive)</label>
+
+                <input type="url" id="submit-task-link" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-by-teal/30 outline-none">
+
+            </div>
+
+            <div>
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">Catatan untuk Guru (Opsional)</label>
+
+                <textarea id="submit-task-note" rows="2" placeholder="Contoh: Tugas sudah dikerjakan lengkap." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t">
+
+                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Batal</button>
+
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-by-teal hover:bg-by-ink">Kirim Jawaban</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL REVIEW TUGAS GURU -->
+
+<div id="modal-review-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/60 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-view">
+
+        <div class="px-6 py-4 bg-by-purple text-white flex items-center justify-between">
+
+            <div>
+
+                <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-clipboard-check mr-1"></i> Periksa Jawaban Siswa</h3>
+
+                <p id="review-task-title" class="text-xs text-white/90"></p>
+
+            </div>
+
+            <button type="button" onclick="closeModal('modal-review-task')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+        </div>
+
+        <form onsubmit="handleConfirmReviewTask(event)" class="p-6 space-y-4">
+
+            <input type="hidden" id="review-task-id">
+
+            <div id="review-task-detail" class="p-3.5 rounded-2xl bg-by-cream border space-y-2 text-xs"></div>
+
+            <div>
+
+                <label class="block text-xs font-extrabold text-by-ink mb-1">Nilai / Umpan Balik Guru</label>
+
+                <textarea id="review-task-feedback" rows="2" placeholder="Contoh: Sangat bagus! Nilai 95." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t">
+
+                <button type="button" onclick="closeModal('modal-review-task')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Tutup</button>
+
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-by-purple hover:bg-by-ink">Tandai Sudah Diperiksa</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    // GANTI DENGAN KONFIGURASI DARI FIREBASE CONSOLE ANDA
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+
+    // KONFIGURASI FIREBASE BELAJARYUUK-3F141 (100% Gratis - Firestore Only)
+
     const firebaseConfig = {
-    apiKey: "AIzaSyAntdYRtLQyEa9oRuHgW8X0yM-yIl1pMbg",
-  authDomain: "belajaryuuk-3f141.firebaseapp.com",
-  projectId: "belajaryuuk-3f141",
-  storageBucket: "belajaryuuk-3f141.firebasestorage.app",
-  messagingSenderId: "1035579964328",
-  appId: "1:1035579964328:web:6ef815bf807b6090143b9d"
+
+        apiKey: "AIzaSyAntdYRtLQyEa9oRuHgW8X0yM-yIl1pMbg",
+
+        authDomain: "belajaryuuk-3f141.firebaseapp.com",
+
+        projectId: "belajaryuuk-3f141",
+
+        storageBucket: "belajaryuuk-3f141.firebasestorage.app",
+
+        messagingSenderId: "1035579964328",
+
+        appId: "1:1035579964328:web:6ef815bf807b6090143b9d"
+
     };
 
-    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("GANTI_");
-    let db = null;
-    let storage = null;
 
-    if (isFirebaseConfigured) {
-        try {
-            const fbApp = initializeApp(firebaseConfig);
-            db = getFirestore(fbApp);
-            storage = getStorage(fbApp);
-        } catch (err) {
-            console.warn("Firebase gagal diinisialisasi:", err);
-        }
+
+    const DRIVE_FOLDERS = {
+
+        root: "https://drive.google.com/drive/folders/1_Sv4dyrcDMW_x67qlZJLMJPVjLg_EiwI?usp=drive_link",
+
+        galery: "https://drive.google.com/drive/folders/1z1Ptzzluioo-9gAmQab3VEkOUaOaKbVT?usp=drive_link",
+
+        materiGuru: "https://drive.google.com/drive/folders/1QmZuko0f_kmSKmJcPm1bUqfjWwQMgFnp?usp=drive_link",
+
+        tugasGuru: "https://drive.google.com/drive/folders/1cW62mySLNKF9f_JbufOGfi9f-gEppvPI?usp=drive_link",
+
+        tugasSiswa: "https://drive.google.com/drive/folders/1zH0Citf1-tIJQdF5n6LmVeQ5s0dFkixf?usp=drive_link"
+
+    };
+
+
+
+    let db = null;
+
+    try {
+
+        const fbApp = initializeApp(firebaseConfig);
+
+        db = getFirestore(fbApp);
+
+    } catch (err) {
+
+        console.warn("Firebase init error:", err);
+
     }
 
+
+
     async function fbGetCollection(colName) {
+
         if (!db) return [];
+
         const snap = await getDocs(collection(db, colName));
+
         const items = [];
+
         snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+
         return items;
+
     }
 
     async function fbSetDoc(colName, docId, data) {
+
         if (!db) return false;
+
         await setDoc(doc(db, colName, String(docId)), data, { merge: true });
+
         return true;
+
     }
 
     async function fbDeleteDoc(colName, docId) {
+
         if (!db) return false;
+
         await deleteDoc(doc(db, colName, String(docId)));
+
         return true;
+
     }
 
-    async function uploadBase64ToFirebaseStorage(folder, fileName, mimeType, dataUrl) {
-        if (!storage) return dataUrl || '';
-        const safeName = `${Date.now()}_${String(fileName || 'file').replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const storageRef = ref(storage, `${folder}/${safeName}`);
-        await uploadString(storageRef, dataUrl, 'data_url', mimeType ? { contentType: mimeType } : undefined);
-        return await getDownloadURL(storageRef);
-    }
+
 
     const FALLBACK_ACCOUNTS = [
-        { username: 'admin_yuuk', password: '123', nama: 'Admin Belajar Yuuk', role: 'admin', status: 'aktif', student_id: '' },
-        { username: 'guru_yuuk', password: '123', nama: 'Guru Belajar Yuuk', role: 'guru', status: 'aktif', student_id: '' },
-        { username: 'ortu_alya', password: '123', nama: 'Orangtua Alya Putri Ramadhani', role: 'orangtua', status: 'aktif', student_id: 'BY-001' }
+
+        { username: 'admin_yuuk', password: '123', nama: 'Admin Belajar Yuuk!', role: 'admin', status: 'aktif', student_id: '', photoUrl: '' },
+
+        { username: 'guru_yuuk', password: '123', nama: 'Guru Belajar Yuuk!', role: 'guru', status: 'aktif', student_id: '', photoUrl: '' },
+
+        { username: 'siswa_alya', password: '123', nama: 'Alya Putri', role: 'siswa', status: 'aktif', student_id: 'BY-001', photoUrl: '' }
+
     ];
 
-    const STORAGE_KEY = 'belajar_yuuk_official_v3';
-    const SESSION_KEY = 'belajar_yuuk_session_v1';
-    const PRICES = { English: 250000, Math: 250000, Keduanya: 450000 };
+
+
+    const STORAGE_KEY = 'belajar_yuuk_v4_gdrive';
+
+    const SESSION_KEY = 'belajar_yuuk_session_v4';
+
     const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-    function parseRupiahNumber(text, fallback) {
-        const digits = String(text ?? '').replace(/[^\d]/g, '');
-        const num = Number(digits);
-        return num > 0 ? num : fallback;
-    }
 
-    function getDynamicPrices() {
-        const s = appData.settings || DEFAULT_SETTINGS;
-        return {
-            English: parseRupiahNumber(s.engPrice, PRICES.English),
-            Math: parseRupiahNumber(s.mathPrice, PRICES.Math),
-            Keduanya: parseRupiahNumber(s.bundlePrice, PRICES.Keduanya)
-        };
-    }
-
-    function getMonthOptions(nowDate = new Date()) {
-        const yr = nowDate.getFullYear();
-        const opts = [];
-        for (let m = 0; m < 12; m++) opts.push(`${MONTH_NAMES_ID[m]} ${yr}`);
-        if (nowDate.getMonth() >= 10) {
-            for (let m = 0; m < 3; m++) opts.push(`${MONTH_NAMES_ID[m]} ${yr + 1}`);
-        }
-        return opts;
-    }
-
-    function getDefaultCurrentMonthLabel(nowDate = new Date()) {
-        return `${MONTH_NAMES_ID[nowDate.getMonth()]} ${nowDate.getFullYear()}`;
-    }
-
-    function getCycleKeyForDate(d = new Date()) {
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function isBillingCycleTriggerDate(d = new Date()) {
-        const day = d.getDate();
-        const month = d.getMonth();
-        const year = d.getFullYear();
-        if (month === 1) return day >= new Date(year, 2, 0).getDate();
-        return day >= 30;
-    }
-
-    function formatTodayDateStr(d = new Date()) {
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
 
     const DEFAULT_SETTINGS = {
-        heroBadge: 'Pendaftaran Siswa Baru Dibuka',
-        heroTitleLine1: 'Learning is',
-        heroTitleCoral: 'more fun',
-        heroTitleTeal: 'together!',
-        heroDesc: 'Fun, Learn, Grow — Making Learning Fun Every Day! Program bimbingan belajar interaktif English & Math untuk usia 6–15 tahun.',
-        programKicker: 'Kurikulum Pilihan',
-        programTitle: 'Program Belajar Yuuk!',
-        programDesc: 'Dirancang khusus agar anak belajar dengan percaya diri, aktif, dan menyenangkan.',
-        engTitle: 'ENGLISH CLASS',
-        engItems: ['Grammar Dasar & Terapan', 'Vocabulary Sehari-hari', 'Speaking & Percaya Diri', 'Listening Interaktif'],
-        engPrice: 'Rp 250.000',
-        mathTitle: 'MATH CLASS',
-        mathItems: ['Numbers & Berhitung Cepat', 'Basic Concepts & Fondasi', 'Problem Solving Soal Cerita', 'Logic & Penalaran'],
-        mathPrice: 'Rp 250.000',
-        bundleTitle: 'Paket Bundling Favorit',
-        bundleAgeMin: '6',
-        bundleAgeMax: '15',
-        bundleAgeUnit: 'tahun',
-        bundleBadge: 'Beginner to Advanced',
-        bundleDesc: 'English + Math lebih hemat Rp 50.000 setiap bulan!',
-        bundlePrice: 'Rp 450.000',
-        footerTagline: 'Fun, Learn, Grow',
-        footerDesc: 'Making Learning Fun Every Day! Lembaga bimbingan belajar English & Math terbaik untuk anak usia 6–15 tahun.',
-        footerWa: '0896-6394-0500, 0877-7239-6160',
+
+        heroBadge: 'Pendaftaran Siswa Baru Dibuka!',
+
+        heroTitleLine1: 'Belajar Jadi',
+
+        heroTitleOrange: 'Seru & Asyik',
+
+        heroTitleTeal: 'Bersama!',
+
+        heroDesc: 'Fun, Learn, Grow bersama Yuna & Yuki! Bimbingan belajar interaktif Bahasa Inggris & Matematika untuk anak.',
+
+        engTitle: 'Bahasa Inggris',
+
+        engPrice: 100000,
+
+        engSchedule: 'Pertemuan sepekan 2 kali',
+
+        mathTitle: 'Matematika',
+
+        mathPrice: 100000,
+
+        mathSchedule: 'Pertemuan sepekan 2 kali',
+
+        bundleTitle: 'Paket Bundling',
+
+        bundlePrice: 185000,
+
+        bundleSchedule: 'Pertemuan sepekan 4 kali',
+
+        footerWa: '0896-6394-0500 / 0877-7239-6160',
+
         footerIg: '@belajaryuuk.official',
+
+        footerTiktok: '@belajaryuuk.official',
+
         footerAddress: 'Griya Permai, Blok B2 No.12A Legok, Kabupaten Tangerang, Indonesia',
+
         footerCopyright: '© 2026 Belajar Yuuk! English & Math. All rights reserved.'
+
     };
+
+
 
     const DEFAULT_DATA = {
-        settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+
+        settings: { ...DEFAULT_SETTINGS },
+
         students: [
-            { id: 'BY-001', name: 'Alya Putri Ramadhani', age: 12, level: 'Intermediate', subject: 'Keduanya', phone: '0812-3456-7890', status: 'Aktif', joinDate: '2026-10-12' },
-            { id: 'BY-002', name: 'Bima Sakti Pratama', age: 9, level: 'Beginner', subject: 'Math', phone: '0813-9876-5432', status: 'Aktif', joinDate: '2026-11-01' },
-            { id: 'BY-003', name: 'Citra Dewi Lestari', age: 11, level: 'Intermediate', subject: 'English', phone: '0856-1122-3344', status: 'Aktif', joinDate: '2026-11-14' },
-            { id: 'BY-004', name: 'Dimas Aditya Nugroho', age: 14, level: 'Advanced', subject: 'Keduanya', phone: '0878-5566-7788', status: 'Aktif', joinDate: '2026-12-02' },
-            { id: 'BY-005', name: 'Nayla Khairunnisa', age: 8, level: 'Beginner', subject: 'English', phone: '0821-8899-0011', status: 'Aktif', joinDate: '2026-12-08' },
-            { id: 'BY-006', name: 'Raka Mahendra', age: 13, level: 'Advanced', subject: 'Math', phone: '0819-4433-2211', status: 'Aktif', joinDate: '2026-12-15' }
+
+            { id: 'BY-001', name: 'Alya Putri', age: 11, subject: 'Bundling', phone: '0812-3456-7890', status: 'Aktif', joinDate: '2026-12-01' }
+
         ],
+
         payments: [
-            { id: 'INV-2612-001', studentId: 'BY-001', studentName: 'Alya Putri Ramadhani', subject: 'Keduanya', month: 'Desember 2026', cycleKey: '2026-12', amount: 450000, status: 'Lunas', paidDate: '2026-12-05', method: 'Transfer BCA', receiptName: '' },
-            { id: 'INV-2612-002', studentId: 'BY-002', studentName: 'Bima Sakti Pratama', subject: 'Math', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Lunas', paidDate: '2026-12-07', method: 'QRIS', receiptName: '' },
-            { id: 'INV-2612-003', studentId: 'BY-003', studentName: 'Citra Dewi Lestari', subject: 'English', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' },
-            { id: 'INV-2612-004', studentId: 'BY-004', studentName: 'Dimas Aditya Nugroho', subject: 'Keduanya', month: 'Desember 2026', cycleKey: '2026-12', amount: 450000, status: 'Lunas', paidDate: '2026-12-10', method: 'Transfer Mandiri', receiptName: '' },
-            { id: 'INV-2612-005', studentId: 'BY-005', studentName: 'Nayla Khairunnisa', subject: 'English', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' },
-            { id: 'INV-2612-006', studentId: 'BY-006', studentName: 'Raka Mahendra', subject: 'Math', month: 'Desember 2026', cycleKey: '2026-12', amount: 250000, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' }
+
+            { id: 'INV-2612-001', studentId: 'BY-001', studentName: 'Alya Putri', subject: 'Bundling', month: 'Desember 2026', cycleKey: '2026-12', amount: 185000, status: 'Belum Lunas', paidDate: '', proofUrl: '' }
+
         ],
-        attendanceLogs: [
-            { id: 'ATT-001', date: '2026-12-20', subject: 'English', records: [{ studentId: 'BY-001', studentName: 'Alya Putri Ramadhani', status: 'Hadir' }, { studentId: 'BY-003', studentName: 'Citra Dewi Lestari', status: 'Hadir' }, { studentId: 'BY-004', studentName: 'Dimas Aditya Nugroho', status: 'Izin' }, { studentId: 'BY-005', studentName: 'Nayla Khairunnisa', status: 'Hadir' }] },
-            { id: 'ATT-002', date: '2026-12-21', subject: 'Math', records: [{ studentId: 'BY-001', studentName: 'Alya Putri Ramadhani', status: 'Hadir' }, { studentId: 'BY-002', studentName: 'Bima Sakti Pratama', status: 'Hadir' }, { studentId: 'BY-004', studentName: 'Dimas Aditya Nugroho', status: 'Hadir' }, { studentId: 'BY-006', studentName: 'Raka Mahendra', status: 'Alpha' }] }
-        ],
-        materials: [
-            { id: 'MAT-1', subject: 'English', level: 'Beginner', title: 'Daily Conversation & Greetings', link: 'https://docs.google.com', fileName: '', fileUrl: '', desc: 'Kosakata dan dialog perkenalan diri sehari-hari yang seru untuk usia 6–10 tahun.' },
-            { id: 'MAT-2', subject: 'English', level: 'Intermediate', title: 'Grammar Clinic: Simple Present vs Past', link: 'https://youtube.com', fileName: '', fileUrl: '', desc: 'Pembahasan ringan perbedaan tenses beserta latihan speaking & listening.' },
-            { id: 'MAT-3', subject: 'Math', level: 'Beginner', title: 'Numbers & Fun Basic Concepts', link: 'https://docs.google.com', fileName: '', fileUrl: '', desc: 'Mengenal pola bilangan, penjumlahan cepat, dan pengurangan dengan visual menarik.' },
-            { id: 'MAT-4', subject: 'Math', level: 'Advanced', title: 'Problem Solving & Logic Puzzles', link: 'https://docs.google.com', fileName: '', fileUrl: '', desc: 'Latihan logika matematika dan soal cerita bertahap untuk melatih daya nalar.' }
-        ],
-        assignments: [
-            { id: 'TSK-1', subject: 'English', title: 'Speaking Video: My Favorite Hobby', deadline: '2026-12-28', instruction: 'Rekam video berdurasi 1 menit menceritakan hobi favoritmu dalam Bahasa Inggris.', taskFileName: '', taskFileUrl: '', status: 'Menunggu Review', submissionNote: '', submissionFileName: '', submissionFileUrl: '', submissionLink: '' },
-            { id: 'TSK-2', subject: 'English', title: 'Vocabulary Match: At School', deadline: '2026-12-30', instruction: 'Pasangkan 15 kosakata perlengkapan sekolah dengan arti dan gambarnya.', taskFileName: '', taskFileUrl: '', status: 'Belum Dikumpulkan', submissionNote: '', submissionFileName: '', submissionFileUrl: '', submissionLink: '' },
-            { id: 'TSK-3', subject: 'Math', title: 'Tantangan Logika: Soal Cerita Pecahan', deadline: '2026-12-27', instruction: 'Selesaikan 10 soal cerita pecahan langkah demi langkah di buku tugas.', taskFileName: '', taskFileUrl: '', status: 'Menunggu Review', submissionNote: '', submissionFileName: '', submissionFileUrl: '', submissionLink: '' },
-            { id: 'TSK-4', subject: 'Math', title: 'Kuis Cepat: Perkalian & Pembagian', deadline: '2026-12-31', instruction: 'Kerjakan 20 soal latihan dasar tanpa kalkulator untuk melatih kecepatan berhitung.', taskFileName: '', taskFileUrl: '', status: 'Belum Dikumpulkan', submissionNote: '', submissionFileName: '', submissionFileUrl: '', submissionLink: '' }
-        ],
-        deletedMaterialIds: [],
-        deletedTaskIds: [],
-        galleryItems: [
-            { id: 'GAL-1', title: 'Fun Speaking & Storytelling Class', subject: 'English', caption: 'Anak-anak berlatih berbicara bahasa Inggris dengan percaya diri lewat permainan kartu.', imageUrl: '', date: '2026-12-18' },
-            { id: 'GAL-2', title: 'Number Games & Logic Challenge', subject: 'Math', caption: 'Belajar berhitung cepat dan memecahkan teka-teki logika bersama.', imageUrl: '', date: '2026-12-20' },
-            { id: 'GAL-3', title: 'Kelompok Belajar Interaktif', subject: 'Keduanya', caption: 'Suasana belajar nyaman dan penuh semangat untuk usia 6–15 tahun.', imageUrl: '', date: '2026-12-22' }
-        ]
+
+        materials: [],
+
+        assignments: [],
+
+        galleryItems: [],
+
+        certificates: []
+
     };
 
-    function normalizeSettings(raw) {
-        const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), raw || {});
-        if (!Array.isArray(merged.engItems)) merged.engItems = [...DEFAULT_SETTINGS.engItems];
-        if (!Array.isArray(merged.mathItems)) merged.mathItems = [...DEFAULT_SETTINGS.mathItems];
-        return merged;
-    }
 
-    function loadSession() {
-        try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-    }
 
     let appData = loadData();
+
     let currentUser = loadSession();
+
     let currentRole = currentUser ? currentUser.role : 'guest';
+
     let currentTab = 'dashboard';
-    let studentFilter = 'Semua';
-    let studentSearch = '';
-    let materialTab = 'English';
-    let attDate = formatTodayDateStr(new Date());
-    let galleryFilter = 'Semua';
-    let attSubject = 'English';
-    let chartTrend = null;
-    let chartPkg = null;
+
+    let materialTab = 'Bahasa Inggris';
+
     let managedAccountsCache = [];
 
+    let chartPkg = null;
+
+
+
     function loadData() {
+
         try {
+
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-                const initial = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
-                return initial;
-            }
-            const parsed = JSON.parse(raw);
-            parsed.settings = normalizeSettings(parsed.settings);
-            if (!Array.isArray(parsed.payments)) parsed.payments = [...DEFAULT_DATA.payments];
-            if (!Array.isArray(parsed.students)) parsed.students = [...DEFAULT_DATA.students];
-            if (!Array.isArray(parsed.materials)) parsed.materials = [...DEFAULT_DATA.materials];
-            if (!Array.isArray(parsed.assignments)) parsed.assignments = [...DEFAULT_DATA.assignments];
-            if (!Array.isArray(parsed.deletedMaterialIds)) parsed.deletedMaterialIds = [];
-            if (!Array.isArray(parsed.deletedTaskIds)) parsed.deletedTaskIds = [];
-            if (!Array.isArray(parsed.galleryItems)) parsed.galleryItems = JSON.parse(JSON.stringify(DEFAULT_DATA.galleryItems));
-            return parsed;
-        } catch (e) {
-            return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        }
+
+            if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+            const p = JSON.parse(raw);
+
+            p.settings = { ...DEFAULT_SETTINGS, ...(p.settings || {}) };
+
+            ['students', 'payments', 'materials', 'assignments', 'galleryItems', 'certificates'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
+
+            return p;
+
+        } catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+
     }
 
-    function saveData() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+    function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch {} }
+
+    function loadSession() { try { const r = localStorage.getItem(SESSION_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+
+    function saveSession(u) {
+
+        currentUser = u;
+
+        currentRole = u ? u.role : 'guest';
+
+        if (u) localStorage.setItem(SESSION_KEY, JSON.stringify(u)); else localStorage.removeItem(SESSION_KEY);
+
+        renderFooter();
+
+        applyRoleUI();
+
     }
 
-    function ensureMonthlyInvoices(nowDate = new Date(), syncNew = true) {
-        if (!isBillingCycleTriggerDate(nowDate)) return false;
-        const cycleKey = getCycleKeyForDate(nowDate);
-        const defaultMonthLabel = getDefaultCurrentMonthLabel(nowDate);
-        const prices = getDynamicPrices();
-        let addedCount = 0;
 
-        appData.students.filter(st => st.status === 'Aktif').forEach((st, idx) => {
-            const exists = appData.payments.some(p => String(p.studentId) === String(st.id) && (p.cycleKey === cycleKey || String(p.id).includes(`-${cycleKey.replace('-', '')}-`)));
-            if (!exists) {
-                const invId = `INV-${cycleKey.replace('-', '')}-${String(appData.payments.length + idx + 1).padStart(3, '0')}`;
-                const newInv = { id: invId, studentId: st.id, studentName: st.name, subject: st.subject || 'Keduanya', month: defaultMonthLabel, cycleKey, amount: prices[st.subject] || prices.Keduanya, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' };
-                appData.payments.unshift(newInv);
-                addedCount++;
-                if (syncNew) fbSetDoc('payments', invId, newInv);
-            }
-        });
-        if (addedCount > 0) saveData();
-        return addedCount > 0;
-    }
-
-    function resetDemoData() {
-        openConfirm('Reset Data Demo?', 'Semua data dan pengaturan teks akan dikembalikan ke awal Belajar Yuuk!.', () => {
-            localStorage.removeItem(STORAGE_KEY);
-            appData = loadData();
-            renderFooter();
-            syncProgramDropdownPrices();
-            showToast('Data demo berhasil direset!', 'success');
-            renderView();
-        });
-    }
 
     const formatRp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-    function formatDeadlineDisplay(dl) {
-        if (!dl) return '-';
-        const s = String(dl).trim();
-        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-        const parsed = new Date(s);
-        return !isNaN(parsed.getTime()) ? formatTodayDateStr(parsed) : (s.split('T')[0] || s);
+
+    const escapeHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const formatToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+    const getMonthLabel = (d = new Date()) => `${MONTH_NAMES_ID[d.getMonth()]} ${d.getFullYear()}`;
+
+    const getCycleKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+
+
+    // Mengubah link Google Drive file menjadi link thumbnail / download langsung bila memungkinkan
+
+    function extractDriveFileId(url) {
+
+        const s = String(url || '');
+
+        const m1 = s.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+
+        if (m1) return m1[1];
+
+        const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+
+        if (m2) return m2[1];
+
+        return '';
+
     }
-    function escapeHtml(str) {
-        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function getDriveThumb(url) {
+
+        const id = extractDriveFileId(url);
+
+        return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : url;
+
     }
-    function isSafeUrl(url) { return /^https?:\/\//i.test(String(url || '').trim()); }
-    function extractUrlFromText(text) {
-        const match = String(text || '').match(/https?:\/\/[^\s|]+/i);
-        return match ? match[0] : '';
+
+    function getDriveDownload(url) {
+
+        const id = extractDriveFileId(url);
+
+        return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
+
     }
-    function readFileAsBase64Payload(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const raw = String(reader.result || '');
-                resolve({ fileName: file.name, mimeType: file.type || 'application/octet-stream', dataUrl: raw, fileData: raw.includes(',') ? raw.split(',')[1] : raw });
-            };
-            reader.onerror = () => reject(new Error('Gagal membaca file yang dipilih'));
-            reader.readAsDataURL(file);
+
+
+
+    function getDynamicPrice(subj) {
+
+        const s = appData.settings;
+
+        if (subj === 'Bahasa Inggris') return Number(s.engPrice) || 100000;
+
+        if (subj === 'Matematika') return Number(s.mathPrice) || 100000;
+
+        return Number(s.bundlePrice) || 185000;
+
+    }
+
+
+
+    // Tagihan otomatis muncul tanggal 1 - 10 setiap bulannya
+
+    function ensureMonthlyInvoices() {
+
+        const now = new Date();
+
+        const day = now.getDate();
+
+        if (day < 1 || day > 10) return;
+
+        const cycleKey = getCycleKey(now);
+
+        const monthLabel = getMonthLabel(now);
+
+        appData.students.filter(st => st.status === 'Aktif').forEach((st, idx) => {
+
+            const exists = appData.payments.some(p => String(p.studentId) === String(st.id) && p.cycleKey === cycleKey);
+
+            if (!exists) {
+
+                const invId = `INV-${cycleKey.replace('-', '')}-${String(appData.payments.length + idx + 1).padStart(3, '0')}`;
+
+                const inv = {
+
+                    id: invId, studentId: st.id, studentName: st.name,
+
+                    subject: st.subject || 'Bundling', month: monthLabel, cycleKey,
+
+                    amount: getDynamicPrice(st.subject), status: 'Belum Lunas', paidDate: '', proofUrl: ''
+
+                };
+
+                appData.payments.unshift(inv);
+
+                fbSetDoc('payments', invId, inv);
+
+            }
+
         });
-    }
-    function readFileAsDataUrl(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result || ''));
-            reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
-            reader.readAsDataURL(file);
-        });
+
+        saveData();
+
     }
 
-    function getSubjectBadge(sub) {
-        if (sub === 'English') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-teal-soft text-by-teal border border-by-teal/30">English</span>`;
-        if (sub === 'Math') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-yellow-soft text-amber-700 border border-by-yellow/40">Math</span>`;
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-by-purple-soft text-by-purple border border-by-purple/30">Keduanya</span>`;
-    }
 
-    function getTaskStatusBadge(status) {
-        const st = String(status || 'Belum Dikumpulkan').trim();
-        if (st === 'Sudah Diperiksa' || st === 'Diperiksa') return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-purple-soft text-by-purple">${escapeHtml(st)}</span>`;
-        if (st === 'Dikumpulkan') return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-teal-soft text-by-teal">${escapeHtml(st)}</span>`;
-        if (st === 'Menunggu Review') return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-yellow-soft text-amber-700">${escapeHtml(st)}</span>`;
-        return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-by-coral-soft text-by-coral">${escapeHtml(st)}</span>`;
-    }
-
-    function getAttendanceRatio() {
-        let total = 0, hadir = 0;
-        appData.attendanceLogs.forEach(l => l.records.forEach(r => { total++; if (r.status === 'Hadir') hadir++; }));
-        return total === 0 ? 100 : Math.round((hadir / total) * 100);
-    }
 
     function showToast(msg, type = 'success') {
-        const container = document.getElementById('toast-container');
-        const bg = type === 'success' ? 'bg-by-navy text-white border-by-teal' : type === 'error' ? 'bg-by-coral text-white border-red-300' : 'bg-white text-by-navy border-by-teal/40';
+
+        const c = document.getElementById('toast-container');
+
+        const bg = type === 'success' ? 'bg-by-ink text-white border-by-teal' : type === 'error' ? 'bg-by-orange text-white border-white' : 'bg-white text-by-ink border-by-purple';
+
         const el = document.createElement('div');
+
         el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 translate-y-2 opacity-0 ${bg}`;
+
         el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check text-by-teal'}"></i><span>${escapeHtml(msg)}</span>`;
-        container.appendChild(el);
+
+        c.appendChild(el);
+
         requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+
         setTimeout(() => { el.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => el.remove(), 300); }, 3200);
+
     }
+
+
+
+    function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+
+    function closeModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
 
     function toggleMobileMenu() {
+
         const m = document.getElementById('mobile-menu');
-        const icon = document.getElementById('mobile-menu-icon');
+
+        const i = document.getElementById('mobile-menu-icon');
+
         m.classList.toggle('hidden');
-        icon.className = m.classList.contains('hidden') ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
-    }
 
-    function openModal(id) {
-        if (id === 'modal-login') {
-            const errEl = document.getElementById('login-error');
-            if (errEl) errEl.classList.add('hidden');
-        }
-        const m = document.getElementById(id);
-        if (!m) return;
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-    }
+        i.className = m.classList.contains('hidden') ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
 
-    function closeModal(id) {
-        const m = document.getElementById(id);
-        if (!m) return;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
     }
 
     function openConfirm(title, msg, onYes) {
+
         document.getElementById('confirm-title').textContent = title;
+
         document.getElementById('confirm-message').textContent = msg;
+
         const btn = document.getElementById('confirm-yes-btn');
+
         const clone = btn.cloneNode(true);
+
         btn.parentNode.replaceChild(clone, btn);
+
         clone.addEventListener('click', () => { closeModal('modal-confirm'); onYes(); });
+
         openModal('modal-confirm');
+
     }
+
+
 
     function renderFooter() {
+
         const s = appData.settings;
+
         const el = document.getElementById('footer-dynamic');
+
         if (!el) return;
-        const showPaymentsFooter = currentRole === 'admin' || currentRole === 'orangtua';
+
         el.innerHTML = `
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
                 <div>
-                    <div class="inline-flex items-center gap-3 bg-[#FFFBF5] rounded-2xl p-2.5 mb-4 shadow-md border border-white/20">
-                        <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-14 w-14 rounded-xl object-contain">
+
+                    <div class="inline-flex items-center gap-3 bg-white rounded-2xl p-2 mb-4">
+
+                        <img src="Logo Belajar Yuuk.jpeg" alt="Belajar Yuuk!" class="h-12 w-12 rounded-xl object-contain">
+
                         <div class="pr-2 leading-tight">
-                            <span class="font-display font-extrabold text-xl text-by-navy block">Belajar <span class="text-by-coral">Yuuk!</span></span>
+
+                            <span class="font-display font-extrabold text-xl text-by-ink block">Belajar <span class="text-by-orange">Yuuk!</span></span>
+
                             <span class="text-[10px] font-extrabold text-by-teal tracking-widest uppercase">English & Math</span>
+
                         </div>
+
                     </div>
-                    <p class="font-display font-bold text-lg text-by-yellow">${escapeHtml(s.footerTagline)}</p>
-                    <p class="text-sm text-white/75 mt-1">${escapeHtml(s.footerDesc)}</p>
+
+                    <p class="text-sm text-white/75">Fun, Learn, Grow bersama Yuna & Yuki. Tempat belajar Bahasa Inggris & Matematika yang menyenangkan.</p>
+
                 </div>
+
                 <div>
-                    <h4 class="font-display font-bold text-lg text-white mb-4">Tautan Cepat</h4>
-                    <ul class="space-y-2.5 text-sm text-white/80 font-semibold">
-                        <li><button onclick="navigateTo('dashboard')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Beranda & Dashboard</button></li>
-                        <li><button onclick="navigateTo('register')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pendaftaran Siswa Baru</button></li>
-                        <li><button onclick="navigateTo('materials')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Materi & Tugas</button></li>
-                        ${showPaymentsFooter ? `<li><button onclick="navigateTo('payments')" class="hover:text-by-yellow transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-2 text-by-teal"></i>Pembayaran SPP</button></li>` : ''}
+
+                    <h4 class="font-display font-bold text-lg mb-3">Media Sosial</h4>
+
+                    <ul class="space-y-2 text-sm text-white/80">
+
+                        <li><i class="fa-brands fa-instagram text-by-orange mr-2"></i>Instagram: ${escapeHtml(s.footerIg)}</li>
+
+                        <li><i class="fa-brands fa-tiktok text-by-sky mr-2"></i>TikTok: ${escapeHtml(s.footerTiktok)}</li>
+
+                        <li><i class="fa-brands fa-whatsapp text-by-teal mr-2"></i>WA: ${escapeHtml(s.footerWa)}</li>
+
                     </ul>
+
                 </div>
+
                 <div>
-                    <h4 class="font-display font-bold text-lg text-white mb-4">Hubungi Kami</h4>
-                    <ul class="space-y-2.5 text-sm text-white/80">
-                        <li class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-by-teal text-base w-5"></i> ${escapeHtml(s.footerWa)}</li>
-                        <li class="flex items-center gap-3"><i class="fa-brands fa-instagram text-by-coral text-base w-5"></i> ${escapeHtml(s.footerIg)}</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-by-yellow text-base w-5"></i> ${escapeHtml(s.footerAddress)}</li>
-                    </ul>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-xs text-white/60"><span class="inline-block w-2 h-2 rounded-full bg-by-teal mr-1.5"></span>Sinkronisasi Firebase</span>
-                        <button onclick="resetDemoData()" class="text-xs font-bold text-by-coral hover:underline">Reset Demo</button>
-                    </div>
+
+                    <h4 class="font-display font-bold text-lg mb-3">Alamat</h4>
+
+                    <p class="text-sm text-white/80"><i class="fa-solid fa-location-dot text-by-orange mr-2"></i>${escapeHtml(s.footerAddress)}</p>
+
+                    <p class="text-xs text-by-teal mt-4 font-bold"><i class="fa-solid fa-cloud mr-1"></i> Terhubung ke Firebase Firestore & Google Drive</p>
+
                 </div>
+
             </div>
-            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/50 font-semibold">${escapeHtml(s.footerCopyright)}</div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-white/50">${escapeHtml(s.footerCopyright)}</div>
+
         `;
+
     }
 
-    function saveSession(user) {
-        currentUser = user;
-        currentRole = user ? user.role : 'guest';
-        if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-        else localStorage.removeItem(SESSION_KEY);
-        renderFooter();
-        applyRoleUI();
-    }
+
 
     function applyRoleUI() {
-        const role = currentUser ? currentUser.role : 'guest';
-        currentRole = role;
-        const isAdmin = role === 'admin';
-        const isGuru = role === 'guru';
 
-        const authDesktop = document.getElementById('auth-area-desktop');
-        const authMobile = document.getElementById('auth-area-mobile');
+        const isAdmin = currentRole === 'admin';
+
+        const isGuru = currentRole === 'guru';
+
+        const isSiswa = currentRole === 'siswa';
+
+
+
+        const authD = document.getElementById('auth-area-desktop');
+
+        const authM = document.getElementById('auth-area-mobile');
+
         if (!currentUser) {
-            if (authDesktop) authDesktop.innerHTML = `<button onclick="openModal('modal-login')" class="px-4 py-2 rounded-full text-xs font-extrabold bg-by-teal text-white hover:bg-by-navy transition-all shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>`;
-            if (authMobile) authMobile.innerHTML = `<button onclick="openModal('modal-login'); toggleMobileMenu();" class="w-full py-2.5 rounded-full text-xs font-extrabold bg-by-teal text-white shadow-sm"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk Akun</button>`;
+
+            authD.innerHTML = `<button onclick="openModal('modal-login')" class="px-4 py-2 rounded-full text-xs font-extrabold bg-by-teal text-white hover:bg-by-ink shadow-sm"><i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk</button>`;
+
+            authM.innerHTML = `<button onclick="openModal('modal-login'); toggleMobileMenu();" class="w-full py-2.5 rounded-full text-xs font-extrabold bg-by-teal text-white">Masuk Akun</button>`;
+
         } else {
-            const badgeColor = isAdmin ? 'bg-by-teal text-white' : isGuru ? 'bg-by-yellow text-by-navy' : 'bg-by-purple text-white';
-            const roleLabel = isAdmin ? 'Admin' : isGuru ? 'Guru' : 'Orangtua/Siswa';
-            const html = `<span class="px-3 py-1.5 rounded-full text-xs font-extrabold ${badgeColor} flex items-center gap-1.5"><i class="fa-solid fa-circle-user"></i> ${escapeHtml(currentUser.nama)} (${roleLabel})</span><button onclick="handleLogout()" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-by-cream text-by-coral border border-by-coral/30 hover:bg-by-coral hover:text-white transition-colors">Keluar</button>`;
-            if (authDesktop) authDesktop.innerHTML = html;
-            if (authMobile) authMobile.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">${html}</div>`;
+
+            const roleColor = isAdmin ? 'bg-by-teal text-white' : isGuru ? 'bg-by-purple text-white' : 'bg-by-sky text-by-ink';
+
+            const roleLabel = isAdmin ? 'Admin' : isGuru ? 'Guru' : 'Siswa';
+
+            const avatar = currentUser.photoUrl
+
+                ? `<img src="${escapeHtml(currentUser.photoUrl)}" class="w-6 h-6 rounded-full object-cover border border-white">`
+
+                : `<i class="fa-solid fa-circle-user"></i>`;
+
+            const html = `
+
+                <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-full text-xs font-extrabold ${roleColor} flex items-center gap-1.5 hover:opacity-90">
+
+                    ${avatar} ${escapeHtml(currentUser.nama)} (${roleLabel})
+
+                </button>
+
+                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-by-orange-soft text-by-orange border border-by-orange/30 hover:bg-by-orange hover:text-white">Keluar</button>
+
+            `;
+
+            authD.innerHTML = html;
+
+            authM.innerHTML = `<div class="flex flex-wrap items-center gap-2">${html}</div>`;
+
         }
 
-        const showStudents = isAdmin, showAtt = isAdmin || isGuru, showPayments = isAdmin || role === 'orangtua', showSettings = isAdmin, showAccounts = isAdmin;
+
+
         const setDisp = (id, show, mode) => { const el = document.getElementById(id); if (el) el.style.display = show ? mode : 'none'; };
-        setDisp('nav-students-desktop', showStudents, 'flex');
-        setDisp('nav-att-drop', showAtt, 'flex');
-        setDisp('nav-payments-desktop', showPayments, 'flex');
-        setDisp('nav-settings-desktop', showSettings, 'flex');
-        setDisp('nav-accounts-desktop', showAccounts, 'flex');
-        setDisp('nav-students-mobile', showStudents, 'block');
-        setDisp('nav-att-mobile', showAtt, 'block');
-        setDisp('nav-payments-mobile', showPayments, 'block');
-        setDisp('nav-settings-mobile', showSettings, 'block');
-        setDisp('nav-accounts-mobile', showAccounts, 'block');
 
-        const ctaDesktop = document.getElementById('btn-cta-register');
-        const ctaMobile = document.getElementById('btn-cta-register-mobile');
-        const hideRegisterCta = (role === 'orangtua');
-        if (ctaDesktop) ctaDesktop.style.display = hideRegisterCta ? 'none' : '';
-        if (ctaMobile) ctaMobile.style.display = hideRegisterCta ? 'none' : '';
+        setDisp('nav-cert-desktop', isAdmin || isGuru || isSiswa, 'inline-flex');
 
-        if ((currentTab === 'students' && !showStudents) || (currentTab === 'accounts' && !showAccounts) || (currentTab === 'attendance' && !showAtt) || (currentTab === 'payments' && !showPayments) || (currentTab === 'settings' && !showSettings)) currentTab = 'dashboard';
+        setDisp('nav-cert-mobile', isAdmin || isGuru || isSiswa, 'block');
+
+        setDisp('nav-payments-desktop', isAdmin || isSiswa, 'inline-flex');
+
+        setDisp('nav-payments-mobile', isAdmin || isSiswa, 'block');
+
+        setDisp('nav-accounts-desktop', isAdmin, 'inline-flex');
+
+        setDisp('nav-accounts-mobile', isAdmin, 'block');
+
+        setDisp('nav-settings-desktop', isAdmin, 'inline-flex');
+
+        setDisp('nav-settings-mobile', isAdmin, 'block');
+
+
+
+        const ctaD = document.getElementById('btn-cta-register');
+
+        const ctaM = document.getElementById('btn-cta-register-mobile');
+
+        if (ctaD) ctaD.style.display = isSiswa ? 'none' : '';
+
+        if (ctaM) ctaM.style.display = isSiswa ? 'none' : '';
+
+
+
         updateActiveNav();
+
         renderView();
+
     }
+
+
+
+    function openProfileModal() {
+
+        if (!currentUser) return;
+
+        const box = document.getElementById('profile-preview-box');
+
+        box.innerHTML = currentUser.photoUrl
+
+            ? `<img src="${escapeHtml(currentUser.photoUrl)}" class="w-full h-full object-cover">`
+
+            : escapeHtml((currentUser.nama || 'U')[0].toUpperCase());
+
+        document.getElementById('profile-name-display').textContent = currentUser.nama;
+
+        document.getElementById('profile-username-display').textContent = '@' + currentUser.username;
+
+        document.getElementById('profile-photo-url').value = currentUser.photoUrl || '';
+
+        openModal('modal-profile');
+
+    }
+
+
+
+    async function handleUpdateProfilePhoto(e) {
+
+        e.preventDefault();
+
+        if (!currentUser) return;
+
+        let url = document.getElementById('profile-photo-url').value.trim();
+
+        const file = document.getElementById('profile-photo-file').files[0];
+
+        if (file) {
+
+            if (file.size > 250 * 1024) return showToast('File foto terlalu besar, gunakan link Google Drive atau gambar < 250KB.', 'error');
+
+            url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+
+        }
+
+        currentUser.photoUrl = url;
+
+        saveSession(currentUser);
+
+        await fbSetDoc('accounts', currentUser.username, { photoUrl: url });
+
+        closeModal('modal-profile');
+
+        showToast('Foto profil berhasil diperbarui!', 'success');
+
+    }
+
+
 
     async function handleLogin(e) {
-        e.preventDefault();
-        const username = document.getElementById('login-username').value.trim();
-        const password = document.getElementById('login-password').value;
-        const errEl = document.getElementById('login-error');
-        const btn = document.getElementById('login-submit-btn');
 
-        errEl.classList.add('hidden');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Memeriksa...';
+        e.preventDefault();
+
+        const username = document.getElementById('login-username').value.trim();
+
+        const password = document.getElementById('login-password').value;
+
+        const err = document.getElementById('login-error');
+
+        err.classList.add('hidden');
 
         try {
-            let matchedUser = null;
+
+            let user = null;
+
             if (db) {
+
                 const snap = await getDoc(doc(db, 'accounts', username));
+
                 if (snap.exists()) {
-                    const acc = snap.data();
-                    if (String(acc.status || 'aktif').toLowerCase() === 'nonaktif') {
-                        errEl.textContent = 'Akun ini sedang dinonaktifkan oleh Admin.';
-                        errEl.classList.remove('hidden');
-                        return;
+
+                    const a = snap.data();
+
+                    if (String(a.status || 'aktif').toLowerCase() === 'nonaktif') {
+
+                        err.textContent = 'Akun ini sedang dinonaktifkan oleh Admin.';
+
+                        return err.classList.remove('hidden');
+
                     }
-                    if (String(acc.password) === String(password)) {
-                        matchedUser = { username: acc.username || username, nama: acc.nama || username, role: acc.role || 'orangtua', student_id: acc.student_id || '' };
-                    }
-                } else {
-                    const demo = FALLBACK_ACCOUNTS.find(a => a.username === username && a.password === password);
-                    if (demo) matchedUser = { username: demo.username, nama: demo.nama, role: demo.role, student_id: demo.student_id };
+
+                    if (String(a.password) === String(password)) user = a;
+
                 }
-            } else {
-                const demo = FALLBACK_ACCOUNTS.find(a => a.username === username && a.password === password);
-                if (demo) matchedUser = { username: demo.username, nama: demo.nama, role: demo.role, student_id: demo.student_id };
+
             }
 
-            if (matchedUser) {
-                saveSession(matchedUser);
-                closeModal('modal-login');
-                document.getElementById('login-username').value = '';
-                document.getElementById('login-password').value = '';
-                showToast(`Selamat datang, ${matchedUser.nama}!`, 'success');
-            } else {
-                errEl.textContent = 'Username atau password salah.';
-                errEl.classList.remove('hidden');
+            if (!user) {
+
+                const demo = FALLBACK_ACCOUNTS.find(a => a.username === username && a.password === password);
+
+                if (demo) user = demo;
+
             }
-        } catch (err) {
-            errEl.textContent = 'Tidak dapat terhubung ke Firebase. Coba lagi.';
-            errEl.classList.remove('hidden');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i> Masuk Sekarang';
+
+            if (user) {
+
+                saveSession({ username: user.username, nama: user.nama, role: user.role, student_id: user.student_id || '', photoUrl: user.photoUrl || '' });
+
+                closeModal('modal-login');
+
+                showToast(`Selamat datang, ${user.nama}!`, 'success');
+
+            } else {
+
+                err.textContent = 'Username atau password salah.';
+
+                err.classList.remove('hidden');
+
+            }
+
+        } catch {
+
+            err.textContent = 'Gagal terhubung ke Firebase.';
+
+            err.classList.remove('hidden');
+
         }
+
     }
+
+
 
     function handleLogout() {
+
         saveSession(null);
+
         currentTab = 'dashboard';
-        updateActiveNav();
+
         renderView();
-        showToast('Anda telah keluar dari akun.', 'info');
+
+        showToast('Berhasil keluar akun.', 'info');
+
     }
 
-    async function verifyActiveSession() {
-        if (!currentUser || !db) return;
-        try {
-            const snap = await getDoc(doc(db, 'accounts', String(currentUser.username)));
-            if (snap.exists() && String(snap.data().status || 'aktif').toLowerCase() === 'nonaktif') {
-                handleLogout();
-                showToast('Akun Anda telah dinonaktifkan oleh Admin.', 'error');
-            }
-        } catch (err) {}
-    }
+
 
     function navigateTo(tab) {
-        if (tab === 'settings' && currentRole !== 'admin') return showToast('Menu Pengaturan khusus untuk mode Admin.', 'info');
-        if (tab === 'students' && currentRole !== 'admin') return showToast('Menu Pendaftaran khusus untuk mode Admin.', 'info');
-        if (tab === 'attendance' && !(currentRole === 'admin' || currentRole === 'guru')) return showToast('Menu Absensi khusus untuk Admin atau Guru.', 'info');
-        if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'orangtua')) return showToast('Silakan masuk sebagai Admin atau Orangtua untuk mengakses menu Keuangan.', 'info');
-        if (tab === 'payments') { ensureMonthlyInvoices(new Date(), true); syncPaymentsFromFirebase(false); }
-        if (tab === 'materials') syncMaterialsAndTasksFromFirebase(false);
-        if (tab === 'gallery') syncGalleryFromFirebase(false);
+
+        if (tab === 'accounts' && currentRole !== 'admin') return showToast('Menu Pengguna khusus Admin.', 'info');
+
+        if (tab === 'settings' && currentRole !== 'admin') return showToast('Menu Pengaturan khusus Admin.', 'info');
+
+        if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'siswa')) return showToast('Silakan masuk sebagai Admin atau Siswa.', 'info');
+
         currentTab = tab;
+
         updateActiveNav();
+
         renderView();
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
     }
+
+
 
     function updateActiveNav() {
+
         document.querySelectorAll('#desktop-nav .nav-link').forEach(btn => {
-            const isActive = btn.dataset.nav === currentTab;
-            btn.classList.toggle('bg-by-teal-soft', isActive);
-            btn.classList.toggle('text-by-teal', isActive);
-            btn.classList.toggle('text-by-navy', !isActive);
+
+            const active = btn.dataset.nav === currentTab;
+
+            btn.classList.toggle('bg-by-teal-soft', active);
+
+            btn.classList.toggle('text-by-teal', active);
+
         });
+
     }
 
-    function isFormFocused() {
-        const active = document.activeElement;
-        return active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName);
-    }
+
 
     function renderView() {
-        const main = document.getElementById('main-content');
-        if (currentTab === 'dashboard') { main.innerHTML = `<div class="animate-view">${renderDashboard()}</div>`; setTimeout(initCharts, 50); }
-        else if (currentTab === 'register') { main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderRegisterView()}</div>`; updateFeePreview(); }
-        else if (currentTab === 'students') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderStudentsView()}</div>`;
-        else if (currentTab === 'attendance') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderAttendanceView()}</div>`;
-        else if (currentTab === 'payments') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderPaymentsView()}</div>`;
-        else if (currentTab === 'materials') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderMaterialsView()}</div>`;
-        else if (currentTab === 'program') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderProgramView()}</div>`;
-        else if (currentTab === 'gallery') main.innerHTML = `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderGalleryView()}</div>`;
-        else if (currentTab === 'settings') main.innerHTML = `<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderSettingsView()}</div>`;
-        else if (currentTab === 'accounts') { main.innerHTML = `<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-view">${renderAccountsView()}</div>`; loadAccountsFromFirebase(false); }
+
+        const m = document.getElementById('main-content');
+
+        if (currentTab === 'dashboard') { m.innerHTML = `<div class="animate-view">${renderDashboard()}</div>`; setTimeout(startHeaderTicker, 50); }
+
+        else if (currentTab === 'program') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderProgramView()}</div>`;
+
+        else if (currentTab === 'register') m.innerHTML = `<div class="max-w-3xl mx-auto px-4 py-8 animate-view">${renderRegisterView()}</div>`;
+
+        else if (currentTab === 'gallery') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderGalleryView()}</div>`;
+
+        else if (currentTab === 'materials') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderMaterialsView()}</div>`;
+
+        else if (currentTab === 'certificates') m.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 animate-view">${renderCertificatesView()}</div>`;
+
+        else if (currentTab === 'payments') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderPaymentsView()}</div>`;
+
+        else if (currentTab === 'accounts') { m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderAccountsView()}</div>`; loadAccounts(); }
+
+        else if (currentTab === 'settings') m.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-8 animate-view">${renderSettingsView()}</div>`;
+
     }
+
+
+
+    let tickerIdx = 0, tickerTimer = null;
+
+    const TICKER_ITEMS = [
+
+        { icon: 'fa-square-root-variable', text: '2 × (3 + 4) = 14 • Math is Fun!', color: 'bg-by-purple text-white' },
+
+        { icon: 'fa-language', text: '"Hello! How are you today?" • English Time', color: 'bg-by-teal text-white' },
+
+        { icon: 'fa-shapes', text: 'A² + B² = C² • Smart Logic', color: 'bg-by-orange text-white' },
+
+        { icon: 'fa-comments', text: '"Practice makes perfect!" • Speaking Class', color: 'bg-by-sky text-by-ink' }
+
+    ];
+
+    function startHeaderTicker() {
+
+        if (tickerTimer) clearInterval(tickerTimer);
+
+        const el = document.getElementById('hero-ticker');
+
+        if (!el) return;
+
+        const show = () => {
+
+            const it = TICKER_ITEMS[tickerIdx % TICKER_ITEMS.length];
+
+            el.innerHTML = `<div class="animate-ticker inline-flex items-center gap-2.5 px-4 py-2 rounded-full ${it.color} text-xs sm:text-sm font-extrabold shadow-lg"><i class="fa-solid ${it.icon}"></i><span>${it.text}</span></div>`;
+
+            tickerIdx++;
+
+        };
+
+        show();
+
+        tickerTimer = setInterval(show, 3400);
+
+    }
+
+
 
     function renderDashboard() {
+
         const s = appData.settings;
-        const activeStu = appData.students.filter(st => st.status === 'Aktif').length;
-        const attRatio = getAttendanceRatio();
-        const sppLunas = appData.payments.filter(p => p.status === 'Lunas').reduce((a, b) => a + Number(b.amount || 0), 0);
-        const reviewTasks = appData.assignments.filter(t => t.status === 'Menunggu Review' || t.status === 'Dikumpulkan').length;
 
         return `
-        <section class="relative overflow-hidden bg-gradient-to-br from-[#FFF7EB] via-[#E6FAF8] to-[#FFF0E6] hero-dots pt-12 pb-16 lg:pt-16 lg:pb-20">
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-                    <div class="max-w-xl text-center lg:text-left">
-                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-by-teal border border-by-teal/30 text-xs font-extrabold uppercase tracking-wider mb-4 shadow-sm"><span class="w-2 h-2 rounded-full bg-by-coral animate-pulse"></span>${escapeHtml(s.heroBadge)}</span>
-                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-by-navy leading-[1.1]">${escapeHtml(s.heroTitleLine1)} <span class="text-by-coral">${escapeHtml(s.heroTitleCoral)}</span> <span class="text-by-teal">${escapeHtml(s.heroTitleTeal)}</span></h1>
-                        <p class="text-base sm:text-lg font-bold text-by-navy/75 mt-4 mb-7">${escapeHtml(s.heroDesc)}</p>
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                            <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-coral hover:bg-red-500 text-white text-sm font-extrabold shadow-lg transition-all flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> Daftar Siswa Baru</button>
-                            <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-cream text-by-navy border-2 border-by-navy/15 text-sm font-extrabold shadow-sm transition-all flex items-center gap-2"><i class="fa-solid fa-compass text-by-teal"></i> Lihat Program</button>
-                        </div>
+
+        <section class="relative overflow-hidden bg-gradient-to-br from-by-teal-soft via-white to-by-sky-soft hero-dots py-14 lg:py-20 border-b border-slate-200/70">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-10">
+
+                <div class="max-w-xl text-center lg:text-left">
+
+                    <div id="hero-ticker" class="mb-4 min-h-[38px]"></div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-by-ink leading-tight">
+
+                        ${escapeHtml(s.heroTitleLine1)} <span class="text-by-orange">${escapeHtml(s.heroTitleOrange)}</span> <span class="text-by-teal">${escapeHtml(s.heroTitleTeal)}</span>
+
+                    </h1>
+
+                    <p class="text-base sm:text-lg font-bold text-slate-600 mt-4 mb-7">${escapeHtml(s.heroDesc)}</p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+
+                        <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-user-plus mr-1"></i> Daftar Siswa Baru</button>
+
+                        <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-purple-soft text-by-purple border-2 border-by-purple/30 text-sm font-extrabold shadow-sm"><i class="fa-solid fa-compass mr-1"></i> Lihat Program</button>
+
                     </div>
-                    <div class="relative flex items-end justify-center gap-4 sm:gap-6 shrink-0 pt-6">
-                        <div class="hidden sm:flex animate-float-l absolute -top-2 -left-4 z-20 items-center justify-center w-16 h-16 rounded-2xl bg-by-teal text-white font-display font-extrabold text-xl shadow-lg border-4 border-white">ABC</div>
-                        <div class="hidden sm:flex animate-float-r absolute top-6 -right-4 z-20 items-center justify-center w-16 h-16 rounded-2xl bg-by-yellow text-by-navy font-display font-extrabold text-xl shadow-lg border-4 border-white">123</div>
-                        <img src="Logo Yuna.png" alt="Yuki" class="relative z-10 h-44 sm:h-56 lg:h-64 w-auto object-contain drop-shadow-2xl">
-                        <img src="Logo Yuki.png" alt="Yuka" class="relative z-10 h-44 sm:h-56 lg:h-64 w-auto object-contain drop-shadow-2xl">
-                    </div>
+
                 </div>
+
+                <div class="relative flex items-end justify-center gap-4 shrink-0">
+
+                    <div class="hidden sm:flex animate-float-l absolute -top-4 -left-4 z-20 items-center justify-center w-14 h-14 rounded-2xl bg-by-teal text-white font-display font-extrabold text-lg shadow-lg border-4 border-white">ABC</div>
+
+                    <div class="hidden sm:flex animate-float-r absolute top-6 -right-4 z-20 items-center justify-center w-14 h-14 rounded-2xl bg-by-purple text-white font-display font-extrabold text-lg shadow-lg border-4 border-white">123</div>
+
+                    <img src="Logo Yuna.png" alt="Yuna" class="h-44 sm:h-56 lg:h-64 object-contain drop-shadow-2xl">
+
+                    <img src="Logo Yuki.png" alt="Yuki" class="h-44 sm:h-56 lg:h-64 object-contain drop-shadow-2xl">
+
+                </div>
+
             </div>
+
         </section>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-teal"><p class="text-xs font-extrabold text-by-navy/50 uppercase">Total Siswa Aktif</p><h3 class="font-display font-extrabold text-3xl text-by-navy mt-1">${activeStu}</h3><p class="text-xs font-bold text-by-teal mt-3">Dari ${appData.students.length} siswa terdaftar</p></div>
-                <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-yellow"><p class="text-xs font-extrabold text-by-navy/50 uppercase">Rasio Kehadiran</p><h3 class="font-display font-extrabold text-3xl text-by-navy mt-1">${attRatio}%</h3><div class="w-full h-2 bg-by-cream rounded-full mt-3.5 overflow-hidden"><div class="h-full bg-by-yellow rounded-full" style="width:${attRatio}%"></div></div></div>
-                ${currentRole === 'admin' ? `<div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple"><p class="text-xs font-extrabold text-by-navy/50 uppercase">SPP Lunas</p><h3 class="font-display font-extrabold text-2xl text-by-teal mt-1.5">${formatRp(sppLunas)}</h3><p class="text-xs font-bold text-by-navy/60 mt-3">Total terverifikasi Lunas</p></div>` : `<div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-purple"><p class="text-xs font-extrabold text-by-navy/50 uppercase">Program Belajar</p><h3 class="font-display font-extrabold text-2xl text-by-purple mt-1.5">2 Kelas</h3><p class="text-xs font-bold text-by-navy/60 mt-3">English & Math</p></div>`}
-                <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100 border-t-4 border-t-by-coral"><p class="text-xs font-extrabold text-by-navy/50 uppercase">Tugas Perlu Diperiksa</p><h3 class="font-display font-extrabold text-3xl text-by-coral mt-1">${reviewTasks}</h3><p class="text-xs font-bold text-by-coral mt-3">Kiriman tugas user</p></div>
-            </section>
-            ${currentRole === 'admin' ? `<section class="grid grid-cols-1 lg:grid-cols-3 gap-6"><div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-soft border border-amber-100"><h4 class="font-display font-bold text-xl text-by-navy mb-4">Statistik Pendaftaran & Kehadiran</h4><div class="relative h-[260px] w-full"><canvas id="chart-trend"></canvas></div></div><div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100"><h4 class="font-display font-bold text-xl text-by-navy mb-4">Distribusi Mapel</h4><div class="relative h-[260px] w-full"><canvas id="chart-pkg"></canvas></div></div></section>` : ''}
-        </div>`;
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 border-by-teal">
+
+                <h3 class="font-display font-bold text-xl text-by-ink">${escapeHtml(s.engTitle)}</h3>
+
+                <p class="text-sm text-slate-600 mt-1">${escapeHtml(s.engSchedule)}</p>
+
+                <p class="font-display font-extrabold text-2xl text-by-teal mt-3">${formatRp(s.engPrice)}<span class="text-xs text-slate-500">/bulan</span></p>
+
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 border-by-sky">
+
+                <h3 class="font-display font-bold text-xl text-by-ink">${escapeHtml(s.mathTitle)}</h3>
+
+                <p class="text-sm text-slate-600 mt-1">${escapeHtml(s.mathSchedule)}</p>
+
+                <p class="font-display font-extrabold text-2xl text-sky-600 mt-3">${formatRp(s.mathPrice)}<span class="text-xs text-slate-500">/bulan</span></p>
+
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 border-by-purple">
+
+                <h3 class="font-display font-bold text-xl text-by-ink">${escapeHtml(s.bundleTitle)}</h3>
+
+                <p class="text-sm text-slate-600 mt-1">${escapeHtml(s.bundleSchedule)}</p>
+
+                <p class="font-display font-extrabold text-2xl text-by-purple mt-3">${formatRp(s.bundlePrice)}<span class="text-xs text-slate-500">/bulan</span></p>
+
+            </div>
+
+        </section>`;
+
     }
 
-    function initCharts() {
-        const tEl = document.getElementById('chart-trend'), pEl = document.getElementById('chart-pkg');
-        if (!tEl || !pEl) return;
-        if (chartTrend) chartTrend.destroy();
-        if (chartPkg) chartPkg.destroy();
-        chartTrend = new Chart(tEl, { type: 'bar', data: { labels: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], datasets: [{ label: 'Siswa Baru', data: [4, 6, 8, 9, 11, appData.students.length + 5], backgroundColor: '#1FB5AE', borderRadius: 8 }, { label: 'Kehadiran (%)', data: [85, 89, 92, 90, 94, getAttendanceRatio()], type: 'line', borderColor: '#FF6B6B', backgroundColor: '#FF6B6B', tension: 0.4, borderWidth: 3 }] }, options: { responsive: true, maintainAspectRatio: false } });
-        const eng = appData.students.filter(s => s.subject === 'English').length, math = appData.students.filter(s => s.subject === 'Math').length, both = appData.students.filter(s => s.subject === 'Keduanya').length;
-        chartPkg = new Chart(pEl, { type: 'doughnut', data: { labels: ['English', 'Math', 'Keduanya'], datasets: [{ data: [eng, math, both], backgroundColor: ['#1FB5AE', '#F6B624', '#7D6BC6'], borderWidth: 4, borderColor: '#FFFFFF' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '65%' } });
-    }
 
-    function renderRegisterView() {
-        const prices = getDynamicPrices();
-        return `<div class="max-w-3xl mx-auto"><div class="mb-6 flex justify-between items-center"><h2 class="font-display font-extrabold text-3xl text-by-navy">Formulir Pendaftaran Siswa Baru</h2><button type="button" onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white border border-amber-200">Kembali</button></div><div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-hidden"><div class="px-6 py-5 bg-by-navy text-white"><h3 class="font-display font-bold text-xl">Data Siswa & Akun Orangtua</h3></div><form onsubmit="handleSaveStudent(event)" class="p-6 space-y-4"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><input type="text" id="stu-name" required placeholder="Nama Lengkap Siswa" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200"><input type="number" id="stu-age" required min="6" max="15" value="10" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200"><select id="stu-level" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white"><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select><select id="stu-subject" onchange="updateFeePreview()" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-white"><option value="English">English (${formatRp(prices.English)})</option><option value="Math">Math (${formatRp(prices.Math)})</option><option value="Keduanya" selected>Keduanya (${formatRp(prices.Keduanya)})</option></select><input type="tel" id="stu-phone" required placeholder="No. WA Orang Tua" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200"><div id="stu-fee-preview" class="px-3.5 py-2.5 text-sm font-extrabold text-by-teal bg-by-teal-soft rounded-xl">${formatRp(prices.Keduanya)}</div><input type="text" id="stu-username" required placeholder="Username Login" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200"><input type="password" id="stu-password" required placeholder="Password Login" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200"></div><p id="stu-error" class="text-xs font-bold text-by-coral hidden"></p><button type="submit" id="stu-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-by-coral hover:bg-red-500">Daftar & Aktifkan Akun</button></form></div></div>`;
-    }
-
-    function updateFeePreview() {
-        const prices = getDynamicPrices();
-        const subjEl = document.getElementById('stu-subject'), prevEl = document.getElementById('stu-fee-preview');
-        if (subjEl && prevEl) prevEl.textContent = formatRp(prices[subjEl.value] ?? prices.Keduanya);
-    }
-
-    async function handleSaveStudent(e) {
-        e.preventDefault();
-        const name = document.getElementById('stu-name').value.trim(), age = Number(document.getElementById('stu-age').value), level = document.getElementById('stu-level').value, subject = document.getElementById('stu-subject').value, phone = document.getElementById('stu-phone').value.trim(), username = document.getElementById('stu-username').value.trim(), password = document.getElementById('stu-password').value;
-        const errEl = document.getElementById('stu-error'), btn = document.getElementById('stu-submit-btn');
-        const prices = getDynamicPrices(), nominal = prices[subject] ?? prices.Keduanya, id = 'BY-' + String(appData.students.length + 1).padStart(3, '0'), now = new Date(), invId = 'INV-' + Date.now();
-        btn.disabled = true;
-        try {
-            if (db && (await getDoc(doc(db, 'accounts', username))).exists()) { errEl.textContent = 'Username sudah digunakan.'; errEl.classList.remove('hidden'); return; }
-            const stu = { id, name, age, level, subject, phone, status: 'Aktif', joinDate: formatTodayDateStr(now) };
-            const pay = { id: invId, studentId: id, studentName: name, subject, month: getDefaultCurrentMonthLabel(now), cycleKey: getCycleKeyForDate(now), amount: nominal, status: 'Belum Lunas', paidDate: null, method: '-', receiptName: '' };
-            const acc = { username, password, nama: 'Orangtua ' + name, role: 'orangtua', status: 'aktif', student_id: id };
-            appData.students.unshift(stu); appData.payments.unshift(pay); saveData();
-            await Promise.all([fbSetDoc('students', id, stu), fbSetDoc('payments', invId, pay), fbSetDoc('accounts', username, acc)]);
-            e.target.reset(); updateFeePreview();
-            if (currentRole === 'guest') { saveSession({ username: acc.username, nama: acc.nama, role: acc.role, student_id: acc.student_id }); navigateTo('dashboard'); } else navigateTo('students');
-            showToast(`Siswa "${name}" terdaftar & akun "${username}" aktif!`, 'success');
-        } catch (err) { errEl.textContent = 'Gagal menyimpan pendaftaran.'; errEl.classList.remove('hidden'); } finally { btn.disabled = false; }
-    }
-
-    function renderStudentsView() {
-        const list = appData.students.filter(s => (studentFilter === 'Semua' || s.subject === studentFilter) && (!studentSearch || s.name.toLowerCase().includes(studentSearch.toLowerCase())));
-        return `<div class="space-y-6"><div class="flex justify-between items-center"><h2 class="font-display font-extrabold text-3xl text-by-navy">Pendaftaran & Data Siswa</h2><button onclick="navigateTo('register')" class="px-6 py-3 rounded-full bg-by-coral text-white text-sm font-extrabold">+ Daftar Siswa Baru</button></div><div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-by-cream text-by-navy/70 text-[11px] uppercase font-extrabold"><tr><th class="px-6 py-4">Nama Siswa</th><th class="px-6 py-4">Usia & Level</th><th class="px-6 py-4">Mapel</th><th class="px-6 py-4">No. WA</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-amber-100/70">${list.map(s => `<tr><td class="px-6 py-4 font-extrabold text-by-navy">${escapeHtml(s.name)}</td><td class="px-6 py-4">${escapeHtml(s.age)} thn • ${escapeHtml(s.level)}</td><td class="px-6 py-4">${getSubjectBadge(s.subject)}</td><td class="px-6 py-4">${escapeHtml(s.phone)}</td><td class="px-6 py-4"><button onclick="toggleStudentStatus('${s.id}')" class="px-3 py-1 rounded-full text-xs font-bold bg-by-teal-soft text-by-teal">${escapeHtml(s.status)}</button></td><td class="px-6 py-4 text-right"><button onclick="deleteStudent('${s.id}','${escapeHtml(s.name)}')" class="text-by-coral"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
-    }
-
-    function toggleStudentStatus(id) {
-        const s = appData.students.find(x => x.id === id);
-        if (!s) return;
-        s.status = s.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
-        saveData(); fbSetDoc('students', s.id, s); renderView();
-    }
-
-    function deleteStudent(id, name) {
-        openConfirm('Hapus Siswa?', `Yakin ingin menghapus "${name}"?`, () => {
-            appData.students = appData.students.filter(x => x.id !== id);
-            saveData(); fbDeleteDoc('students', id); renderView();
-        });
-    }
-
-    function renderAttendanceView() {
-        const stu = appData.students.filter(s => s.status === 'Aktif' && (s.subject === attSubject || s.subject === 'Keduanya'));
-        return `<div class="space-y-6 max-w-5xl mx-auto"><h2 class="font-display font-extrabold text-3xl text-by-navy">Absensi Pembelajaran</h2><div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100"><form onsubmit="handleSaveAttendance(event)" class="space-y-3"><div class="flex gap-2 mb-4"><select onchange="attSubject=this.value; renderView();" class="px-4 py-2 text-xs font-bold rounded-xl border bg-by-cream"><option value="English" ${attSubject === 'English' ? 'selected' : ''}>English</option><option value="Math" ${attSubject === 'Math' ? 'selected' : ''}>Math</option></select><input type="date" value="${attDate}" onchange="attDate=this.value" class="px-4 py-2 text-xs font-bold rounded-xl border bg-by-cream"></div>${stu.map(s => `<div class="flex justify-between items-center p-3 rounded-xl bg-by-cream/60"><span class="font-bold text-sm">${escapeHtml(s.name)}</span><div class="flex gap-2">${['Hadir', 'Izin', 'Alpha'].map((st, idx) => `<label class="cursor-pointer"><input type="radio" name="att-${s.id}" value="${st}" ${idx === 0 ? 'checked' : ''} class="peer sr-only"><span class="px-3 py-1 rounded-lg text-xs font-bold border bg-white peer-checked:bg-by-teal peer-checked:text-white">${st}</span></label>`).join('')}</div></div>`).join('')}<button type="submit" class="px-6 py-2.5 rounded-xl bg-by-teal text-white text-sm font-extrabold">Simpan Absensi</button></form></div></div>`;
-    }
-
-    function handleSaveAttendance(e) {
-        e.preventDefault();
-        const stu = appData.students.filter(s => s.status === 'Aktif' && (s.subject === attSubject || s.subject === 'Keduanya'));
-        const records = stu.map(s => ({ studentId: s.id, studentName: s.name, status: document.querySelector(`input[name="att-${s.id}"]:checked`)?.value || 'Hadir' }));
-        const logEntry = { id: 'ATT-' + Date.now(), date: attDate, subject: attSubject, records };
-        appData.attendanceLogs.unshift(logEntry); saveData(); fbSetDoc('attendanceLogs', logEntry.id, logEntry);
-        showToast('Absensi tersimpan!', 'success'); renderView();
-    }
-
-    function renderPaymentsView() {
-        let list = appData.payments;
-        if (currentRole === 'orangtua') {
-            const targetId = currentUser && currentUser.student_id ? currentUser.student_id : 'BY-001';
-            list = appData.payments.filter(p => String(p.studentId) === String(targetId));
-        }
-        return `<div class="space-y-6"><h2 class="font-display font-extrabold text-3xl text-by-navy">Keuangan & Pembayaran SPP</h2><div class="bg-white rounded-3xl shadow-soft border border-amber-100 overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-by-cream text-by-navy/70 text-[11px] uppercase font-extrabold"><tr><th class="px-5 py-4">No. Invoice</th><th class="px-5 py-4">Nama Siswa</th><th class="px-5 py-4">Bulan</th><th class="px-5 py-4">Nominal</th><th class="px-5 py-4">Status</th><th class="px-5 py-4 text-right">Aksi</th></tr></thead><tbody class="divide-y divide-amber-100/70">${list.map(p => `<tr><td class="px-5 py-4 font-mono text-xs">${escapeHtml(p.id)}</td><td class="px-5 py-4 font-bold">${escapeHtml(p.studentName)}</td><td class="px-5 py-4">${escapeHtml(p.month)}</td><td class="px-5 py-4 font-bold">${formatRp(p.amount)}</td><td class="px-5 py-4"><span class="px-3 py-1 rounded-full text-xs font-bold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-coral-soft text-by-coral'}">${escapeHtml(p.status)}</span></td><td class="px-5 py-4 text-right space-x-2">${p.status !== 'Lunas' ? `<input type="file" id="resi-file-${escapeHtml(p.id)}" accept="image/*,application/pdf" class="hidden" onchange="handleReceiptUpload(event,'${escapeHtml(p.id)}')"><button onclick="triggerReceiptInput('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-by-teal text-white">Upload Resi</button>` : `<button onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-by-cream border">Kuitansi</button>`}${currentRole === 'admin' && p.status === 'Lunas' ? `<button onclick="deletePaymentRecord('${escapeHtml(p.id)}')" class="text-red-600"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
-    }
-
-    function triggerReceiptInput(id) { const el = document.getElementById(`resi-file-${id}`); if (el) { el.value = ''; el.click(); } }
-    async function handleReceiptUpload(event, invoiceId) {
-        const file = event.target.files && event.target.files[0]; if (!file) return;
-        const p = appData.payments.find(x => String(x.id) === String(invoiceId)); if (!p) return;
-        const payload = await readFileAsBase64Payload(file);
-        p.receiptUrl = await uploadBase64ToFirebaseStorage('resi_spp', file.name, file.type, payload.dataUrl);
-        p.status = 'Lunas'; p.paidDate = formatTodayDateStr(new Date()); p.receiptName = file.name;
-        saveData(); await fbSetDoc('payments', p.id, p); showToast('Resi berhasil diunggah!', 'success'); renderView();
-    }
-    async function syncPaymentsFromFirebase(notify) {
-        if (!db) return;
-        const list = await fbGetCollection('payments');
-        if (list.length > 0) { appData.payments = list; saveData(); if (currentTab === 'payments') renderView(); }
-        if (notify) showToast('Keuangan disinkronkan dari Firebase.', 'success');
-    }
-    function openReceipt(id) {
-        const p = appData.payments.find(x => String(x.id) === String(id)); if (!p) return;
-        document.getElementById('receipt-print-area').innerHTML = `<h3 class="font-display font-bold text-xl mb-4">Kuitansi SPP — ${escapeHtml(p.id)}</h3><p>Siswa: <strong>${escapeHtml(p.studentName)}</strong></p><p>Bulan: <strong>${escapeHtml(p.month)}</strong></p><p>Total: <strong>${formatRp(p.amount)}</strong></p><p>Status: <strong class="text-by-teal">LUNAS</strong></p>`;
-        openModal('modal-receipt');
-    }
-    async function deletePaymentRecord(id) {
-        if (currentRole !== 'admin' || !confirm(`Hapus pembayaran ${id}?`)) return;
-        appData.payments = appData.payments.filter(p => String(p.id) !== String(id));
-        saveData(); await fbDeleteDoc('payments', id); renderView();
-    }
-
-    function renderMaterialsView() {
-        const mats = appData.materials.filter(m => String(m.subject).toLowerCase() === materialTab.toLowerCase());
-        const tasks = appData.assignments.filter(t => String(t.subject).toLowerCase() === materialTab.toLowerCase());
-        const canManage = currentRole === 'admin' || currentRole === 'guru';
-        return `<div class="space-y-6"><div class="flex justify-between items-center"><h2 class="font-display font-extrabold text-3xl text-by-navy">Materi & Tugas</h2><div class="flex gap-2"><button onclick="materialTab='English'; renderView();" class="px-4 py-2 rounded-xl text-sm font-bold ${materialTab === 'English' ? 'bg-by-teal text-white' : 'bg-white'}">English</button><button onclick="materialTab='Math'; renderView();" class="px-4 py-2 rounded-xl text-sm font-bold ${materialTab === 'Math' ? 'bg-by-yellow text-by-navy' : 'bg-white'}">Math</button></div></div>${canManage ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><form onsubmit="handleAddMaterial(event)" class="bg-white p-5 rounded-2xl border space-y-3"><h4 class="font-bold">+ Tambah Materi</h4><input type="text" id="mat-title" required placeholder="Judul" class="w-full px-3 py-2 text-sm rounded-xl border"><select id="mat-level" class="w-full px-3 py-2 text-sm rounded-xl border"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><input type="url" id="mat-link" placeholder="Tautan" class="w-full px-3 py-2 text-sm rounded-xl border"><input type="file" id="mat-file" class="w-full text-xs"><textarea id="mat-desc" required placeholder="Deskripsi" class="w-full px-3 py-2 text-sm rounded-xl border"></textarea><button type="submit" id="mat-submit-btn" class="px-4 py-2 rounded-xl bg-by-teal text-white text-xs font-bold">Publikasikan Materi</button></form><form onsubmit="handleAddTask(event)" class="bg-white p-5 rounded-2xl border space-y-3"><h4 class="font-bold">+ Tambah Tugas</h4><input type="text" id="tsk-title" required placeholder="Judul Tugas" class="w-full px-3 py-2 text-sm rounded-xl border"><input type="date" id="tsk-deadline" required value="2026-12-30" class="w-full px-3 py-2 text-sm rounded-xl border"><input type="file" id="tsk-file" class="w-full text-xs"><textarea id="tsk-desc" required placeholder="Instruksi" class="w-full px-3 py-2 text-sm rounded-xl border"></textarea><button type="submit" id="tsk-submit-btn" class="px-4 py-2 rounded-xl bg-by-purple text-white text-xs font-bold">Buat Tugas</button></form></div>` : ''}<div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="space-y-3">${mats.map(m => `<div class="bg-white p-4 rounded-2xl border"><h5 class="font-bold">${escapeHtml(m.title)}</h5><p class="text-xs text-by-navy/70">${escapeHtml(m.desc)}</p>${m.fileUrl || m.link ? `<a href="${escapeHtml(m.fileUrl || m.link)}" target="_blank" class="text-xs font-bold text-by-teal">Buka Materi</a>` : ''}</div>`).join('')}</div><div class="space-y-3">${tasks.map(t => `<div class="bg-white p-4 rounded-2xl border"><div class="flex justify-between"><h5 class="font-bold">${escapeHtml(t.title)}</h5>${getTaskStatusBadge(t.status)}</div><p class="text-xs text-by-navy/70 my-1">${escapeHtml(t.instruction)}</p>${canManage ? `<button onclick="openReviewTask('${escapeHtml(t.id)}')" class="px-3 py-1 rounded-lg bg-by-purple text-white text-xs font-bold">Periksa</button>` : `<button onclick="submitTask('${escapeHtml(t.id)}')" class="px-3 py-1 rounded-lg bg-by-teal text-white text-xs font-bold">Kumpulkan</button>`}</div>`).join('')}</div></div></div>`;
-    }
-
-    async function handleAddMaterial(e) {
-        e.preventDefault();
-        const file = document.getElementById('mat-file').files[0];
-        let fileUrl = file ? await uploadBase64ToFirebaseStorage('materi_guru', file.name, file.type, (await readFileAsBase64Payload(file)).dataUrl) : '';
-        const newMat = { id: 'MAT-' + Date.now(), subject: materialTab, level: document.getElementById('mat-level').value, title: document.getElementById('mat-title').value.trim(), link: document.getElementById('mat-link').value.trim() || fileUrl, fileName: file ? file.name : '', fileUrl, desc: document.getElementById('mat-desc').value.trim() };
-        appData.materials.unshift(newMat); saveData(); await fbSetDoc('materials', newMat.id, newMat); renderView();
-    }
-    async function handleAddTask(e) {
-        e.preventDefault();
-        const file = document.getElementById('tsk-file').files[0];
-        let taskFileUrl = file ? await uploadBase64ToFirebaseStorage('tugas_guru', file.name, file.type, (await readFileAsBase64Payload(file)).dataUrl) : '';
-        const newTask = { id: 'TSK-' + Date.now(), subject: materialTab, title: document.getElementById('tsk-title').value.trim(), deadline: document.getElementById('tsk-deadline').value, instruction: document.getElementById('tsk-desc').value.trim(), taskFileName: file ? file.name : '', taskFileUrl, status: 'Belum Dikumpulkan', submissionNote: '', submissionFileName: '', submissionFileUrl: '', submissionLink: '' };
-        appData.assignments.unshift(newTask); saveData(); await fbSetDoc('assignments', newTask.id, newTask); renderView();
-    }
-    function submitTask(id) { document.getElementById('submit-task-id').value = id; openModal('modal-submit-task'); }
-    async function handleConfirmSubmitTask(e) {
-        e.preventDefault();
-        const id = document.getElementById('submit-task-id').value, file = document.getElementById('submit-task-file').files[0], link = document.getElementById('submit-task-link').value.trim(), note = document.getElementById('submit-task-note').value.trim();
-        const t = appData.assignments.find(x => String(x.id) === String(id)); if (!t) return;
-        t.submissionFileUrl = file ? await uploadBase64ToFirebaseStorage('tugas_siswa', file.name, file.type, (await readFileAsBase64Payload(file)).dataUrl) : '';
-        t.status = 'Dikumpulkan'; t.submissionLink = link; t.submissionNote = note;
-        saveData(); await fbSetDoc('assignments', t.id, t); closeModal('modal-submit-task'); renderView();
-    }
-    function openReviewTask(id) { document.getElementById('review-task-id').value = id; openModal('modal-review-task'); }
-    async function handleConfirmReviewTask(e) {
-        e.preventDefault();
-        const id = document.getElementById('review-task-id').value, fb = document.getElementById('review-task-feedback').value.trim();
-        const t = appData.assignments.find(x => String(x.id) === String(id)); if (!t) return;
-        t.status = 'Sudah Diperiksa'; t.submissionNote = (t.submissionNote || '') + ' || Catatan: ' + fb;
-        saveData(); await fbSetDoc('assignments', t.id, t); closeModal('modal-review-task'); renderView();
-    }
-    async function syncMaterialsAndTasksFromFirebase(notify) {
-        if (!db) return;
-        const [m, t] = await Promise.all([fbGetCollection('materials'), fbGetCollection('assignments')]);
-        if (m.length) appData.materials = m;
-        if (t.length) appData.assignments = t;
-        saveData(); if (currentTab === 'materials') renderView();
-        if (notify) showToast('Materi & tugas disinkronkan.', 'success');
-    }
-
-    function syncProgramDropdownPrices() {
-        const s = appData.settings || DEFAULT_SETTINGS;
-        const e = document.getElementById('drop-price-eng'), m = document.getElementById('drop-price-math'), b = document.getElementById('drop-price-bundle');
-        if (e) e.textContent = s.engPrice; if (m) m.textContent = s.mathPrice; if (b) b.textContent = s.bundlePrice;
-    }
 
     function renderProgramView() {
-        const s = appData.settings || DEFAULT_SETTINGS;
-        return `<div class="space-y-6"><h2 class="font-display font-extrabold text-3xl text-by-navy">${escapeHtml(s.programTitle)}</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-6"><div class="bg-white p-6 rounded-3xl border-t-4 border-by-teal"><h3 class="font-bold text-xl">${escapeHtml(s.engTitle)}</h3><p class="text-2xl font-extrabold text-by-teal mt-4">${escapeHtml(s.engPrice)}</p></div><div class="bg-white p-6 rounded-3xl border-t-4 border-by-yellow"><h3 class="font-bold text-xl">${escapeHtml(s.mathTitle)}</h3><p class="text-2xl font-extrabold text-amber-600 mt-4">${escapeHtml(s.mathPrice)}</p></div><div class="bg-white p-6 rounded-3xl border-t-4 border-by-purple"><h3 class="font-bold text-xl">${escapeHtml(s.bundleTitle)}</h3><p class="text-2xl font-extrabold text-by-purple mt-4">${escapeHtml(s.bundlePrice)}</p></div></div></div>`;
+
+        const s = appData.settings;
+
+        return `
+
+        <div class="space-y-6">
+
+            <div class="text-center max-w-2xl mx-auto">
+
+                <span class="px-3 py-1 rounded-full bg-by-purple-soft text-by-purple text-xs font-extrabold uppercase">Kurikulum Kami</span>
+
+                <h2 class="font-display font-extrabold text-4xl text-by-ink mt-2">Program Belajar Yuuk!</h2>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <div class="bg-white p-7 rounded-3xl shadow-soft border-t-4 border-by-teal">
+
+                    <span class="w-12 h-12 rounded-2xl bg-by-teal text-white flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-language"></i></span>
+
+                    <h3 class="font-display font-bold text-2xl">${escapeHtml(s.engTitle)}</h3>
+
+                    <p class="text-sm text-slate-600 mt-2"><i class="fa-regular fa-calendar-check text-by-teal mr-1"></i> ${escapeHtml(s.engSchedule)}</p>
+
+                    <p class="text-3xl font-display font-extrabold text-by-teal mt-4">${formatRp(s.engPrice)} <span class="text-xs text-slate-500">/ bulan</span></p>
+
+                    <button onclick="navigateTo('register')" class="w-full mt-6 py-2.5 rounded-xl bg-by-teal text-white text-sm font-extrabold hover:bg-by-ink">Daftar Kelas Ini</button>
+
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-soft border-t-4 border-by-sky">
+
+                    <span class="w-12 h-12 rounded-2xl bg-by-sky text-by-ink flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-square-root-variable"></i></span>
+
+                    <h3 class="font-display font-bold text-2xl">${escapeHtml(s.mathTitle)}</h3>
+
+                    <p class="text-sm text-slate-600 mt-2"><i class="fa-regular fa-calendar-check text-by-sky mr-1"></i> ${escapeHtml(s.mathSchedule)}</p>
+
+                    <p class="text-3xl font-display font-extrabold text-sky-600 mt-4">${formatRp(s.mathPrice)} <span class="text-xs text-slate-500">/ bulan</span></p>
+
+                    <button onclick="navigateTo('register')" class="w-full mt-6 py-2.5 rounded-xl bg-by-sky text-by-ink text-sm font-extrabold hover:bg-by-ink hover:text-white">Daftar Kelas Ini</button>
+
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-soft border-t-4 border-by-purple">
+
+                    <span class="w-12 h-12 rounded-2xl bg-by-purple text-white flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-gift"></i></span>
+
+                    <h3 class="font-display font-bold text-2xl">${escapeHtml(s.bundleTitle)}</h3>
+
+                    <p class="text-sm text-slate-600 mt-2"><i class="fa-regular fa-calendar-check text-by-purple mr-1"></i> ${escapeHtml(s.bundleSchedule)}</p>
+
+                    <p class="text-3xl font-display font-extrabold text-by-purple mt-4">${formatRp(s.bundlePrice)} <span class="text-xs text-slate-500">/ bulan</span></p>
+
+                    <button onclick="navigateTo('register')" class="w-full mt-6 py-2.5 rounded-xl bg-by-purple text-white text-sm font-extrabold hover:bg-by-ink">Pilih Bundling Hemat</button>
+
+                </div>
+
+            </div>
+
+        </div>`;
+
     }
+
+
+
+    function renderRegisterView() {
+
+        const s = appData.settings;
+
+        return `
+
+        <div class="bg-white rounded-3xl shadow-soft border border-slate-200 overflow-hidden">
+
+            <div class="px-6 py-5 bg-by-ink text-white">
+
+                <h2 class="font-display font-extrabold text-2xl">Pendaftaran Akun Siswa Baru</h2>
+
+                <p class="text-xs text-white/75">Akun langsung aktif setelah daftar & tagihan tampil otomatis setiap tanggal 1–10.</p>
+
+            </div>
+
+            <form onsubmit="handleRegister(event)" class="p-6 space-y-4">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <input type="text" id="reg-name" required placeholder="Nama Lengkap Siswa" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                    <input type="number" id="reg-age" required min="5" max="17" value="10" placeholder="Usia" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                    <select id="reg-subject" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white">
+
+                        <option value="Bahasa Inggris">Bahasa Inggris (${formatRp(s.engPrice)}/bln)</option>
+
+                        <option value="Matematika">Matematika (${formatRp(s.mathPrice)}/bln)</option>
+
+                        <option value="Bundling" selected>Paket Bundling (${formatRp(s.bundlePrice)}/bln)</option>
+
+                    </select>
+
+                    <input type="tel" id="reg-phone" required placeholder="No. WhatsApp" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                    <input type="text" id="reg-username" required placeholder="Buat Username Login" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                    <input type="password" id="reg-password" required placeholder="Buat Password Login" class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-300">
+
+                </div>
+
+                <p id="reg-error" class="text-xs font-bold text-by-orange hidden"></p>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold">Daftar & Aktifkan Akun Sekarang</button>
+
+            </form>
+
+        </div>`;
+
+    }
+
+
+
+    async function handleRegister(e) {
+
+        e.preventDefault();
+
+        const name = document.getElementById('reg-name').value.trim();
+
+        const age = Number(document.getElementById('reg-age').value);
+
+        const subject = document.getElementById('reg-subject').value;
+
+        const phone = document.getElementById('reg-phone').value.trim();
+
+        const username = document.getElementById('reg-username').value.trim();
+
+        const password = document.getElementById('reg-password').value;
+
+        const err = document.getElementById('reg-error');
+
+        err.classList.add('hidden');
+
+
+
+        if (db && (await getDoc(doc(db, 'accounts', username))).exists()) {
+
+            err.textContent = 'Username sudah terdaftar, silakan pilih username lain.';
+
+            return err.classList.remove('hidden');
+
+        }
+
+        const stuId = 'BY-' + String(Date.now()).slice(-5);
+
+        const now = new Date();
+
+        const stu = { id: stuId, name, age, subject, phone, status: 'Aktif', joinDate: formatToday() };
+
+        const acc = { username, password, nama: name, role: 'siswa', status: 'aktif', student_id: stuId, photoUrl: '' };
+
+        const invId = 'INV-' + getCycleKey(now).replace('-', '') + '-' + String(Date.now()).slice(-4);
+
+        const inv = { id: invId, studentId: stuId, studentName: name, subject, month: getMonthLabel(now), cycleKey: getCycleKey(now), amount: getDynamicPrice(subject), status: 'Belum Lunas', paidDate: '', proofUrl: '' };
+
+
+
+        appData.students.unshift(stu);
+
+        appData.payments.unshift(inv);
+
+        saveData();
+
+        await Promise.all([fbSetDoc('students', stuId, stu), fbSetDoc('accounts', username, acc), fbSetDoc('payments', invId, inv)]);
+
+        saveSession({ username, nama: name, role: 'siswa', student_id: stuId, photoUrl: '' });
+
+        navigateTo('dashboard');
+
+        showToast(`Pendaftaran berhasil! Akun @${username} langsung aktif.`, 'success');
+
+    }
+
+
 
     function renderGalleryView() {
-        const items = (appData.galleryItems || []).filter(g => galleryFilter === 'Semua' || String(g.subject) === galleryFilter);
+
         const canManage = currentRole === 'admin' || currentRole === 'guru';
-        return `<div class="space-y-6"><h2 class="font-display font-extrabold text-3xl text-by-navy">Galeri Kegiatan</h2>${canManage ? `<form onsubmit="handleAddGalleryItem(event)" class="bg-white p-6 rounded-3xl border grid grid-cols-1 md:grid-cols-4 gap-4"><input type="text" id="gal-title" required placeholder="Judul Kegiatan" class="px-3 py-2 text-sm rounded-xl border"><select id="gal-subject" class="px-3 py-2 text-sm rounded-xl border"><option value="English">English</option><option value="Math">Math</option><option value="Keduanya">Keduanya</option></select><input type="file" id="gal-file" accept="image/*" class="text-xs"><button type="submit" id="gal-submit-btn" class="px-4 py-2 rounded-xl bg-by-teal text-white text-xs font-bold">Simpan ke Galeri</button><input type="text" id="gal-caption" placeholder="Keterangan" class="md:col-span-4 px-3 py-2 text-sm rounded-xl border"></form>` : ''}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${items.map(item => `<div class="bg-white rounded-3xl overflow-hidden shadow-soft border">${item.imageUrl ? `<img src="${escapeHtml(item.imageUrl)}" class="w-full h-56 object-contain bg-[#FFFBF5]">` : `<div class="h-44 flex items-center justify-center bg-[#FFFBF5] text-by-teal/60"><i class="fa-regular fa-image text-4xl"></i></div>`}<div class="p-4"><h4 class="font-bold">${escapeHtml(item.title)}</h4><p class="text-xs text-by-navy/70">${escapeHtml(item.caption)}</p>${canManage ? `<button onclick="deleteGalleryItem('${escapeHtml(item.id)}','${escapeHtml(item.title)}')" class="mt-2 text-xs font-bold text-by-coral">Hapus</button>` : ''}</div></div>`).join('')}</div></div>`;
+
+        return `
+
+        <div class="space-y-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <div>
+
+                    <h2 class="font-display font-extrabold text-3xl text-by-ink">Galeri Kegiatan & Flyer</h2>
+
+                    <p class="text-sm text-slate-600">Siswa dapat melihat dan mendownload flyer/video pembelajaran.</p>
+
+                </div>
+
+                ${canManage ? `<a href="${DRIVE_FOLDERS.galery}" target="_blank" class="px-4 py-2 rounded-xl bg-by-orange-soft text-by-orange border border-by-orange/30 text-xs font-extrabold"><i class="fa-brands fa-google-drive mr-1"></i> Buka Folder GALERY</a>` : ''}
+
+            </div>
+
+            ${canManage ? `
+
+            <form onsubmit="handleAddGallery(event)" class="bg-white p-6 rounded-3xl shadow-soft border grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                <input type="text" id="gal-title" required placeholder="Judul Flyer / Video" class="px-3 py-2 text-sm rounded-xl border border-slate-300">
+
+                <select id="gal-type" class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+
+                    <option value="Flyer">Flyer / Gambar</option>
+
+                    <option value="Video">Video Pembelajaran</option>
+
+                </select>
+
+                <input type="url" id="gal-url" required placeholder="Tempel Link Share Google Drive" class="px-3 py-2 text-sm rounded-xl border border-slate-300">
+
+                <input type="text" id="gal-caption" placeholder="Keterangan singkat" class="md:col-span-2 px-3 py-2 text-sm rounded-xl border border-slate-300">
+
+                <button type="submit" class="px-4 py-2 rounded-xl bg-by-teal text-white text-xs font-extrabold hover:bg-by-ink">Posting ke Galeri</button>
+
+            </form>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                ${appData.galleryItems.map(g => {
+
+                    const isVideo = g.type === 'Video';
+
+                    const dl = getDriveDownload(g.url);
+
+                    const thumb = getDriveThumb(g.url);
+
+                    return `
+
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-soft border flex flex-col">
+
+                        ${isVideo ? `<div class="h-44 bg-by-purple-soft text-by-purple flex flex-col items-center justify-center"><i class="fa-solid fa-circle-play text-5xl"></i><span class="text-xs font-extrabold mt-2">Video Pembelajaran</span></div>`
+
+                                  : `<img src="${escapeHtml(thumb)}" onerror="this.style.display='none'" class="w-full h-48 object-cover bg-by-cream">`}
+
+                        <div class="p-4 flex-1 flex flex-col">
+
+                            <span class="text-[10px] font-extrabold uppercase text-by-teal">${escapeHtml(g.type || 'Flyer')}</span>
+
+                            <h4 class="font-bold text-lg text-by-ink">${escapeHtml(g.title)}</h4>
+
+                            <p class="text-xs text-slate-600 flex-1 mb-4">${escapeHtml(g.caption || '')}</p>
+
+                            <div class="flex items-center justify-between gap-2 pt-3 border-t">
+
+                                <div class="flex gap-2">
+
+                                    <a href="${escapeHtml(g.url)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-by-sky-soft text-by-ink text-xs font-bold">Lihat</a>
+
+                                    <a href="${escapeHtml(dl)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-by-teal text-white text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Download</a>
+
+                                </div>
+
+                                ${canManage ? `<button onclick="deleteDocItem('galleryItems','${escapeHtml(g.id)}','${escapeHtml(g.title)}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange hover:bg-by-orange hover:text-white"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+                            </div>
+
+                        </div>
+
+                    </div>`;
+
+                }).join('') || `<div class="col-span-full text-center py-12 text-slate-400 font-bold">Belum ada postingan galeri.</div>`}
+
+            </div>
+
+        </div>`;
+
     }
 
-    async function handleAddGalleryItem(e) {
+
+
+    async function handleAddGallery(e) {
+
         e.preventDefault();
-        const file = document.getElementById('gal-file').files[0];
-        let imageUrl = file ? await uploadBase64ToFirebaseStorage('gallery', file.name, file.type, await readFileAsDataUrl(file)) : '';
-        const item = { id: 'GAL-' + Date.now(), title: document.getElementById('gal-title').value.trim(), subject: document.getElementById('gal-subject').value, caption: document.getElementById('gal-caption').value.trim(), imageUrl, date: formatTodayDateStr(new Date()) };
-        appData.galleryItems.unshift(item); saveData(); await fbSetDoc('galleryItems', item.id, item); showToast('Foto ditambahkan!', 'success'); renderView();
-    }
-    function deleteGalleryItem(id, title) {
-        openConfirm('Hapus Foto?', `Hapus "${title}"?`, () => { appData.galleryItems = appData.galleryItems.filter(g => String(g.id) !== String(id)); saveData(); fbDeleteDoc('galleryItems', id); renderView(); });
-    }
-    async function syncGalleryFromFirebase(notify) {
-        if (!db) return;
-        const list = await fbGetCollection('galleryItems');
-        if (list.length > 0) { appData.galleryItems = list; saveData(); if (currentTab === 'gallery') renderView(); }
-        if (notify) showToast('Galeri disinkronkan dari Firebase.', 'success');
+
+        const item = {
+
+            id: 'GAL-' + Date.now(),
+
+            title: document.getElementById('gal-title').value.trim(),
+
+            type: document.getElementById('gal-type').value,
+
+            url: document.getElementById('gal-url').value.trim(),
+
+            caption: document.getElementById('gal-caption').value.trim(),
+
+            date: formatToday()
+
+        };
+
+        appData.galleryItems.unshift(item);
+
+        saveData();
+
+        await fbSetDoc('galleryItems', item.id, item);
+
+        showToast('Berhasil diposting ke Galeri!', 'success');
+
+        renderView();
+
     }
 
-    function renderSettingsView() {
-        const s = appData.settings;
-        return `<form onsubmit="handleSaveSettings(event)" class="bg-white p-6 rounded-3xl border space-y-4"><h2 class="font-display font-extrabold text-2xl">Pengaturan Teks</h2><input type="text" id="set-hero-badge" value="${escapeHtml(s.heroBadge)}" class="w-full px-3 py-2 border rounded-xl"><input type="text" id="set-program-title" value="${escapeHtml(s.programTitle)}" class="w-full px-3 py-2 border rounded-xl"><input type="text" id="set-eng-price" value="${escapeHtml(s.engPrice)}" class="w-full px-3 py-2 border rounded-xl"><input type="text" id="set-math-price" value="${escapeHtml(s.mathPrice)}" class="w-full px-3 py-2 border rounded-xl"><input type="text" id="set-bundle-price" value="${escapeHtml(s.bundlePrice)}" class="w-full px-3 py-2 border rounded-xl"><button type="submit" class="px-6 py-2.5 rounded-xl bg-by-teal text-white font-bold">Simpan Pengaturan</button></form>`;
+
+
+    function renderMaterialsView() {
+
+        const canManage = currentRole === 'admin' || currentRole === 'guru';
+
+        const mats = appData.materials.filter(m => m.subject === materialTab);
+
+        const tasks = appData.assignments.filter(t => t.subject === materialTab);
+
+        return `
+
+        <div class="space-y-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <h2 class="font-display font-extrabold text-3xl text-by-ink">Akademik: Materi & Tugas</h2>
+
+                <div class="flex gap-2">
+
+                    <button onclick="materialTab='Bahasa Inggris'; renderView();" class="px-4 py-2 rounded-xl text-xs font-extrabold ${materialTab === 'Bahasa Inggris' ? 'bg-by-teal text-white' : 'bg-white border'}">Bahasa Inggris</button>
+
+                    <button onclick="materialTab='Matematika'; renderView();" class="px-4 py-2 rounded-xl text-xs font-extrabold ${materialTab === 'Matematika' ? 'bg-by-purple text-white' : 'bg-white border'}">Matematika</button>
+
+                </div>
+
+            </div>
+
+            ${canManage ? `
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <form onsubmit="handleAddMaterial(event)" class="bg-white p-5 rounded-3xl shadow-soft border space-y-3">
+
+                    <div class="flex justify-between items-center">
+
+                        <h4 class="font-bold text-by-teal">+ Kirim Materi (${materialTab})</h4>
+
+                        <a href="${DRIVE_FOLDERS.materiGuru}" target="_blank" class="text-[11px] font-bold text-by-sky hover:underline"><i class="fa-brands fa-google-drive"></i> Folder Materi</a>
+
+                    </div>
+
+                    <input type="text" id="mat-title" required placeholder="Judul Materi" class="w-full px-3 py-2 text-sm rounded-xl border">
+
+                    <input type="url" id="mat-url" required placeholder="Link File Drive (doc, pdf, jpg, video)" class="w-full px-3 py-2 text-sm rounded-xl border">
+
+                    <textarea id="mat-desc" rows="2" placeholder="Penjelasan materi" class="w-full px-3 py-2 text-sm rounded-xl border"></textarea>
+
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-by-teal text-white text-xs font-extrabold">Publikasikan Materi</button>
+
+                </form>
+
+                <form onsubmit="handleAddTask(event)" class="bg-white p-5 rounded-3xl shadow-soft border space-y-3">
+
+                    <div class="flex justify-between items-center">
+
+                        <h4 class="font-bold text-by-purple">+ Kirim Tugas (${materialTab})</h4>
+
+                        <a href="${DRIVE_FOLDERS.tugasGuru}" target="_blank" class="text-[11px] font-bold text-by-sky hover:underline"><i class="fa-brands fa-google-drive"></i> Folder Tugas</a>
+
+                    </div>
+
+                    <input type="text" id="tsk-title" required placeholder="Judul Tugas" class="w-full px-3 py-2 text-sm rounded-xl border">
+
+                    <input type="date" id="tsk-deadline" required value="${formatToday()}" class="w-full px-3 py-2 text-sm rounded-xl border">
+
+                    <input type="url" id="tsk-url" placeholder="Link Soal Drive (opsional)" class="w-full px-3 py-2 text-sm rounded-xl border">
+
+                    <textarea id="tsk-desc" rows="2" required placeholder="Instruksi pengerjaan tugas" class="w-full px-3 py-2 text-sm rounded-xl border"></textarea>
+
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-by-purple text-white text-xs font-extrabold">Buat Tugas</button>
+
+                </form>
+
+            </div>` : ''}
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div class="space-y-3">
+
+                    <h3 class="font-display font-bold text-xl text-by-teal">Daftar Materi</h3>
+
+                    ${mats.map(m => `
+
+                    <div class="bg-white p-4 rounded-2xl shadow-soft border flex justify-between gap-3">
+
+                        <div>
+
+                            <h5 class="font-bold text-by-ink">${escapeHtml(m.title)}</h5>
+
+                            <p class="text-xs text-slate-600 my-1">${escapeHtml(m.desc)}</p>
+
+                            <a href="${escapeHtml(m.url)}" target="_blank" class="inline-block mt-1 text-xs font-extrabold text-by-teal hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Buka / Download Materi</a>
+
+                        </div>
+
+                        ${canManage ? `<button onclick="deleteDocItem('materials','${escapeHtml(m.id)}','${escapeHtml(m.title)}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange shrink-0"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+                    </div>`).join('') || `<p class="text-xs text-slate-400">Belum ada materi.</p>`}
+
+                </div>
+
+                <div class="space-y-3">
+
+                    <h3 class="font-display font-bold text-xl text-by-purple">Daftar Tugas</h3>
+
+                    ${tasks.map(t => `
+
+                    <div class="bg-white p-4 rounded-2xl shadow-soft border space-y-2">
+
+                        <div class="flex justify-between items-start gap-2">
+
+                            <div>
+
+                                <h5 class="font-bold text-by-ink">${escapeHtml(t.title)}</h5>
+
+                                <p class="text-[11px] font-bold text-by-orange">Tenggat: ${escapeHtml(t.deadline)}</p>
+
+                            </div>
+
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${t.status === 'Sudah Diperiksa' ? 'bg-by-purple-soft text-by-purple' : t.status === 'Dikumpulkan' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-orange-soft text-by-orange'}">${escapeHtml(t.status)}</span>
+
+                        </div>
+
+                        <p class="text-xs text-slate-600">${escapeHtml(t.instruction)}</p>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t">
+
+                            <div class="flex gap-2">
+
+                                ${t.url ? `<a href="${escapeHtml(t.url)}" target="_blank" class="px-3 py-1 rounded-lg bg-by-sky-soft text-by-ink text-xs font-bold">Lihat Soal</a>` : ''}
+
+                                ${canManage ? `<button onclick="openReviewTask('${escapeHtml(t.id)}')" class="px-3 py-1 rounded-lg bg-by-purple text-white text-xs font-bold">Periksa Jawaban</button>`
+
+                                            : `<button onclick="openSubmitTask('${escapeHtml(t.id)}')" class="px-3 py-1 rounded-lg bg-by-teal text-white text-xs font-bold">Kirim Jawaban</button>`}
+
+                            </div>
+
+                            ${canManage ? `<button onclick="deleteDocItem('assignments','${escapeHtml(t.id)}','${escapeHtml(t.title)}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+                        </div>
+
+                    </div>`).join('') || `<p class="text-xs text-slate-400">Belum ada tugas.</p>`}
+
+                </div>
+
+            </div>
+
+        </div>`;
+
     }
-    async function handleSaveSettings(e) {
+
+
+
+    async function handleAddMaterial(e) {
+
         e.preventDefault();
-        appData.settings.heroBadge = document.getElementById('set-hero-badge').value.trim();
-        appData.settings.programTitle = document.getElementById('set-program-title').value.trim();
-        appData.settings.engPrice = document.getElementById('set-eng-price').value.trim();
-        appData.settings.mathPrice = document.getElementById('set-math-price').value.trim();
-        appData.settings.bundlePrice = document.getElementById('set-bundle-price').value.trim();
-        saveData(); renderFooter(); syncProgramDropdownPrices(); await fbSetDoc('settings', 'main', appData.settings); showToast('Pengaturan disimpan!', 'success');
+
+        const m = {
+
+            id: 'MAT-' + Date.now(), subject: materialTab,
+
+            title: document.getElementById('mat-title').value.trim(),
+
+            url: document.getElementById('mat-url').value.trim(),
+
+            desc: document.getElementById('mat-desc').value.trim()
+
+        };
+
+        appData.materials.unshift(m); saveData(); await fbSetDoc('materials', m.id, m);
+
+        showToast('Materi ditambahkan!', 'success'); renderView();
+
     }
-    async function syncSettingsFromFirebase() {
-        if (!db) return;
-        const snap = await getDoc(doc(db, 'settings', 'main'));
-        if (snap.exists()) { appData.settings = normalizeSettings(snap.data()); saveData(); renderFooter(); syncProgramDropdownPrices(); }
+
+    async function handleAddTask(e) {
+
+        e.preventDefault();
+
+        const t = {
+
+            id: 'TSK-' + Date.now(), subject: materialTab,
+
+            title: document.getElementById('tsk-title').value.trim(),
+
+            deadline: document.getElementById('tsk-deadline').value,
+
+            url: document.getElementById('tsk-url').value.trim(),
+
+            instruction: document.getElementById('tsk-desc').value.trim(),
+
+            status: 'Belum Dikumpulkan', submissionLink: '', submissionNote: '', feedback: ''
+
+        };
+
+        appData.assignments.unshift(t); saveData(); await fbSetDoc('assignments', t.id, t);
+
+        showToast('Tugas berhasil dikirim!', 'success'); renderView();
+
     }
+
+    function openSubmitTask(id) {
+
+        const t = appData.assignments.find(x => x.id === id);
+
+        if (!t) return;
+
+        document.getElementById('submit-task-id').value = id;
+
+        document.getElementById('submit-task-title').textContent = t.title;
+
+        document.getElementById('submit-task-link').value = t.submissionLink || '';
+
+        document.getElementById('submit-task-note').value = t.submissionNote || '';
+
+        openModal('modal-submit-task');
+
+    }
+
+    async function handleConfirmSubmitTask(e) {
+
+        e.preventDefault();
+
+        const id = document.getElementById('submit-task-id').value;
+
+        const t = appData.assignments.find(x => x.id === id);
+
+        if (!t) return;
+
+        t.submissionLink = document.getElementById('submit-task-link').value.trim();
+
+        t.submissionNote = document.getElementById('submit-task-note').value.trim();
+
+        t.submittedBy = currentUser ? currentUser.nama : 'Siswa';
+
+        t.status = 'Dikumpulkan';
+
+        saveData(); await fbSetDoc('assignments', t.id, t);
+
+        closeModal('modal-submit-task'); showToast('Jawaban tugas terkirim!', 'success'); renderView();
+
+    }
+
+    function openReviewTask(id) {
+
+        const t = appData.assignments.find(x => x.id === id);
+
+        if (!t) return;
+
+        document.getElementById('review-task-id').value = id;
+
+        document.getElementById('review-task-title').textContent = t.title;
+
+        document.getElementById('review-task-detail').innerHTML = t.submissionLink
+
+            ? `<p><b>Pengirim:</b> ${escapeHtml(t.submittedBy || 'Siswa')}</p><p><b>Catatan:</b> ${escapeHtml(t.submissionNote || '-')}</p><a href="${escapeHtml(t.submissionLink)}" target="_blank" class="inline-block mt-1 px-3 py-1 rounded-lg bg-by-teal text-white font-bold">Buka File Jawaban</a>`
+
+            : `<p class="text-slate-500">Belum ada jawaban yang dikirimkan.</p>`;
+
+        document.getElementById('review-task-feedback').value = t.feedback || '';
+
+        openModal('modal-review-task');
+
+    }
+
+    async function handleConfirmReviewTask(e) {
+
+        e.preventDefault();
+
+        const id = document.getElementById('review-task-id').value;
+
+        const t = appData.assignments.find(x => x.id === id);
+
+        if (!t) return;
+
+        t.feedback = document.getElementById('review-task-feedback').value.trim();
+
+        t.status = 'Sudah Diperiksa';
+
+        saveData(); await fbSetDoc('assignments', t.id, t);
+
+        closeModal('modal-review-task'); showToast('Tugas telah diperiksa!', 'success'); renderView();
+
+    }
+
+
+
+    function renderCertificatesView() {
+
+        const canManage = currentRole === 'admin' || currentRole === 'guru';
+
+        const list = currentRole === 'siswa'
+
+            ? appData.certificates.filter(c => !c.studentName || c.studentName.toLowerCase() === (currentUser?.nama || '').toLowerCase())
+
+            : appData.certificates;
+
+        return `
+
+        <div class="space-y-6">
+
+            <h2 class="font-display font-extrabold text-3xl text-by-ink">Sertifikat Pembelajaran</h2>
+
+            ${canManage ? `
+
+            <form onsubmit="handleAddCertificate(event)" class="bg-white p-6 rounded-3xl shadow-soft border grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                <input type="text" id="cert-student" required placeholder="Nama Siswa Penerima" class="px-3 py-2 text-sm rounded-xl border">
+
+                <input type="text" id="cert-title" required placeholder="Judul Sertifikat (cth: Lulus Level Beginner)" class="px-3 py-2 text-sm rounded-xl border">
+
+                <input type="url" id="cert-url" required placeholder="Link Sertifikat Google Drive (PDF/JPG)" class="px-3 py-2 text-sm rounded-xl border">
+
+                <button type="submit" class="md:col-span-3 py-2.5 rounded-xl bg-by-purple text-white text-xs font-extrabold">Posting Sertifikat</button>
+
+            </form>` : ''}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                ${list.map(c => `
+
+                <div class="bg-white p-5 rounded-3xl shadow-soft border-t-4 border-by-purple space-y-2">
+
+                    <i class="fa-solid fa-award text-3xl text-by-orange"></i>
+
+                    <h4 class="font-bold text-lg">${escapeHtml(c.title)}</h4>
+
+                    <p class="text-xs text-slate-600">Penerima: <b>${escapeHtml(c.studentName)}</b></p>
+
+                    <div class="flex justify-between items-center pt-3 border-t">
+
+                        <a href="${escapeHtml(getDriveDownload(c.url))}" target="_blank" class="px-3 py-1.5 rounded-lg bg-by-teal text-white text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Download</a>
+
+                        ${canManage ? `<button onclick="deleteDocItem('certificates','${escapeHtml(c.id)}','${escapeHtml(c.title)}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+                    </div>
+
+                </div>`).join('') || `<p class="text-sm text-slate-400">Belum ada sertifikat.</p>`}
+
+            </div>
+
+        </div>`;
+
+    }
+
+    async function handleAddCertificate(e) {
+
+        e.preventDefault();
+
+        const c = {
+
+            id: 'CERT-' + Date.now(),
+
+            studentName: document.getElementById('cert-student').value.trim(),
+
+            title: document.getElementById('cert-title').value.trim(),
+
+            url: document.getElementById('cert-url').value.trim(),
+
+            date: formatToday()
+
+        };
+
+        appData.certificates.unshift(c); saveData(); await fbSetDoc('certificates', c.id, c);
+
+        showToast('Sertifikat berhasil diposting!', 'success'); renderView();
+
+    }
+
+
+
+    function renderPaymentsView() {
+
+        const isAdmin = currentRole === 'admin';
+
+        const list = isAdmin ? appData.payments : appData.payments.filter(p => String(p.studentId) === String(currentUser?.student_id || ''));
+
+        return `
+
+        <div class="space-y-6">
+
+            <div>
+
+                <h2 class="font-display font-extrabold text-3xl text-by-ink">Keuangan & Pembayaran SPP</h2>
+
+                <p class="text-sm text-slate-600">Tagihan otomatis tampil tanggal 1–10 setiap bulan. Status menjadi Lunas setelah bukti transfer dikirim.</p>
+
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
+
+                <table class="w-full text-left text-sm">
+
+                    <thead class="bg-by-cream text-xs uppercase font-extrabold text-slate-600">
+
+                        <tr>
+
+                            <th class="px-5 py-4">Invoice</th><th class="px-5 py-4">Siswa</th><th class="px-5 py-4">Bulan</th><th class="px-5 py-4">Nominal</th><th class="px-5 py-4">Status</th><th class="px-5 py-4 text-right">Aksi</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="divide-y">
+
+                        ${list.map(p => `
+
+                        <tr>
+
+                            <td class="px-5 py-4 font-mono text-xs">${escapeHtml(p.id)}</td>
+
+                            <td class="px-5 py-4 font-bold">${escapeHtml(p.studentName)}</td>
+
+                            <td class="px-5 py-4">${escapeHtml(p.month)}</td>
+
+                            <td class="px-5 py-4 font-bold">${formatRp(p.amount)}</td>
+
+                            <td class="px-5 py-4"><span class="px-3 py-1 rounded-full text-xs font-extrabold ${p.status === 'Lunas' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-orange-soft text-by-orange'}">${escapeHtml(p.status)}</span></td>
+
+                            <td class="px-5 py-4 text-right space-x-2">
+
+                                ${p.status !== 'Lunas'
+
+                                    ? `<button onclick="uploadPaymentProof('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-by-teal text-white text-xs font-bold">Kirim Bukti Transfer</button>`
+
+                                    : `${isAdmin ? `<button onclick="openReceipt('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-by-purple text-white text-xs font-bold"><i class="fa-solid fa-print mr-1"></i>Kuitansi</button>` : `<span class="text-xs font-bold text-by-teal">Terbayar</span>`}`}
+
+                                ${isAdmin ? `<button onclick="deleteDocItem('payments','${escapeHtml(p.id)}','${escapeHtml(p.studentName)}')" class="w-8 h-8 rounded-lg bg-by-orange-soft text-by-orange"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+                            </td>
+
+                        </tr>`).join('') || `<tr><td colspan="6" class="text-center py-8 text-slate-400">Belum ada tagihan.</td></tr>`}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>`;
+
+    }
+
+
+
+    async function uploadPaymentProof(invId) {
+
+        const url = prompt('Tempel link bukti transfer (Google Drive / URL gambar):');
+
+        if (!url) return;
+
+        const p = appData.payments.find(x => x.id === invId);
+
+        if (!p) return;
+
+        p.proofUrl = url.trim();
+
+        p.status = 'Lunas';
+
+        p.paidDate = formatToday();
+
+        saveData(); await fbSetDoc('payments', p.id, p);
+
+        showToast('Bukti transfer tersimpan! Status diperbarui ke Lunas.', 'success');
+
+        renderView();
+
+    }
+
+
+
+    function openReceipt(id) {
+
+        const p = appData.payments.find(x => x.id === id);
+
+        if (!p) return;
+
+        document.getElementById('receipt-print-area').innerHTML = `
+
+            <div class="border-b pb-4 mb-4 flex justify-between items-center">
+
+                <div><h3 class="font-display font-extrabold text-2xl text-by-ink">Belajar Yuuk!</h3><p class="text-xs text-slate-500">${escapeHtml(appData.settings.footerAddress)}</p></div>
+
+                <span class="px-3 py-1 rounded-full bg-by-teal-soft text-by-teal text-xs font-extrabold">LUNAS</span>
+
+            </div>
+
+            <div class="space-y-2 text-sm">
+
+                <p>No. Invoice: <b class="font-mono">${escapeHtml(p.id)}</b></p>
+
+                <p>Nama Siswa: <b>${escapeHtml(p.studentName)}</b></p>
+
+                <p>Bulan Tagihan: <b>${escapeHtml(p.month)}</b></p>
+
+                <p>Tanggal Bayar: <b>${escapeHtml(p.paidDate || formatToday())}</b></p>
+
+                <p class="text-xl font-extrabold text-by-teal pt-3 border-t">Total Dibayar: ${formatRp(p.amount)}</p>
+
+            </div>`;
+
+        openModal('modal-receipt');
+
+    }
+
+
 
     function renderAccountsView() {
-        return `<div class="space-y-4"><h2 class="font-display font-extrabold text-3xl text-by-navy">Manajemen Akun</h2><div class="bg-white rounded-3xl border overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-by-cream"><tr><th class="px-5 py-3">Username</th><th class="px-5 py-3">Nama</th><th class="px-5 py-3">Role</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Aksi</th></tr></thead><tbody>${managedAccountsCache.map(a => `<tr><td class="px-5 py-3 font-mono">${escapeHtml(a.username)}</td><td class="px-5 py-3 font-bold">${escapeHtml(a.nama)}</td><td class="px-5 py-3">${escapeHtml(a.role)}</td><td class="px-5 py-3">${escapeHtml(a.status)}</td><td class="px-5 py-3 text-right"><button onclick="toggleAccountStatus('${escapeHtml(a.username)}','${escapeHtml(a.status)}')" class="px-3 py-1 rounded-lg bg-by-teal text-white text-xs font-bold">Ubah Status</button></td></tr>`).join('')}</tbody></table></div></div>`;
+
+        return `
+
+        <div class="space-y-6">
+
+            <h2 class="font-display font-extrabold text-3xl text-by-ink">Menu Pengguna (Admin)</h2>
+
+            <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
+
+                <table class="w-full text-left text-sm">
+
+                    <thead class="bg-by-cream text-xs uppercase font-extrabold text-slate-600">
+
+                        <tr><th class="px-5 py-4">Username</th><th class="px-5 py-4">Password</th><th class="px-5 py-4">Nama</th><th class="px-5 py-4">Role</th><th class="px-5 py-4">Status</th><th class="px-5 py-4 text-right">Aksi</th></tr>
+
+                    </thead>
+
+                    <tbody class="divide-y">
+
+                        ${managedAccountsCache.map(a => `
+
+                        <tr>
+
+                            <td class="px-5 py-4 font-mono text-xs">${escapeHtml(a.username)}</td>
+
+                            <td class="px-5 py-4 font-mono text-xs">${escapeHtml(a.password)}</td>
+
+                            <td class="px-5 py-4 font-bold">${escapeHtml(a.nama)}</td>
+
+                            <td class="px-5 py-4 uppercase text-xs font-bold">${escapeHtml(a.role)}</td>
+
+                            <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${a.status === 'aktif' ? 'bg-by-teal-soft text-by-teal' : 'bg-by-orange-soft text-by-orange'}">${escapeHtml(a.status)}</span></td>
+
+                            <td class="px-5 py-4 text-right">
+
+                                <button onclick="toggleAccountStatus('${escapeHtml(a.username)}','${escapeHtml(a.status)}')" class="px-3 py-1 rounded-lg bg-by-purple text-white text-xs font-bold">${a.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}</button>
+
+                            </td>
+
+                        </tr>`).join('')}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>`;
+
     }
-    async function loadAccountsFromFirebase() {
+
+    async function loadAccounts() {
+
         managedAccountsCache = db ? await fbGetCollection('accounts') : [...FALLBACK_ACCOUNTS];
+
         if (managedAccountsCache.length === 0) managedAccountsCache = [...FALLBACK_ACCOUNTS];
+
         if (currentTab === 'accounts') renderView();
+
     }
-    async function toggleAccountStatus(username, currentStatus) {
-        const nextStatus = currentStatus === 'aktif' ? 'nonaktif' : 'aktif';
-        managedAccountsCache = managedAccountsCache.map(a => a.username === username ? { ...a, status: nextStatus } : a);
-        await fbSetDoc('accounts', username, { username, status: nextStatus });
+
+    async function toggleAccountStatus(username, st) {
+
+        const next = st === 'aktif' ? 'nonaktif' : 'aktif';
+
+        managedAccountsCache = managedAccountsCache.map(a => a.username === username ? { ...a, status: next } : a);
+
+        await fbSetDoc('accounts', username, { username, status: next });
+
+        showToast(`Status @${username} diubah menjadi ${next}.`, 'success');
+
         renderView();
+
     }
 
-    Object.assign(window, { navigateTo, toggleMobileMenu, openModal, closeModal, openConfirm, resetDemoData, handleLogin, handleLogout, updateFeePreview, handleSaveStudent, toggleStudentStatus, deleteStudent, handleSaveAttendance, triggerReceiptInput, handleReceiptUpload, openReceipt, deletePaymentRecord, handleAddMaterial, handleAddTask, submitTask, handleConfirmSubmitTask, openReviewTask, handleConfirmReviewTask, handleAddGalleryItem, deleteGalleryItem, handleSaveSettings, toggleAccountStatus, renderView });
 
-    window.onload = function() {
-        ensureMonthlyInvoices(new Date(), true);
+
+    function renderSettingsView() {
+
+        const s = appData.settings;
+
+        return `
+
+        <form onsubmit="handleSaveSettings(event)" class="bg-white p-6 rounded-3xl shadow-soft border space-y-4">
+
+            <h2 class="font-display font-extrabold text-2xl text-by-ink">Pengaturan Website (Admin)</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div><label class="text-xs font-bold">Harga Bahasa Inggris (Rp)</label><input type="number" id="set-eng" value="${s.engPrice}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+                <div><label class="text-xs font-bold">Harga Matematika (Rp)</label><input type="number" id="set-math" value="${s.mathPrice}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+                <div><label class="text-xs font-bold">Harga Paket Bundling (Rp)</label><input type="number" id="set-bundle" value="${s.bundlePrice}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+                <div><label class="text-xs font-bold">Instagram</label><input type="text" id="set-ig" value="${escapeHtml(s.footerIg)}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+                <div><label class="text-xs font-bold">TikTok</label><input type="text" id="set-tiktok" value="${escapeHtml(s.footerTiktok)}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+                <div><label class="text-xs font-bold">WhatsApp</label><input type="text" id="set-wa" value="${escapeHtml(s.footerWa)}" class="w-full px-3 py-2 border rounded-xl text-sm"></div>
+
+            </div>
+
+            <div><label class="text-xs font-bold">Alamat Belajar Yuuk!</label><textarea id="set-addr" rows="2" class="w-full px-3 py-2 border rounded-xl text-sm">${escapeHtml(s.footerAddress)}</textarea></div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-by-teal text-white font-extrabold text-sm">Simpan Perubahan</button>
+
+        </form>`;
+
+    }
+
+    async function handleSaveSettings(e) {
+
+        e.preventDefault();
+
+        const s = appData.settings;
+
+        s.engPrice = Number(document.getElementById('set-eng').value) || 100000;
+
+        s.mathPrice = Number(document.getElementById('set-math').value) || 100000;
+
+        s.bundlePrice = Number(document.getElementById('set-bundle').value) || 185000;
+
+        s.footerIg = document.getElementById('set-ig').value.trim();
+
+        s.footerTiktok = document.getElementById('set-tiktok').value.trim();
+
+        s.footerWa = document.getElementById('set-wa').value.trim();
+
+        s.footerAddress = document.getElementById('set-addr').value.trim();
+
+        saveData(); renderFooter(); await fbSetDoc('settings', 'main', s);
+
+        showToast('Pengaturan berhasil disimpan!', 'success');
+
+    }
+
+
+
+    function deleteDocItem(col, id, title) {
+
+        openConfirm('Hapus Data?', `Yakin ingin menghapus "${title}"?`, async () => {
+
+            appData[col] = (appData[col] || []).filter(x => String(x.id) !== String(id));
+
+            saveData(); await fbDeleteDoc(col, id);
+
+            showToast('Berhasil dihapus.', 'success'); renderView();
+
+        });
+
+    }
+
+
+
+    async function syncAllFromFirebase() {
+
+        if (!db) return;
+
+        const [setSnap, gal, mat, tsk, cer, pay, stu] = await Promise.all([
+
+            getDoc(doc(db, 'settings', 'main')),
+
+            fbGetCollection('galleryItems'),
+
+            fbGetCollection('materials'),
+
+            fbGetCollection('assignments'),
+
+            fbGetCollection('certificates'),
+
+            fbGetCollection('payments'),
+
+            fbGetCollection('students')
+
+        ]);
+
+        if (setSnap.exists()) appData.settings = { ...DEFAULT_SETTINGS, ...setSnap.data() };
+
+        if (gal.length) appData.galleryItems = gal;
+
+        if (mat.length) appData.materials = mat;
+
+        if (tsk.length) appData.assignments = tsk;
+
+        if (cer.length) appData.certificates = cer;
+
+        if (pay.length) appData.payments = pay;
+
+        if (stu.length) appData.students = stu;
+
+        saveData(); renderFooter(); renderView();
+
+    }
+
+
+
+    Object.assign(window, {
+
+        navigateTo, toggleMobileMenu, openModal, closeModal, openConfirm,
+
+        handleLogin, handleLogout, openProfileModal, handleUpdateProfilePhoto,
+
+        handleRegister, handleAddGallery, handleAddMaterial, handleAddTask,
+
+        openSubmitTask, handleConfirmSubmitTask, openReviewTask, handleConfirmReviewTask,
+
+        handleAddCertificate, uploadPaymentProof, openReceipt, toggleAccountStatus,
+
+        handleSaveSettings, deleteDocItem, renderView
+
+    });
+
+
+
+    window.onload = async function() {
+
         renderFooter();
-        syncProgramDropdownPrices();
+
         applyRoleUI();
-        syncSettingsFromFirebase();
-        syncPaymentsFromFirebase(false);
-        syncMaterialsAndTasksFromFirebase(false);
-        syncGalleryFromFirebase(false);
-        verifyActiveSession();
+
+        await syncAllFromFirebase();
+
+        ensureMonthlyInvoices();
+
     };
+
 </script>
+
 </body>
+
 </html>
