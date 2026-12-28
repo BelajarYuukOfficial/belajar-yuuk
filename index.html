@@ -302,27 +302,31 @@
 
             <nav class="hidden lg:flex items-center gap-0.5 shrink overflow-x-auto" id="desktop-nav">
 
-                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap">Beranda</button>
+                <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap">Beranda</button>
 
-                <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap">Program</button>
+                <button onclick="navigateTo('program')" data-nav="program" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap">Program</button>
 
-                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap">Galeri</button>
+                <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap">Galeri</button>
 
-                <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft whitespace-nowrap">Akademik</button>
+                <button onclick="navigateTo('materials')" data-nav="materials" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft whitespace-nowrap">Akademik</button>
 
-                <button onclick="navigateTo('grading')" data-nav="grading" id="nav-grading-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap" style="display:none;">Penilaian</button>
+                <button onclick="navigateTo('liveclass')" data-nav="liveclass" id="nav-live-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;"><i class="fa-solid fa-video mr-1"></i>Live Class</button>
 
-                <button onclick="navigateTo('attendance')" data-nav="attendance" id="nav-att-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft whitespace-nowrap" style="display:none;">Absensi</button>
+                <button onclick="navigateTo('games')" data-nav="games" id="nav-games-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;"><i class="fa-solid fa-gamepad mr-1"></i>Game</button>
 
-                <button onclick="navigateTo('certificates')" data-nav="certificates" id="nav-cert-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;">Sertifikat</button>
+                <button onclick="navigateTo('grading')" data-nav="grading" id="nav-grading-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap" style="display:none;">Penilaian</button>
 
-                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap" style="display:none;">Keuangan</button>
+                <button onclick="navigateTo('attendance')" data-nav="attendance" id="nav-att-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-sky hover:bg-by-sky-soft whitespace-nowrap" style="display:none;">Absensi</button>
 
-                <button onclick="navigateTo('directory')" data-nav="directory" id="nav-dir-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;">Guru & Siswa</button>
+                <button onclick="navigateTo('certificates')" data-nav="certificates" id="nav-cert-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;">Sertifikat</button>
 
-                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;">Pengguna</button>
+                <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap" style="display:none;">Keuangan</button>
 
-                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[12px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;">Pengaturan</button>
+                <button onclick="navigateTo('directory')" data-nav="directory" id="nav-dir-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;">Guru & Siswa</button>
+
+                <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;">Pengguna</button>
+
+                <button onclick="navigateTo('settings')" data-nav="settings" id="nav-settings-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;">Pengaturan</button>
 
             </nav>
 
@@ -363,6 +367,10 @@
         <button onclick="navigateTo('gallery'); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-orange-soft">Galeri</button>
 
         <button onclick="navigateTo('materials'); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-sky-soft">Akademik (Materi & Tugas)</button>
+
+        <button onclick="navigateTo('liveclass'); toggleMobileMenu();" id="nav-live-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold text-by-orange hover:bg-by-orange-soft" style="display:none;"><i class="fa-solid fa-video mr-1.5"></i>Live Class (Zoom)</button>
+
+        <button onclick="navigateTo('games'); toggleMobileMenu();" id="nav-games-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold text-by-purple hover:bg-by-purple-soft" style="display:none;"><i class="fa-solid fa-gamepad mr-1.5"></i>Game Edukasi</button>
 
         <button onclick="navigateTo('grading'); toggleMobileMenu();" id="nav-grading-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-teal-soft" style="display:none;">Penilaian</button>
 
@@ -812,7 +820,7 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
 
@@ -874,9 +882,9 @@
 
 
 
-    const STORAGE_KEY = 'belajar_yuuk_v6_real';
+    const STORAGE_KEY = 'belajar_yuuk_v7_real';
 
-    const SESSION_KEY = 'belajar_yuuk_session_v6';
+    const SESSION_KEY = 'belajar_yuuk_session_v7';
 
     const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -910,7 +918,21 @@
 
         settings: { ...DEFAULT_SETTINGS },
 
-        students: [], payments: [], materials: [], assignments: [], galleryItems: [], certificates: [], grades: [], attendanceLogs: []
+        students: [], payments: [], materials: [], assignments: [], galleryItems: [],
+
+        certificates: [], grades: [], attendanceLogs: [],
+
+        liveClasses: {
+
+            'Bahasa Inggris': { active: false, link: '', topic: '', teacher: '', schedule: '', note: '', updatedAt: '' },
+
+            'Matematika': { active: false, link: '', topic: '', teacher: '', schedule: '', note: '', updatedAt: '' }
+
+        },
+
+        liveHistory: [],
+
+        gameScores: []
 
     };
 
@@ -932,6 +954,10 @@
 
     let managedAccountsCache = [];
 
+    let accountsLoadedOnce = false;
+
+    let isLoadingAccounts = false;
+
 
 
     function loadData() {
@@ -946,7 +972,9 @@
 
             p.settings = { ...DEFAULT_SETTINGS, ...(p.settings || {}) };
 
-            ['students', 'payments', 'materials', 'assignments', 'galleryItems', 'certificates', 'grades', 'attendanceLogs'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
+            p.liveClasses = { ...DEFAULT_DATA.liveClasses, ...(p.liveClasses || {}) };
+
+            ['students', 'payments', 'materials', 'assignments', 'galleryItems', 'certificates', 'grades', 'attendanceLogs', 'liveHistory', 'gameScores'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
 
             return p;
 
@@ -975,6 +1003,8 @@
     const escapeHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
     const formatToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+    const formatDateCert = (d = new Date()) => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
 
     const getMonthLabel = (d = new Date()) => `${MONTH_NAMES_ID[d.getMonth()]} ${d.getFullYear()}`;
 
@@ -1174,6 +1204,8 @@
 
         const isAdmin = currentRole === 'admin', isGuru = currentRole === 'guru', isSiswa = currentRole === 'siswa';
 
+        const isLoggedIn = isAdmin || isGuru || isSiswa;
+
         const greetText = document.getElementById('header-greeting-text'), progBadge = document.getElementById('header-program-badge');
 
         if (currentUser && greetText) {
@@ -1218,7 +1250,7 @@
 
             const html = `
 
-                <button onclick="openProfileModal()" title="Profil & Biodata" class="pl-1 pr-2.5 py-1 rounded-full text-xs font-extrabold ${roleColor} flex items-center gap-1.5 hover:opacity-90 whitespace-nowrap max-w-[160px]">
+                <button onclick="openProfileModal()" title="Profil & Biodata" class="pl-1 pr-2.5 py-1 rounded-full text-xs font-extrabold ${roleColor} flex items-center gap-1.5 hover:opacity-90 whitespace-nowrap max-w-[155px]">
 
                     ${avatar}<span class="truncate text-left leading-tight"><span class="block text-[11px] font-extrabold">${escapeHtml(currentUser.username)}</span><span class="block text-[9px] opacity-85 uppercase">${roleLabel}</span></span>
 
@@ -1234,11 +1266,15 @@
 
         const setDisp = (id, show, mode) => { const el = document.getElementById(id); if (el) el.style.display = show ? mode : 'none'; };
 
+        setDisp('nav-live-desktop', isLoggedIn, 'inline-flex'); setDisp('nav-live-mobile', isLoggedIn, 'block');
+
+        setDisp('nav-games-desktop', isLoggedIn, 'inline-flex'); setDisp('nav-games-mobile', isLoggedIn, 'block');
+
         setDisp('nav-grading-desktop', isAdmin || isGuru, 'inline-flex'); setDisp('nav-grading-mobile', isAdmin || isGuru, 'block');
 
         setDisp('nav-att-desktop', isAdmin || isGuru, 'inline-flex'); setDisp('nav-att-mobile', isAdmin || isGuru, 'block');
 
-        setDisp('nav-cert-desktop', isAdmin || isGuru || isSiswa, 'inline-flex'); setDisp('nav-cert-mobile', isAdmin || isGuru || isSiswa, 'block');
+        setDisp('nav-cert-desktop', isLoggedIn, 'inline-flex'); setDisp('nav-cert-mobile', isLoggedIn, 'block');
 
         setDisp('nav-payments-desktop', isAdmin || isSiswa, 'inline-flex'); setDisp('nav-payments-mobile', isAdmin || isSiswa, 'block');
 
@@ -1364,6 +1400,8 @@
 
         await fbSetDoc('accounts', currentUser.username, { photoUrl: url, nama: biodata.nama, phone: biodata.phone, biodata });
 
+        accountsLoadedOnce = false;
+
         closeModal('modal-profile'); showToast('Profil & biodata berhasil disimpan!', 'success');
 
     }
@@ -1420,11 +1458,13 @@
 
 
 
-    function handleLogout() { saveSession(null); currentTab = 'dashboard'; renderView(); showToast('Berhasil keluar akun.', 'info'); }
+    function handleLogout() { stopGameLoop(); saveSession(null); currentTab = 'dashboard'; renderView(); showToast('Berhasil keluar akun.', 'info'); }
 
 
 
     function navigateTo(tab) {
+
+        stopGameLoop();
 
         if (['accounts', 'settings', 'directory'].includes(tab) && currentRole !== 'admin') return showToast('Menu ini khusus Admin.', 'info');
 
@@ -1432,7 +1472,11 @@
 
         if (tab === 'payments' && !(currentRole === 'admin' || currentRole === 'siswa')) return showToast('Silakan masuk sebagai Admin atau Siswa.', 'info');
 
+        if (['liveclass', 'games'].includes(tab) && !currentUser) return showToast('Silakan masuk akun terlebih dahulu.', 'info');
+
         currentTab = tab; updateActiveNav(); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if ((tab === 'accounts' || tab === 'directory') && !accountsLoadedOnce) loadAccountsOnce();
 
     }
 
@@ -1456,6 +1500,8 @@
 
         const m = document.getElementById('main-content');
 
+        if (currentTab === 'verify') { m.innerHTML = `<div class="max-w-lg mx-auto px-4 py-10 animate-view">${renderVerifyView()}</div>`; return; }
+
         if (currentTab === 'dashboard') { m.innerHTML = `<div class="animate-view">${renderDashboard()}</div>`; setTimeout(startHeaderTicker, 50); }
 
         else if (currentTab === 'program') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderProgramView()}</div>`;
@@ -1466,6 +1512,10 @@
 
         else if (currentTab === 'materials') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderMaterialsView()}</div>`;
 
+        else if (currentTab === 'liveclass') m.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 animate-view">${renderLiveClassView()}</div>`;
+
+        else if (currentTab === 'games') m.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 animate-view">${renderGamesView()}</div>`;
+
         else if (currentTab === 'grading') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderGradingView()}</div>`;
 
         else if (currentTab === 'attendance') m.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 animate-view">${renderAttendanceView()}</div>`;
@@ -1474,11 +1524,77 @@
 
         else if (currentTab === 'payments') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderPaymentsView()}</div>`;
 
-        else if (currentTab === 'directory') { m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderDirectoryView()}</div>`; loadAccounts(); }
+        else if (currentTab === 'directory') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderDirectoryView()}</div>`;
 
-        else if (currentTab === 'accounts') { m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderAccountsView()}</div>`; loadAccounts(); }
+        else if (currentTab === 'accounts') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderAccountsView()}</div>`;
 
         else if (currentTab === 'settings') m.innerHTML = `<div class="max-w-4xl mx-auto px-4 py-8 animate-view">${renderSettingsView()}</div>`;
+
+    }
+
+
+
+    // --- HALAMAN VERIFIKASI SERTIFIKAT (SCAN QR) ---
+
+    let verifyCertData = null;
+
+    function renderVerifyView() {
+
+        const c = verifyCertData;
+
+        if (!c) {
+
+            return `<div class="bg-white rounded-3xl shadow-soft border p-8 text-center space-y-4">
+
+                <i class="fa-solid fa-circle-xmark text-5xl text-by-orange"></i>
+
+                <h2 class="font-display font-bold text-2xl text-by-ink">Sertifikat Tidak Ditemukan</h2>
+
+                <p class="text-sm text-slate-600">Pastikan QR Code atau tautan verifikasi resmi berasal dari Belajar Yuuk!</p>
+
+                <button onclick="history.replaceState(null,'',location.pathname); navigateTo('dashboard');" class="px-5 py-2.5 rounded-xl bg-by-teal text-white text-xs font-extrabold">Kembali ke Beranda</button>
+
+            </div>`;
+
+        }
+
+        return `
+
+        <div class="bg-white rounded-3xl shadow-soft border border-slate-200 overflow-hidden p-6 sm:p-8 space-y-5">
+
+            <h2 class="text-center font-display font-extrabold text-xl text-teal-800">Verifikasi Sertifikat Belajar Yuuk!</h2>
+
+            <div class="flex flex-col items-center gap-3">
+
+                <div class="w-16 h-16 rounded-full bg-emerald-700 text-white flex items-center justify-center text-3xl shadow-md"><i class="fa-solid fa-check"></i></div>
+
+                <div class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-center text-sm font-extrabold tracking-wide">SERTIFIKAT VALID</div>
+
+            </div>
+
+            <div class="divide-y divide-slate-100 text-sm">
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Nama Peserta</p><p class="font-bold text-by-ink">${escapeHtml(c.studentName)}</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Nomor Sertifikat</p><p class="font-mono font-bold text-by-ink">${escapeHtml(c.certNumber)}</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Program</p><p class="font-bold text-by-ink">${escapeHtml(c.program)}</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Kegiatan</p><p class="font-bold text-by-ink">${escapeHtml(c.batch)} Belajar Yuuk!</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Tanggal Terbit</p><p class="font-bold text-by-ink">${escapeHtml(c.issuedLabel || c.date)}</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Penerbit</p><p class="font-bold text-by-ink">Belajar Yuuk!</p></div>
+
+                <div class="py-3"><p class="text-xs font-extrabold text-slate-500">Founder</p><p class="font-bold text-by-ink">Ms. Selly Hidayat</p></div>
+
+            </div>
+
+            <div class="pt-3 text-center text-xs text-slate-400 font-bold">Belajar Yuuk! | Tangerang</div>
+
+            <button onclick="history.replaceState(null,'',location.pathname); navigateTo('dashboard');" class="w-full py-2.5 rounded-xl bg-by-teal-soft text-by-teal text-xs font-extrabold hover:bg-by-teal hover:text-white">Kembali ke Beranda</button>
+
+        </div>`;
 
     }
 
@@ -1532,9 +1648,19 @@
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
 
-                        <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-user-plus mr-1"></i> Daftar Akun Baru</button>
+                        ${currentUser ? `
 
-                        <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-purple-soft text-by-purple border-2 border-by-purple/30 text-sm font-extrabold shadow-sm"><i class="fa-solid fa-compass mr-1"></i> Lihat Program</button>
+                            <button onclick="navigateTo('liveclass')" class="px-6 py-3 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-video mr-1"></i> Buka Live Class</button>
+
+                            <button onclick="navigateTo('games')" class="px-6 py-3 rounded-full bg-by-purple hover:bg-by-ink text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-gamepad mr-1"></i> Main Game Edukasi</button>
+
+                        ` : `
+
+                            <button onclick="navigateTo('register')" class="px-7 py-3.5 rounded-full bg-by-orange hover:bg-orange-600 text-white text-sm font-extrabold shadow-lg"><i class="fa-solid fa-user-plus mr-1"></i> Daftar Akun Baru</button>
+
+                            <button onclick="navigateTo('program')" class="px-7 py-3.5 rounded-full bg-white hover:bg-by-purple-soft text-by-purple border-2 border-by-purple/30 text-sm font-extrabold shadow-sm"><i class="fa-solid fa-compass mr-1"></i> Lihat Program</button>
+
+                        `}
 
                     </div>
 
@@ -1565,6 +1691,814 @@
             <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 border-by-purple"><h3 class="font-display font-bold text-xl text-by-ink">${escapeHtml(s.bundleTitle)}</h3><p class="text-sm text-slate-600 mt-1">${escapeHtml(s.bundleSchedule)}</p><p class="font-display font-extrabold text-2xl text-by-purple mt-3">${formatRp(s.bundlePrice)}<span class="text-xs text-slate-500">/bulan</span></p></div>
 
         </section>`;
+
+    }
+
+
+
+    // --- LIVE CLASS (ZOOM) ---
+
+    function renderLiveClassView() {
+
+        const canManage = currentRole === 'admin' || currentRole === 'guru';
+
+        const subjects = ['Bahasa Inggris', 'Matematika'];
+
+        return `
+
+        <div class="space-y-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <div>
+
+                    <h2 class="font-display font-extrabold text-3xl text-by-ink flex items-center gap-2"><i class="fa-solid fa-video text-by-orange"></i> Live Class (Zoom)</h2>
+
+                    <p class="text-sm text-slate-600">Link Zoom aktif otomatis menggantikan link lama saat diperbarui oleh Admin atau Guru.</p>
+
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                ${subjects.map(subj => {
+
+                    const room = appData.liveClasses[subj] || { active: false };
+
+                    const isTeal = subj === 'Bahasa Inggris';
+
+                    const colorBorder = isTeal ? 'border-by-teal' : 'border-by-sky';
+
+                    const colorText = isTeal ? 'text-by-teal' : 'text-sky-600';
+
+                    return `
+
+                    <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 ${colorBorder} flex flex-col justify-between gap-4">
+
+                        <div class="space-y-2">
+
+                            <div class="flex justify-between items-center">
+
+                                <span class="font-display font-extrabold text-xl ${colorText}">${subj}</span>
+
+                                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${room.active ? 'bg-emerald-100 text-emerald-700 animate-pulse' : 'bg-slate-100 text-slate-500'}">
+
+                                    ${room.active ? '● LIVE NOW' : 'Offline / Belum Dimulai'}
+
+                                </span>
+
+                            </div>
+
+                            <p class="text-sm font-bold text-by-ink">${escapeHtml(room.topic || 'Belum ada topik sesi hari ini')}</p>
+
+                            <p class="text-xs text-slate-600"><i class="fa-solid fa-chalkboard-user mr-1"></i>Pengajar: <b>${escapeHtml(room.teacher || '-')}</b></p>
+
+                            <p class="text-xs text-slate-600"><i class="fa-regular fa-clock mr-1"></i>Jadwal: ${escapeHtml(room.schedule || '-')}</p>
+
+                            ${room.note ? `<p class="text-xs p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-circle-info mr-1"></i>${escapeHtml(room.note)}</p>` : ''}
+
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-3 border-t">
+
+                            ${room.active && room.link
+
+                                ? `<a href="${escapeHtml(room.link)}" target="_blank" class="flex-1 text-center py-2.5 rounded-xl bg-by-orange hover:bg-orange-600 text-white text-xs font-extrabold shadow"><i class="fa-solid fa-right-to-bracket mr-1"></i> Gabung Zoom</a>
+
+                                   <button onclick="copyLiveLink('${subj}')" class="px-3 py-2.5 rounded-xl bg-by-sky-soft text-by-ink text-xs font-bold" title="Salin Link"><i class="fa-regular fa-copy"></i></button>`
+
+                                : `<button disabled class="flex-1 py-2.5 rounded-xl bg-slate-200 text-slate-500 text-xs font-extrabold cursor-not-allowed">Sesi Belum Dibuka</button>`}
+
+                            ${canManage && room.active ? `<button onclick="closeLiveSession('${subj}')" class="px-3 py-2.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-extrabold hover:bg-red-600 hover:text-white">Tutup Sesi</button>` : ''}
+
+                        </div>
+
+                    </div>`;
+
+                }).join('')}
+
+            </div>
+
+
+
+            ${canManage ? `
+
+            <form onsubmit="handleUpdateLiveClass(event)" class="bg-white p-6 rounded-3xl shadow-soft border space-y-4">
+
+                <h3 class="font-display font-bold text-xl text-by-ink"><i class="fa-solid fa-link text-by-teal mr-1.5"></i> Panel Kontrol Link Zoom (Admin & Guru)</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                    <select id="live-subj" class="px-3.5 py-2.5 text-sm rounded-xl border bg-white font-bold">
+
+                        <option value="Bahasa Inggris">Bahasa Inggris</option>
+
+                        <option value="Matematika">Matematika</option>
+
+                    </select>
+
+                    <input type="text" id="live-topic" required placeholder="Topik / Materi Hari Ini" class="px-3.5 py-2.5 text-sm rounded-xl border">
+
+                    <input type="url" id="live-link" required placeholder="Tempel Link Zoom Baru (https://zoom.us/...)" class="sm:col-span-2 px-3.5 py-2.5 text-sm rounded-xl border">
+
+                    <input type="text" id="live-schedule" placeholder="Waktu / Jadwal (cth: Senin 16.00 WIB)" class="px-3.5 py-2.5 text-sm rounded-xl border">
+
+                    <input type="text" id="live-note" placeholder="Catatan / Passcode (Opsional)" class="px-3.5 py-2.5 text-sm rounded-xl border">
+
+                </div>
+
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-by-teal hover:bg-by-ink text-white text-xs font-extrabold shadow">Aktifkan & Perbarui Link Zoom</button>
+
+            </form>` : ''}
+
+
+
+            <div class="bg-white p-5 rounded-3xl shadow-soft border">
+
+                <p class="text-xs font-extrabold text-slate-500 uppercase mb-3">Akses Cepat Pendukung Belajar</p>
+
+                <div class="flex flex-wrap gap-2">
+
+                    <button onclick="navigateTo('materials')" class="px-4 py-2 rounded-xl bg-by-sky-soft text-by-ink text-xs font-extrabold hover:bg-by-sky"><i class="fa-solid fa-book-open mr-1"></i> Materi & Tugas</button>
+
+                    <button onclick="navigateTo('games')" class="px-4 py-2 rounded-xl bg-by-purple-soft text-by-purple text-xs font-extrabold hover:bg-by-purple hover:text-white"><i class="fa-solid fa-gamepad mr-1"></i> Game Edukasi</button>
+
+                    ${canManage ? `<button onclick="navigateTo('attendance')" class="px-4 py-2 rounded-xl bg-by-teal-soft text-by-teal text-xs font-extrabold hover:bg-by-teal hover:text-white"><i class="fa-solid fa-clipboard-user mr-1"></i> Absensi</button>
+
+                    <button onclick="navigateTo('grading')" class="px-4 py-2 rounded-xl bg-by-orange-soft text-by-orange text-xs font-extrabold hover:bg-by-orange hover:text-white"><i class="fa-solid fa-star mr-1"></i> Penilaian</button>` : ''}
+
+                </div>
+
+            </div>
+
+
+
+            ${appData.liveHistory.length ? `
+
+            <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
+
+                <div class="px-5 py-3 bg-by-cream border-b font-display font-bold text-base text-by-ink">Riwayat Sesi Terakhir</div>
+
+                <table class="w-full text-left text-xs">
+
+                    <thead class="bg-slate-50 uppercase font-bold text-slate-500"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Mapel</th><th class="px-4 py-3">Topik</th><th class="px-4 py-3">Guru</th></tr></thead>
+
+                    <tbody class="divide-y">${appData.liveHistory.slice(0, 8).map(h => `<tr><td class="px-4 py-3">${escapeHtml(h.date)}</td><td class="px-4 py-3 font-bold">${escapeHtml(h.subject)}</td><td class="px-4 py-3">${escapeHtml(h.topic)}</td><td class="px-4 py-3">${escapeHtml(h.teacher)}</td></tr>`).join('')}</tbody>
+
+                </table>
+
+            </div>` : ''}
+
+        </div>`;
+
+    }
+
+    async function handleUpdateLiveClass(e) {
+
+        e.preventDefault();
+
+        const subj = document.getElementById('live-subj').value;
+
+        const payload = {
+
+            active: true,
+
+            link: document.getElementById('live-link').value.trim(),
+
+            topic: document.getElementById('live-topic').value.trim(),
+
+            teacher: currentUser?.nama || 'Guru Belajar Yuuk!',
+
+            schedule: document.getElementById('live-schedule').value.trim() || 'Hari ini',
+
+            note: document.getElementById('live-note').value.trim(),
+
+            updatedAt: formatToday()
+
+        };
+
+        appData.liveClasses[subj] = payload;
+
+        const hist = { id: 'LIVEH-' + Date.now(), date: formatToday(), subject: subj, topic: payload.topic, teacher: payload.teacher };
+
+        appData.liveHistory.unshift(hist);
+
+        saveData();
+
+        await Promise.all([fbSetDoc('liveClasses', subj, payload), fbSetDoc('liveHistory', hist.id, hist)]);
+
+        showToast(`Live Class ${subj} aktif! Link lama sudah diganti.`, 'success');
+
+        renderView();
+
+    }
+
+    async function closeLiveSession(subj) {
+
+        if (!appData.liveClasses[subj]) return;
+
+        appData.liveClasses[subj].active = false;
+
+        appData.liveClasses[subj].link = '';
+
+        saveData();
+
+        await fbSetDoc('liveClasses', subj, appData.liveClasses[subj]);
+
+        showToast(`Sesi Live Class ${subj} telah ditutup.`, 'info');
+
+        renderView();
+
+    }
+
+    function copyLiveLink(subj) {
+
+        const link = appData.liveClasses[subj]?.link;
+
+        if (link && navigator.clipboard) { navigator.clipboard.writeText(link); showToast('Link Zoom disalin!', 'success'); }
+
+    }
+
+
+
+    // --- GAME EDUKASI (5 MATH + 5 ENGLISH, SOLO / BOT / ONLINE ROOM / LEADERBOARD) ---
+
+    let gameSubj = 'Matematika';
+
+    let gameSelected = null;
+
+    let gameMode = 'solo'; // solo | bot | online
+
+    let gameBotDiff = 'sedang';
+
+    let gameState = { active: false, questions: [], idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Lawan', streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: '', unsub: null };
+
+
+
+    const MATH_GAMES = [
+
+        { id: 'm_calc', title: 'Kuis Cepat Berhitung', icon: 'fa-calculator', desc: 'Tambah, kurang, kali, dan bagi cepat.' },
+
+        { id: 'm_pattern', title: 'Tebak Pola Bilangan', icon: 'fa-arrow-up-1-9', desc: 'Cari angka yang hilang di deretan pola.' },
+
+        { id: 'm_compare', title: 'Lebih Besar / Kecil', icon: 'fa-scale-balanced', desc: 'Pilih simbol <, >, atau = dengan cepat.' },
+
+        { id: 'm_fraction', title: 'Pecahan & Desimal', icon: 'fa-chart-pie', desc: 'Cocokkan nilai pecahan sederhana.' },
+
+        { id: 'm_time', title: 'Tebak Jam & Waktu', icon: 'fa-clock', desc: 'Hitung selisih waktu dan jam.' }
+
+    ];
+
+    const ENG_GAMES = [
+
+        { id: 'e_match', title: 'Word Match (Tebak Arti)', icon: 'fa-language', desc: 'Cocokkan kosakata dengan artinya.' },
+
+        { id: 'e_scramble', title: 'Word Scramble (Susun)', icon: 'fa-shuffle', desc: 'Tebak kata dari huruf yang diacak.' },
+
+        { id: 'e_blank', title: 'Fill in the Blank', icon: 'fa-pen-to-square', desc: 'Lengkapi kalimat grammar sederhana.' },
+
+        { id: 'e_listen', title: 'Listen & Guess', icon: 'fa-volume-high', desc: 'Dengarkan suara lalu tebak katanya!' },
+
+        { id: 'e_syn', title: 'Synonym / Opposite', icon: 'fa-right-left', desc: 'Cari persamaan atau lawan kata.' }
+
+    ];
+
+
+
+    const WORD_BANK = [
+
+        { en: 'Apple', id: 'Apel' }, { en: 'Book', id: 'Buku' }, { en: 'School', id: 'Sekolah' }, { en: 'Water', id: 'Air' },
+
+        { en: 'Happy', id: 'Senang' }, { en: 'Morning', id: 'Pagi' }, { en: 'Friend', id: 'Teman' }, { en: 'Teacher', id: 'Guru' },
+
+        { en: 'Rabbit', id: 'Kelinci' }, { en: 'Sun', id: 'Matahari' }, { en: 'Star', id: 'Bintang' }, { en: 'House', id: 'Rumah' }
+
+    ];
+
+    const BLANK_BANK = [
+
+        { q: 'She ___ to school every day.', a: 'goes', opts: ['goes', 'go', 'going', 'gone'] },
+
+        { q: 'I ___ a student of Belajar Yuuk!', a: 'am', opts: ['am', 'is', 'are', 'be'] },
+
+        { q: 'They ___ playing football now.', a: 'are', opts: ['are', 'is', 'am', 'was'] },
+
+        { q: 'My cat ___ very cute.', a: 'is', opts: ['is', 'are', 'am', 'do'] },
+
+        { q: 'We ___ English every Monday.', a: 'study', opts: ['study', 'studies', 'studied', 'studying'] }
+
+    ];
+
+    const SYN_BANK = [
+
+        { q: 'Lawan kata (Opposite) dari "Big"', a: 'Small', opts: ['Small', 'Large', 'Tall', 'Fast'] },
+
+        { q: 'Lawan kata (Opposite) dari "Happy"', a: 'Sad', opts: ['Sad', 'Glad', 'Good', 'Kind'] },
+
+        { q: 'Persamaan kata (Synonym) dari "Fast"', a: 'Quick', opts: ['Quick', 'Slow', 'Cold', 'Old'] },
+
+        { q: 'Lawan kata (Opposite) dari "Hot"', a: 'Cold', opts: ['Cold', 'Warm', 'Sunny', 'Dry'] },
+
+        { q: 'Persamaan kata (Synonym) dari "Smart"', a: 'Clever', opts: ['Clever', 'Lazy', 'Dark', 'Tiny'] }
+
+    ];
+
+
+
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+
+
+    function generateQuestions(gameId, count = 10) {
+
+        const qs = [];
+
+        for (let i = 0; i < count; i++) {
+
+            if (gameId === 'm_calc') {
+
+                const ops = ['+', '-', '×']; const op = ops[randInt(0, 2)];
+
+                let a = randInt(2, 15), b = randInt(2, 12), ans = 0;
+
+                if (op === '+') ans = a + b; else if (op === '-') { if (a < b) [a, b] = [b, a]; ans = a - b; } else { a = randInt(2, 10); b = randInt(2, 9); ans = a * b; }
+
+                const opts = shuffle([ans, ans + randInt(1, 4), Math.max(0, ans - randInt(1, 3)), ans + randInt(5, 8)]);
+
+                qs.push({ q: `${a} ${op} ${b} = ?`, a: String(ans), opts: [...new Set(opts)].map(String) });
+
+            } else if (gameId === 'm_pattern') {
+
+                const start = randInt(1, 10), step = randInt(2, 6);
+
+                const seq = [start, start + step, start + step * 2, start + step * 3];
+
+                const ans = start + step * 4;
+
+                qs.push({ q: `${seq.join(', ')}, ...`, a: String(ans), opts: shuffle([ans, ans + step, ans - 1, ans + 2]).map(String) });
+
+            } else if (gameId === 'm_compare') {
+
+                const a = randInt(1, 30), b = randInt(1, 30);
+
+                const ans = a > b ? '>' : a < b ? '<' : '=';
+
+                qs.push({ q: `${a}  ___  ${b}`, a: ans, opts: ['<', '>', '='] });
+
+            } else if (gameId === 'm_fraction') {
+
+                const pool = [
+
+                    { q: '1/2 dalam desimal adalah...', a: '0.5', opts: ['0.5', '0.25', '0.2', '1.2'] },
+
+                    { q: '1/4 dalam desimal adalah...', a: '0.25', opts: ['0.25', '0.5', '0.75', '0.4'] },
+
+                    { q: '3/4 dalam desimal adalah...', a: '0.75', opts: ['0.75', '0.34', '0.5', '0.25'] },
+
+                    { q: '1/5 dalam desimal adalah...', a: '0.2', opts: ['0.2', '0.5', '0.15', '0.25'] }
+
+                ];
+
+                qs.push(pool[i % pool.length]);
+
+            } else if (gameId === 'm_time') {
+
+                const h = randInt(1, 9), add = randInt(1, 3);
+
+                qs.push({ q: `Sekarang pukul ${h}:00. ${add} jam lagi pukul berapa?`, a: `${h + add}:00`, opts: shuffle([`${h + add}:00`, `${h + add + 1}:00`, `${Math.max(1, h + add - 1)}:00`, `${h + add + 2}:00`]) });
+
+            } else if (gameId === 'e_match') {
+
+                const w = WORD_BANK[randInt(0, WORD_BANK.length - 1)];
+
+                const wrong = shuffle(WORD_BANK.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.id);
+
+                qs.push({ q: `Apa arti kata "${w.en}"?`, a: w.id, opts: shuffle([w.id, ...wrong]) });
+
+            } else if (gameId === 'e_scramble') {
+
+                const w = WORD_BANK[randInt(0, WORD_BANK.length - 1)];
+
+                const sc = shuffle(w.en.toUpperCase().split('')).join(' - ');
+
+                const wrong = shuffle(WORD_BANK.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.en);
+
+                qs.push({ q: `Susun huruf: [ ${sc} ]`, a: w.en, opts: shuffle([w.en, ...wrong]) });
+
+            } else if (gameId === 'e_blank') {
+
+                const b = BLANK_BANK[i % BLANK_BANK.length];
+
+                qs.push({ q: b.q, a: b.a, opts: shuffle(b.opts) });
+
+            } else if (gameId === 'e_listen') {
+
+                const w = WORD_BANK[randInt(0, WORD_BANK.length - 1)];
+
+                const wrong = shuffle(WORD_BANK.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.en);
+
+                qs.push({ q: 'Klik tombol speaker untuk mendengar!', speak: w.en, a: w.en, opts: shuffle([w.en, ...wrong]) });
+
+            } else {
+
+                const s = SYN_BANK[i % SYN_BANK.length];
+
+                qs.push({ q: s.q, a: s.a, opts: shuffle(s.opts) });
+
+            }
+
+        }
+
+        return qs;
+
+    }
+
+
+
+    function stopGameLoop() {
+
+        if (gameState.timerId) clearInterval(gameState.timerId);
+
+        if (gameState.botId) clearInterval(gameState.botId);
+
+        if (gameState.unsub) { try { gameState.unsub(); } catch {} gameState.unsub = null; }
+
+        gameState.timerId = null; gameState.botId = null; gameState.active = false;
+
+    }
+
+
+
+    function speakWord(text) {
+
+        if (!('speechSynthesis' in window)) return showToast('Browser tidak mendukung suara.', 'info');
+
+        const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85;
+
+        speechSynthesis.speak(u);
+
+    }
+
+
+
+    function renderGamesView() {
+
+        if (gameState.active) return renderActiveGameScreen();
+
+        const games = gameSubj === 'Matematika' ? MATH_GAMES : ENG_GAMES;
+
+        const board = [...appData.gameScores].filter(s => s.subject === gameSubj).sort((a, b) => b.score - a.score).slice(0, 10);
+
+        return `
+
+        <div class="space-y-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <div>
+
+                    <h2 class="font-display font-extrabold text-3xl text-by-ink"><i class="fa-solid fa-gamepad text-by-purple mr-1.5"></i> Game Edukasi</h2>
+
+                    <p class="text-sm text-slate-600">Pilih mata pelajaran, pilih mode bermain (Solo, Bot, atau Battle Online), dan kejar Leaderboard!</p>
+
+                </div>
+
+                <div class="flex gap-2">
+
+                    <button onclick="gameSubj='Matematika'; renderView();" class="px-4 py-2 rounded-full text-xs font-extrabold ${gameSubj === 'Matematika' ? 'bg-by-sky text-by-ink shadow' : 'bg-white border'}">Matematika (5)</button>
+
+                    <button onclick="gameSubj='Bahasa Inggris'; renderView();" class="px-4 py-2 rounded-full text-xs font-extrabold ${gameSubj === 'Bahasa Inggris' ? 'bg-by-teal text-white shadow' : 'bg-white border'}">Bahasa Inggris (5)</button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="bg-white p-4 rounded-3xl shadow-soft border flex flex-wrap items-center gap-3 text-xs font-extrabold">
+
+                <span class="text-slate-500">Mode Bermain:</span>
+
+                <button onclick="gameMode='solo'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'solo' ? 'bg-by-teal text-white' : 'bg-slate-100'}">Solo (Timer)</button>
+
+                <button onclick="gameMode='bot'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'bot' ? 'bg-by-purple text-white' : 'bg-slate-100'}">Battle Komputer (Yuna/Yuki Bot)</button>
+
+                <button onclick="gameMode='online'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'online' ? 'bg-by-orange text-white' : 'bg-slate-100'}">Battle Online (Kode Room)</button>
+
+                ${gameMode === 'bot' ? `<select onchange="gameBotDiff=this.value" class="px-2.5 py-1.5 rounded-lg border bg-white"><option value="mudah" ${gameBotDiff === 'mudah' ? 'selected' : ''}>Bot Mudah</option><option value="sedang" ${gameBotDiff === 'sedang' ? 'selected' : ''}>Bot Sedang</option><option value="jago" ${gameBotDiff === 'jago' ? 'selected' : ''}>Bot Jago</option></select>` : ''}
+
+            </div>
+
+
+
+            ${gameMode === 'online' ? `
+
+            <div class="bg-by-orange-soft border border-by-orange/30 p-4 rounded-2xl flex flex-wrap items-center gap-3">
+
+                <input type="text" id="join-room-code" placeholder="Masukkan Kode Room (cth: BY-482)" class="px-3 py-2 text-xs rounded-xl border bg-white uppercase font-mono">
+
+                <button onclick="joinOnlineRoom()" class="px-4 py-2 rounded-xl bg-by-orange text-white text-xs font-extrabold">Gabung Room</button>
+
+                <span class="text-xs text-slate-600">Atau klik salah satu game di bawah untuk <b>Buat Room Baru</b>.</span>
+
+            </div>` : ''}
+
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                ${games.map(g => `
+
+                <div class="bg-white p-5 rounded-3xl shadow-soft border-t-4 ${gameSubj === 'Matematika' ? 'border-by-sky' : 'border-by-teal'} flex flex-col justify-between gap-3">
+
+                    <div>
+
+                        <span class="w-10 h-10 rounded-xl ${gameSubj === 'Matematika' ? 'bg-by-sky-soft text-sky-700' : 'bg-by-teal-soft text-by-teal'} flex items-center justify-center text-lg mb-2"><i class="fa-solid ${g.icon}"></i></span>
+
+                        <h4 class="font-display font-bold text-lg text-by-ink">${g.title}</h4>
+
+                        <p class="text-xs text-slate-600">${g.desc}</p>
+
+                    </div>
+
+                    <button onclick="startGame('${g.id}','${g.title}')" class="w-full py-2 rounded-xl bg-by-ink hover:bg-by-teal text-white text-xs font-extrabold">Main Sekarang</button>
+
+                </div>`).join('')}
+
+            </div>
+
+
+
+            <div class="bg-white rounded-3xl shadow-soft border overflow-hidden">
+
+                <div class="px-5 py-3 bg-by-purple-soft text-by-purple font-display font-bold text-lg"><i class="fa-solid fa-trophy mr-1.5"></i> Papan Skor (${gameSubj})</div>
+
+                <table class="w-full text-left text-xs">
+
+                    <thead class="bg-slate-50 uppercase font-bold"><tr><th class="px-4 py-2.5">#</th><th class="px-4 py-2.5">Pemain</th><th class="px-4 py-2.5">Game</th><th class="px-4 py-2.5">Skor</th></tr></thead>
+
+                    <tbody class="divide-y">${board.map((b, i) => `<tr><td class="px-4 py-2.5 font-extrabold">${i + 1}</td><td class="px-4 py-2.5 font-bold">${escapeHtml(b.playerName)}</td><td class="px-4 py-2.5">${escapeHtml(b.gameTitle)}</td><td class="px-4 py-2.5 font-extrabold text-by-teal">${b.score}</td></tr>`).join('') || `<tr><td colspan="4" class="text-center py-6 text-slate-400">Belum ada skor. Jadilah yang pertama!</td></tr>`}</tbody>
+
+                </table>
+
+            </div>
+
+        </div>`;
+
+    }
+
+
+
+    async function startGame(gameId, gameTitle) {
+
+        stopGameLoop();
+
+        gameSelected = { id: gameId, title: gameTitle };
+
+        const questions = generateQuestions(gameId, 10);
+
+        gameState = { active: true, questions, idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Menunggu...', streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: '', unsub: null };
+
+
+
+        if (gameMode === 'online' && db) {
+
+            const code = 'BY-' + randInt(100, 999);
+
+            gameState.roomCode = code;
+
+            const roomDoc = { code, gameId, gameTitle, subject: gameSubj, questions, p1Name: currentUser?.nama || 'Pemain 1', p1Score: 0, p2Name: '', p2Score: 0, createdAt: Date.now() };
+
+            await fbSetDoc('gameRooms', code, roomDoc);
+
+            showToast(`Room dibuat: ${code}. Bagikan kode ke temanmu!`, 'success');
+
+            gameState.unsub = onSnapshot(doc(db, 'gameRooms', code), snap => {
+
+                if (snap.exists()) {
+
+                    const d = snap.data();
+
+                    gameState.oppName = d.p2Name || 'Menunggu teman...';
+
+                    gameState.oppScore = d.p2Score || 0;
+
+                    const oEl = document.getElementById('game-opp-score');
+
+                    if (oEl) oEl.textContent = `${gameState.oppName}: ${gameState.oppScore}`;
+
+                }
+
+            });
+
+        }
+
+        startGameTimers();
+
+        renderView();
+
+    }
+
+
+
+    async function joinOnlineRoom() {
+
+        const code = (document.getElementById('join-room-code')?.value || '').trim().toUpperCase();
+
+        if (!code || !db) return showToast('Masukkan kode room yang valid.', 'error');
+
+        const snap = await getDoc(doc(db, 'gameRooms', code));
+
+        if (!snap.exists()) return showToast('Room tidak ditemukan.', 'error');
+
+        const d = snap.data();
+
+        gameSubj = d.subject; gameSelected = { id: d.gameId, title: d.gameTitle }; gameMode = 'online';
+
+        gameState = { active: true, questions: d.questions, idx: 0, score: 0, botScore: 0, oppScore: d.p1Score || 0, oppName: d.p1Name, streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: code, isP2: true, unsub: null };
+
+        await fbSetDoc('gameRooms', code, { p2Name: currentUser?.nama || 'Pemain 2', p2Score: 0 });
+
+        gameState.unsub = onSnapshot(doc(db, 'gameRooms', code), s => {
+
+            if (s.exists()) {
+
+                const rd = s.data();
+
+                gameState.oppName = rd.p1Name; gameState.oppScore = rd.p1Score || 0;
+
+                const oEl = document.getElementById('game-opp-score');
+
+                if (oEl) oEl.textContent = `${gameState.oppName}: ${gameState.oppScore}`;
+
+            }
+
+        });
+
+        startGameTimers();
+
+        renderView();
+
+    }
+
+
+
+    function startGameTimers() {
+
+        gameState.timerId = setInterval(() => {
+
+            gameState.timeLeft--;
+
+            const tEl = document.getElementById('game-timer');
+
+            if (tEl) tEl.textContent = gameState.timeLeft + 's';
+
+            if (gameState.timeLeft <= 0) finishGame();
+
+        }, 1000);
+
+        if (gameMode === 'bot') {
+
+            const delay = gameBotDiff === 'mudah' ? 5500 : gameBotDiff === 'sedang' ? 3800 : 2400;
+
+            gameState.botId = setInterval(() => {
+
+                gameState.botScore += 10;
+
+                const bEl = document.getElementById('game-bot-score');
+
+                if (bEl) bEl.textContent = `Bot (${gameBotDiff}): ${gameState.botScore}`;
+
+            }, delay);
+
+        }
+
+    }
+
+
+
+    function renderActiveGameScreen() {
+
+        const q = gameState.questions[gameState.idx];
+
+        if (!q) return '';
+
+        return `
+
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-soft border p-6 sm:p-8 space-y-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+
+                <div>
+
+                    <h3 class="font-display font-extrabold text-xl text-by-ink">${escapeHtml(gameSelected?.title || '')}</h3>
+
+                    <p class="text-xs text-slate-500">Soal ${gameState.idx + 1} / ${gameState.questions.length} ${gameState.roomCode ? `• Kode Room: <b class="text-by-orange font-mono">${gameState.roomCode}</b>` : ''}</p>
+
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-extrabold">
+
+                    <span class="px-3 py-1 rounded-full bg-by-orange-soft text-by-orange" id="game-timer">${gameState.timeLeft}s</span>
+
+                    <span class="px-3 py-1 rounded-full bg-by-teal-soft text-by-teal">Skor: ${gameState.score}</span>
+
+                    ${gameMode === 'bot' ? `<span id="game-bot-score" class="px-3 py-1 rounded-full bg-by-purple-soft text-by-purple">Bot (${gameBotDiff}): ${gameState.botScore}</span>` : ''}
+
+                    ${gameMode === 'online' ? `<span id="game-opp-score" class="px-3 py-1 rounded-full bg-by-sky-soft text-by-ink">${escapeHtml(gameState.oppName)}: ${gameState.oppScore}</span>` : ''}
+
+                </div>
+
+            </div>
+
+            <div class="text-center py-4 space-y-3">
+
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-by-ink">${escapeHtml(q.q)}</p>
+
+                ${q.speak ? `<button onclick="speakWord('${escapeHtml(q.speak)}')" class="px-5 py-2 rounded-full bg-by-purple text-white text-xs font-extrabold shadow"><i class="fa-solid fa-volume-high mr-1"></i> Putar Suara</button>` : ''}
+
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                ${q.opts.map(opt => `<button onclick="answerGame('${escapeHtml(opt)}')" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-by-teal hover:bg-by-teal-soft font-extrabold text-base text-by-ink transition-all">${escapeHtml(opt)}</button>`).join('')}
+
+            </div>
+
+            <div class="text-right"><button onclick="stopGameLoop(); renderView();" class="text-xs font-bold text-slate-400 hover:text-by-orange">Keluar Game</button></div>
+
+        </div>`;
+
+    }
+
+
+
+    async function answerGame(ans) {
+
+        const q = gameState.questions[gameState.idx];
+
+        if (!q) return;
+
+        if (String(ans) === String(q.a)) {
+
+            gameState.streak++;
+
+            gameState.score += 10 + (gameState.streak >= 3 ? 5 : 0);
+
+            showToast(`Benar! ${gameState.streak >= 3 ? 'Combo +5!' : '+10'}`, 'success');
+
+        } else {
+
+            gameState.streak = 0;
+
+            showToast(`Kurang tepat! Jawaban: ${q.a}`, 'error');
+
+        }
+
+        if (gameMode === 'online' && gameState.roomCode && db) {
+
+            const field = gameState.isP2 ? { p2Score: gameState.score } : { p1Score: gameState.score };
+
+            fbSetDoc('gameRooms', gameState.roomCode, field);
+
+        }
+
+        gameState.idx++;
+
+        if (gameState.idx >= gameState.questions.length) finishGame(); else renderView();
+
+    }
+
+
+
+    async function finishGame() {
+
+        const finalScore = gameState.score;
+
+        const botScore = gameState.botScore;
+
+        const oppScore = gameState.oppScore;
+
+        const oppName = gameState.oppName;
+
+        stopGameLoop();
+
+        const rec = { id: 'GS-' + Date.now(), subject: gameSubj, gameTitle: gameSelected?.title || '', playerName: currentUser?.nama || 'Pemain', score: finalScore, date: formatToday() };
+
+        appData.gameScores.unshift(rec); saveData(); await fbSetDoc('gameScores', rec.id, rec);
+
+        let vsMsg = '';
+
+        if (gameMode === 'bot') vsMsg = finalScore >= botScore ? `Kamu Menang vs Bot (${botScore})!` : `Bot Menang (${botScore}), coba lagi ya!`;
+
+        if (gameMode === 'online') vsMsg = finalScore >= oppScore ? `Kamu Menang vs ${oppName} (${oppScore})!` : `${oppName} Menang (${oppScore})!`;
+
+        showToast(`Selesai! Skor: ${finalScore}. ${vsMsg}`, 'info');
+
+        renderView();
 
     }
 
@@ -1688,7 +2622,7 @@
 
             const acc = { username, password, nama: name, phone, role: 'guru', status: 'aktif', student_id: '', photoUrl: '', biodata: { nama: name, phone } };
 
-            await fbSetDoc('accounts', username, acc); saveSession(acc); navigateTo('dashboard');
+            await fbSetDoc('accounts', username, acc); accountsLoadedOnce = false; saveSession(acc); navigateTo('dashboard');
 
             return showToast(`Pendaftaran Guru berhasil! Akun @${username} aktif.`, 'success');
 
@@ -1706,7 +2640,7 @@
 
         const inv = { id: invId, studentId: stuId, studentName: name, subject, month: getMonthLabel(now), cycleKey: getCycleKey(now), amount: getDynamicPrice(subject), status: 'Belum Lunas', paidDate: '', proofUrl: '' };
 
-        appData.students.unshift(stu); appData.payments.unshift(inv); saveData();
+        appData.students.unshift(stu); appData.payments.unshift(inv); saveData(); accountsLoadedOnce = false;
 
         await Promise.all([fbSetDoc('students', stuId, stu), fbSetDoc('accounts', username, acc), fbSetDoc('payments', invId, inv)]);
 
@@ -2110,7 +3044,7 @@
 
         <div class="space-y-6">
 
-            <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Sertifikat Pembelajaran (Batch 2)</h2><p class="text-sm text-slate-600">Otomatis membentuk Nomor Sertifikat & QR Code / Barcode siap cetak.</p></div>
+            <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Sertifikat Pembelajaran (Batch 2)</h2><p class="text-sm text-slate-600">Otomatis membentuk Nomor Sertifikat & QR Code Verifikasi Resmi Belajar Yuuk!</p></div>
 
             ${canManage ? `
 
@@ -2124,7 +3058,7 @@
 
                 <input type="url" id="cert-url" placeholder="Link Google Drive (Opsional)" class="px-3 py-2 text-sm rounded-xl border">
 
-                <button type="submit" class="md:col-span-2 py-2.5 rounded-xl bg-by-purple text-white text-xs font-extrabold">Terbitkan Sertifikat Otomatis + QR Code</button>
+                <button type="submit" class="md:col-span-2 py-2.5 rounded-xl bg-by-purple text-white text-xs font-extrabold">Terbitkan Sertifikat Otomatis + QR Verifikasi</button>
 
             </form>` : ''}
 
@@ -2166,11 +3100,29 @@
 
         e.preventDefault();
 
+        const now = new Date();
+
         const seq = String(appData.certificates.length + 1).padStart(3, '0');
 
-        const certNumber = `BY/${new Date().getFullYear()}/B2/${seq}`;
+        const batch = document.getElementById('cert-batch').value.trim() || 'Batch 2';
 
-        const c = { id: 'CERT-' + Date.now(), certNumber, studentName: document.getElementById('cert-student').value.trim(), program: document.getElementById('cert-program').value, batch: document.getElementById('cert-batch').value.trim() || 'Batch 2', url: document.getElementById('cert-url').value.trim(), date: formatToday() };
+        const batchCode = batch.replace(/[^0-9]/g, '') ? 'B' + batch.replace(/[^0-9]/g, '') : 'B2';
+
+        const certNumber = `${seq}/BY!/${batchCode}/TNG/${formatDateCert(now)}`;
+
+        const c = {
+
+            id: 'CERT-' + Date.now(), certNumber,
+
+            studentName: document.getElementById('cert-student').value.trim(),
+
+            program: document.getElementById('cert-program').value, batch,
+
+            url: document.getElementById('cert-url').value.trim(),
+
+            date: formatToday(), issuedLabel: now.toString()
+
+        };
 
         appData.certificates.unshift(c); saveData(); await fbSetDoc('certificates', c.id, c); showToast('Sertifikat diterbitkan!', 'success'); renderView(); openCertPreview(c.id);
 
@@ -2179,6 +3131,10 @@
     function openCertPreview(id) {
 
         const c = appData.certificates.find(x => x.id === id); if (!c) return;
+
+        const baseUrl = window.location.origin + window.location.pathname;
+
+        const verifyUrl = `${baseUrl}?verify=${encodeURIComponent(c.id)}`;
 
         const area = document.getElementById('cert-print-area');
 
@@ -2212,7 +3168,7 @@
 
                         <div id="cert-qr-box" class="p-1.5 bg-white rounded-lg border shadow-sm"></div>
 
-                        <span class="text-[9px] text-slate-500">Verifikasi<br>${escapeHtml(c.certNumber || '')}</span>
+                        <span class="text-[9px] text-slate-500">Scan Verifikasi<br>${escapeHtml(c.certNumber || '')}</span>
 
                     </div>
 
@@ -2236,7 +3192,7 @@
 
             const qrEl = document.getElementById('cert-qr-box');
 
-            if (qrEl && window.QRCode) { qrEl.innerHTML = ''; new QRCode(qrEl, { text: `BelajarYuuk|${c.certNumber}|${c.studentName}|${c.program}`, width: 56, height: 56 }); }
+            if (qrEl && window.QRCode) { qrEl.innerHTML = ''; new QRCode(qrEl, { text: verifyUrl, width: 64, height: 64 }); }
 
         }, 60);
 
@@ -2354,7 +3310,13 @@
 
         <div class="space-y-8">
 
-            <h2 class="font-display font-extrabold text-3xl text-by-ink">Data Biodata Guru & Siswa (Admin)</h2>
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <h2 class="font-display font-extrabold text-3xl text-by-ink">Data Biodata Guru & Siswa (Admin)</h2>
+
+                <button onclick="loadAccountsOnce(true)" class="px-3.5 py-2 rounded-xl bg-by-teal-soft text-by-teal text-xs font-extrabold hover:bg-by-teal hover:text-white"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang Data</button>
+
+            </div>
 
             <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
 
@@ -2396,7 +3358,13 @@
 
         <div class="space-y-6">
 
-            <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Menu Pengguna (Admin)</h2><p class="text-sm text-slate-600">Daftar seluruh akun Siswa dan Guru yang terdaftar.</p></div>
+            <div class="flex flex-wrap justify-between items-center gap-3">
+
+                <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Menu Pengguna (Admin)</h2><p class="text-sm text-slate-600">Daftar seluruh akun Siswa dan Guru yang terdaftar.</p></div>
+
+                <button onclick="loadAccountsOnce(true)" class="px-3.5 py-2 rounded-xl bg-by-teal-soft text-by-teal text-xs font-extrabold hover:bg-by-teal hover:text-white"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang Data</button>
+
+            </div>
 
             <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
 
@@ -2414,15 +3382,37 @@
 
     }
 
-    async function loadAccounts() {
 
-        managedAccountsCache = db ? await fbGetCollection('accounts') : [{ ...ADMIN_ACCOUNT }];
 
-        if (!managedAccountsCache.some(a => a.username === ADMIN_ACCOUNT.username)) managedAccountsCache.unshift({ ...ADMIN_ACCOUNT });
+    // FIX BUG KEDAP-KEDIP: hanya fetch sekali tanpa memicu infinite loop renderView()
 
-        if (currentTab === 'accounts' || currentTab === 'directory') renderView();
+    async function loadAccountsOnce(force = false) {
+
+        if (isLoadingAccounts) return;
+
+        if (accountsLoadedOnce && !force) return;
+
+        isLoadingAccounts = true;
+
+        try {
+
+            managedAccountsCache = db ? await fbGetCollection('accounts') : [{ ...ADMIN_ACCOUNT }];
+
+            if (!managedAccountsCache.some(a => a.username === ADMIN_ACCOUNT.username)) managedAccountsCache.unshift({ ...ADMIN_ACCOUNT });
+
+            accountsLoadedOnce = true;
+
+            if (currentTab === 'accounts' || currentTab === 'directory') renderView();
+
+        } finally {
+
+            isLoadingAccounts = false;
+
+        }
 
     }
+
+
 
     async function toggleAccountStatus(username, st) { const next = st === 'aktif' ? 'nonaktif' : 'aktif'; managedAccountsCache = managedAccountsCache.map(a => a.username === username ? { ...a, status: next } : a); await fbSetDoc('accounts', username, { username, status: next }); showToast(`Status @${username} diubah ke ${next}.`, 'success'); renderView(); }
 
@@ -2450,13 +3440,15 @@
 
         if (!db) return;
 
-        const [setSnap, gal, mat, tsk, cer, pay, stu, grd, att] = await Promise.all([
+        const [setSnap, gal, mat, tsk, cer, pay, stu, grd, att, liveDocs, liveHist, gScores] = await Promise.all([
 
             getDoc(doc(db, 'settings', 'main')), fbGetCollection('galleryItems'), fbGetCollection('materials'),
 
             fbGetCollection('assignments'), fbGetCollection('certificates'), fbGetCollection('payments'),
 
-            fbGetCollection('students'), fbGetCollection('grades'), fbGetCollection('attendanceLogs')
+            fbGetCollection('students'), fbGetCollection('grades'), fbGetCollection('attendanceLogs'),
+
+            fbGetCollection('liveClasses'), fbGetCollection('liveHistory'), fbGetCollection('gameScores')
 
         ]);
 
@@ -2466,7 +3458,13 @@
 
         appData.payments = pay; appData.students = stu; appData.grades = grd; appData.attendanceLogs = att;
 
-        saveData(); renderFooter(); applyRoleUI();
+        appData.liveHistory = liveHist; appData.gameScores = gScores;
+
+        liveDocs.forEach(d => { if (d.id === 'Bahasa Inggris' || d.id === 'Matematika') appData.liveClasses[d.id] = d; });
+
+        saveData(); renderFooter();
+
+        if (currentTab !== 'verify') applyRoleUI();
 
     }
 
@@ -2486,7 +3484,11 @@
 
         handleAddCertificate, openCertPreview, handleCreateStudentInvoice, uploadPaymentProof, openReceipt,
 
-        toggleAccountStatus, deleteAccount, handleSaveSettings, deleteDocItem, renderView
+        handleUpdateLiveClass, closeLiveSession, copyLiveLink,
+
+        startGame, joinOnlineRoom, speakWord, answerGame, stopGameLoop,
+
+        loadAccountsOnce, toggleAccountStatus, deleteAccount, handleSaveSettings, deleteDocItem, renderView
 
     });
 
@@ -2496,11 +3498,35 @@
 
         startRealtimeClock();
 
+        const params = new URLSearchParams(window.location.search);
+
+        const verifyId = params.get('verify');
+
+        await syncAllFromFirebase();
+
+        if (verifyId) {
+
+            verifyCertData = appData.certificates.find(c => String(c.id) === String(verifyId)) || null;
+
+            if (!verifyCertData && db) {
+
+                const snap = await getDoc(doc(db, 'certificates', verifyId));
+
+                if (snap.exists()) verifyCertData = { id: snap.id, ...snap.data() };
+
+            }
+
+            currentTab = 'verify';
+
+            renderView();
+
+            return;
+
+        }
+
         renderFooter();
 
         applyRoleUI();
-
-        await syncAllFromFirebase();
 
         ensureMonthlyInvoices();
 
