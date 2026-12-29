@@ -202,6 +202,56 @@
 
     .animate-view { animation: fadeUp 0.25s ease-out; }
 
+
+
+    /* Animasi Game Edukasi */
+
+    @keyframes gamePopIn {
+
+        0% { transform: scale(0.75) translateY(20px); opacity: 0; }
+
+        70% { transform: scale(1.05) translateY(-4px); opacity: 1; }
+
+        100% { transform: scale(1) translateY(0); opacity: 1; }
+
+    }
+
+    @keyframes gameFloat {
+
+        0%, 100% { transform: translateY(0px); }
+
+        50% { transform: translateY(-10px); }
+
+    }
+
+    @keyframes gameShake {
+
+        0%, 100% { transform: translateX(0); }
+
+        20%, 60% { transform: translateX(-8px); }
+
+        40%, 80% { transform: translateX(8px); }
+
+    }
+
+    @keyframes gameStarSpin {
+
+        0% { transform: scale(0.5) rotate(-25deg); opacity: 0; }
+
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+
+    }
+
+    .animate-game-pop { animation: gamePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .animate-game-float { animation: gameFloat 2.4s ease-in-out infinite; }
+
+    .animate-game-shake { animation: gameShake 0.4s ease-in-out; }
+
+    .animate-star-pop { animation: gameStarSpin 0.5s ease-out forwards; }
+
+
+
     @media print {
 
         body * { visibility: hidden; }
@@ -245,8 +295,6 @@
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-nav">
 
     <div class="h-1 rainbow-bar"></div>
-
-    <!-- Greeting & Info Bar -->
 
     <div id="header-greeting-bar" class="bg-by-ink text-white text-[11px] font-bold">
 
@@ -1922,13 +1970,135 @@
 
 
 
-    // --- GAME EDUKASI (5 MATH + 5 ENGLISH, SOLO / BOT / ONLINE ROOM / LEADERBOARD) ---
+    // --- GAME EDUKASI (SFX, ANIMASI, KARAKTER FACELESS & GENRE DINAMIS) ---
+
+    let gameAudioCtx = null;
+
+    let gameSoundOn = true;
+
+    let gameFinishedSummary = null;
+
+    let gameFeedbackAnim = '';
+
+
+
+    function getAudioCtx() {
+
+        if (!gameAudioCtx) {
+
+            const AC = window.AudioContext || window.webkitAudioContext;
+
+            if (AC) gameAudioCtx = new AC();
+
+        }
+
+        return gameAudioCtx;
+
+    }
+
+
+
+    function playTone(freq, duration = 0.15, type = 'sine', vol = 0.12, delay = 0) {
+
+        if (!gameSoundOn) return;
+
+        const ctx = getAudioCtx();
+
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+
+        const osc = ctx.createOscillator();
+
+        const gain = ctx.createGain();
+
+        osc.type = type;
+
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(vol, now);
+
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+
+        osc.stop(now + duration);
+
+    }
+
+
+
+    function sfxStart() {
+
+        playTone(392, 0.12, 'triangle', 0.15, 0);
+
+        playTone(523.25, 0.12, 'triangle', 0.15, 0.12);
+
+        playTone(659.25, 0.15, 'triangle', 0.15, 0.24);
+
+        playTone(783.99, 0.3, 'triangle', 0.18, 0.36);
+
+    }
+
+    function sfxCorrect() {
+
+        playTone(587.33, 0.1, 'sine', 0.14, 0);
+
+        playTone(880, 0.22, 'triangle', 0.16, 0.1);
+
+    }
+
+    function sfxWrong() {
+
+        playTone(220, 0.18, 'sawtooth', 0.1, 0);
+
+        playTone(170, 0.26, 'sawtooth', 0.1, 0.15);
+
+    }
+
+    function sfxFinish() {
+
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.15, i * 0.1));
+
+    }
+
+    function toggleGameSound() {
+
+        gameSoundOn = !gameSoundOn;
+
+        showToast(gameSoundOn ? 'Efek suara game aktif!' : 'Efek suara game dimatikan.', 'info');
+
+        renderView();
+
+    }
+
+    function facelessAvatarSVG(color = '#14B8A6', badge = 'P') {
+
+        return `<svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-md shrink-0" aria-hidden="true">
+
+            <circle cx="32" cy="19" r="11" fill="${color}"/>
+
+            <path d="M13 55 C13 38, 51 38, 51 55 Z" fill="${color}"/>
+
+            <circle cx="32" cy="46" r="7.5" fill="white" fill-opacity="0.92"/>
+
+            <text x="32" y="50" text-anchor="middle" font-size="10" font-weight="900" fill="${color}">${escapeHtml(badge)}</text>
+
+        </svg>`;
+
+    }
+
+
 
     let gameSubj = 'Matematika';
 
     let gameSelected = null;
 
-    let gameMode = 'solo'; // solo | bot | online
+    let gameMode = 'solo';
 
     let gameBotDiff = 'sedang';
 
@@ -1938,29 +2108,29 @@
 
     const MATH_GAMES = [
 
-        { id: 'm_calc', title: 'Kuis Cepat Berhitung', icon: 'fa-calculator', desc: 'Tambah, kurang, kali, dan bagi cepat.' },
+        { id: 'm_calc', genre: 'Arcade', title: 'Arcade Cepat Berhitung', icon: 'fa-gamepad', color: 'from-teal-500 to-cyan-500', desc: 'Tembak jawaban hitung cepat sebelum waktu habis!' },
 
-        { id: 'm_pattern', title: 'Tebak Pola Bilangan', icon: 'fa-arrow-up-1-9', desc: 'Cari angka yang hilang di deretan pola.' },
+        { id: 'm_pattern', genre: 'Maze & Lompat', title: 'Labirin Pola Bilangan', icon: 'fa-route', color: 'from-sky-500 to-blue-600', desc: 'Lompati rintangan dengan menebak angka pola yang tepat.' },
 
-        { id: 'm_compare', title: 'Lebih Besar / Kecil', icon: 'fa-scale-balanced', desc: 'Pilih simbol <, >, atau = dengan cepat.' },
+        { id: 'm_compare', genre: 'Racing / Sport', title: 'Balap Banding Angka', icon: 'fa-flag-checkered', color: 'from-orange-500 to-amber-500', desc: 'Pacu karaktermu dengan memilih simbol <, >, atau =!' },
 
-        { id: 'm_fraction', title: 'Pecahan & Desimal', icon: 'fa-chart-pie', desc: 'Cocokkan nilai pecahan sederhana.' },
+        { id: 'm_fraction', genre: 'Candy Cabinet', title: 'Candy Pecahan & Desimal', icon: 'fa-candy-cane', color: 'from-pink-500 to-rose-500', desc: 'Cocokkan pecahan manis ke nilai desimalnya.' },
 
-        { id: 'm_time', title: 'Tebak Jam & Waktu', icon: 'fa-clock', desc: 'Hitung selisih waktu dan jam.' }
+        { id: 'm_time', genre: 'Shooter', title: 'Space Time Shooter', icon: 'fa-rocket', color: 'from-purple-600 to-indigo-600', desc: 'Bidik jawaban jam & waktu yang tepat di angkasa.' }
 
     ];
 
     const ENG_GAMES = [
 
-        { id: 'e_match', title: 'Word Match (Tebak Arti)', icon: 'fa-language', desc: 'Cocokkan kosakata dengan artinya.' },
+        { id: 'e_match', genre: 'Candy Cabinet', title: 'Candy Word Match', icon: 'fa-candy-cane', color: 'from-pink-500 to-purple-500', desc: 'Cocokkan kosakata Inggris dengan artinya.' },
 
-        { id: 'e_scramble', title: 'Word Scramble (Susun)', icon: 'fa-shuffle', desc: 'Tebak kata dari huruf yang diacak.' },
+        { id: 'e_scramble', genre: 'Maze & Lompat', title: 'Jump & Scramble Word', icon: 'fa-shuffle', color: 'from-emerald-500 to-teal-600', desc: 'Susun huruf acak untuk membuka gerbang labirin.' },
 
-        { id: 'e_blank', title: 'Fill in the Blank', icon: 'fa-pen-to-square', desc: 'Lengkapi kalimat grammar sederhana.' },
+        { id: 'e_blank', genre: 'Racing / Sport', title: 'Grammar Turbo Race', icon: 'fa-car-side', color: 'from-orange-500 to-red-500', desc: 'Lengkapi kalimat agar karaktermu melaju kencang!' },
 
-        { id: 'e_listen', title: 'Listen & Guess', icon: 'fa-volume-high', desc: 'Dengarkan suara lalu tebak katanya!' },
+        { id: 'e_listen', genre: 'Shooter', title: 'Sound Target Shooter', icon: 'fa-volume-high', color: 'from-sky-500 to-indigo-500', desc: 'Dengarkan suara lalu tembak kata yang benar!' },
 
-        { id: 'e_syn', title: 'Synonym / Opposite', icon: 'fa-right-left', desc: 'Cari persamaan atau lawan kata.' }
+        { id: 'e_syn', genre: 'Arcade', title: 'Arcade Synonym Battle', icon: 'fa-right-left', color: 'from-violet-600 to-purple-600', desc: 'Tangkap persamaan atau lawan kata secepat kilat.' }
 
     ];
 
@@ -2148,25 +2318,41 @@
 
         if (gameState.active) return renderActiveGameScreen();
 
+        if (gameFinishedSummary) return renderGameResultScreen();
+
         const games = gameSubj === 'Matematika' ? MATH_GAMES : ENG_GAMES;
 
         const board = [...appData.gameScores].filter(s => s.subject === gameSubj).sort((a, b) => b.score - a.score).slice(0, 10);
 
         return `
 
-        <div class="space-y-6">
+        <div class="space-y-6 animate-game-pop">
 
             <div class="flex flex-wrap justify-between items-center gap-3">
 
-                <div>
+                <div class="flex items-center gap-3">
 
-                    <h2 class="font-display font-extrabold text-3xl text-by-ink"><i class="fa-solid fa-gamepad text-by-purple mr-1.5"></i> Game Edukasi</h2>
+                    ${facelessAvatarSVG('#7C3AED', 'G')}
 
-                    <p class="text-sm text-slate-600">Pilih mata pelajaran, pilih mode bermain (Solo, Bot, atau Battle Online), dan kejar Leaderboard!</p>
+                    <div>
+
+                        <h2 class="font-display font-extrabold text-3xl text-by-ink">Game Edukasi</h2>
+
+                        <p class="text-sm text-slate-600">Pilih arena game, mode bermain, dan kejar skor terbaikmu!</p>
+
+                    </div>
 
                 </div>
 
-                <div class="flex gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <button onclick="toggleGameSound()" class="px-3.5 py-2 rounded-full text-xs font-extrabold border bg-white hover:bg-slate-50">
+
+                        <i class="fa-solid ${gameSoundOn ? 'fa-volume-high text-by-teal' : 'fa-volume-xmark text-by-orange'} mr-1"></i>
+
+                        ${gameSoundOn ? 'Suara ON' : 'Suara OFF'}
+
+                    </button>
 
                     <button onclick="gameSubj='Matematika'; renderView();" class="px-4 py-2 rounded-full text-xs font-extrabold ${gameSubj === 'Matematika' ? 'bg-by-sky text-by-ink shadow' : 'bg-white border'}">Matematika (5)</button>
 
@@ -2184,7 +2370,7 @@
 
                 <button onclick="gameMode='solo'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'solo' ? 'bg-by-teal text-white' : 'bg-slate-100'}">Solo (Timer)</button>
 
-                <button onclick="gameMode='bot'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'bot' ? 'bg-by-purple text-white' : 'bg-slate-100'}">Battle Komputer (Yuna/Yuki Bot)</button>
+                <button onclick="gameMode='bot'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'bot' ? 'bg-by-purple text-white' : 'bg-slate-100'}">Battle Bot</button>
 
                 <button onclick="gameMode='online'; renderView();" class="px-3.5 py-1.5 rounded-full ${gameMode === 'online' ? 'bg-by-orange text-white' : 'bg-slate-100'}">Battle Online (Kode Room)</button>
 
@@ -2208,23 +2394,37 @@
 
 
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
                 ${games.map(g => `
 
-                <div class="bg-white p-5 rounded-3xl shadow-soft border-t-4 ${gameSubj === 'Matematika' ? 'border-by-sky' : 'border-by-teal'} flex flex-col justify-between gap-3">
+                <div class="bg-white rounded-3xl shadow-soft border overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
 
-                    <div>
+                    <div class="bg-gradient-to-r ${g.color} p-4 text-white flex items-center justify-between">
 
-                        <span class="w-10 h-10 rounded-xl ${gameSubj === 'Matematika' ? 'bg-by-sky-soft text-sky-700' : 'bg-by-teal-soft text-by-teal'} flex items-center justify-center text-lg mb-2"><i class="fa-solid ${g.icon}"></i></span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-extrabold uppercase tracking-wider">${g.genre}</span>
 
-                        <h4 class="font-display font-bold text-lg text-by-ink">${g.title}</h4>
-
-                        <p class="text-xs text-slate-600">${g.desc}</p>
+                        <i class="fa-solid ${g.icon} text-xl animate-game-float"></i>
 
                     </div>
 
-                    <button onclick="startGame('${g.id}','${g.title}')" class="w-full py-2 rounded-xl bg-by-ink hover:bg-by-teal text-white text-xs font-extrabold">Main Sekarang</button>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+
+                        <div>
+
+                            <h4 class="font-display font-bold text-lg text-by-ink">${g.title}</h4>
+
+                            <p class="text-xs text-slate-600 mt-1">${g.desc}</p>
+
+                        </div>
+
+                        <button onclick="startGame('${g.id}','${g.title}')" class="w-full py-2.5 rounded-xl bg-by-ink hover:bg-by-teal text-white text-xs font-extrabold shadow transition-colors">
+
+                            <i class="fa-solid fa-play mr-1"></i> Mulai Pertandingan
+
+                        </button>
+
+                    </div>
 
                 </div>`).join('')}
 
@@ -2255,6 +2455,12 @@
     async function startGame(gameId, gameTitle) {
 
         stopGameLoop();
+
+        gameFinishedSummary = null;
+
+        gameFeedbackAnim = '';
+
+        sfxStart();
 
         gameSelected = { id: gameId, title: gameTitle };
 
@@ -2315,6 +2521,10 @@
         if (!snap.exists()) return showToast('Room tidak ditemukan.', 'error');
 
         const d = snap.data();
+
+        gameFinishedSummary = null;
+
+        sfxStart();
 
         gameSubj = d.subject; gameSelected = { id: d.gameId, title: d.gameTitle }; gameMode = 'online';
 
@@ -2386,27 +2596,35 @@
 
         if (!q) return '';
 
+        const progressPct = Math.round(((gameState.idx) / gameState.questions.length) * 100);
+
         return `
 
-        <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-soft border p-6 sm:p-8 space-y-6">
+        <div id="game-arena-card" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-soft border p-6 sm:p-8 space-y-6 animate-game-pop ${gameFeedbackAnim}">
 
-            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+            <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-4">
 
-                <div>
+                <div class="flex items-center gap-3">
 
-                    <h3 class="font-display font-extrabold text-xl text-by-ink">${escapeHtml(gameSelected?.title || '')}</h3>
+                    ${facelessAvatarSVG('#14B8A6', '1')}
 
-                    <p class="text-xs text-slate-500">Soal ${gameState.idx + 1} / ${gameState.questions.length} ${gameState.roomCode ? `• Kode Room: <b class="text-by-orange font-mono">${gameState.roomCode}</b>` : ''}</p>
+                    <div>
+
+                        <h3 class="font-display font-extrabold text-xl text-by-ink">${escapeHtml(gameSelected?.title || '')}</h3>
+
+                        <p class="text-xs text-slate-500">Soal ${gameState.idx + 1} / ${gameState.questions.length} ${gameState.roomCode ? `• Room: <b class="text-by-orange font-mono">${gameState.roomCode}</b>` : ''}</p>
+
+                    </div>
 
                 </div>
 
-                <div class="flex items-center gap-2 text-xs font-extrabold">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
 
                     <span class="px-3 py-1 rounded-full bg-by-orange-soft text-by-orange" id="game-timer">${gameState.timeLeft}s</span>
 
                     <span class="px-3 py-1 rounded-full bg-by-teal-soft text-by-teal">Skor: ${gameState.score}</span>
 
-                    ${gameMode === 'bot' ? `<span id="game-bot-score" class="px-3 py-1 rounded-full bg-by-purple-soft text-by-purple">Bot (${gameBotDiff}): ${gameState.botScore}</span>` : ''}
+                    ${gameMode === 'bot' ? `<span id="game-bot-score" class="px-3 py-1 rounded-full bg-by-purple-soft text-by-purple">Bot: ${gameState.botScore}</span>` : ''}
 
                     ${gameMode === 'online' ? `<span id="game-opp-score" class="px-3 py-1 rounded-full bg-by-sky-soft text-by-ink">${escapeHtml(gameState.oppName)}: ${gameState.oppScore}</span>` : ''}
 
@@ -2414,9 +2632,15 @@
 
             </div>
 
-            <div class="text-center py-4 space-y-3">
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
 
-                <p class="font-display font-extrabold text-2xl sm:text-3xl text-by-ink">${escapeHtml(q.q)}</p>
+                <div class="h-full rainbow-bar transition-all duration-300" style="width: ${progressPct}%"></div>
+
+            </div>
+
+            <div class="text-center py-4 space-y-3 bg-gradient-to-b from-by-cream to-white rounded-2xl border border-slate-100 px-4">
+
+                <p class="font-display font-extrabold text-2xl sm:text-3xl text-by-ink animate-game-float">${escapeHtml(q.q)}</p>
 
                 ${q.speak ? `<button onclick="speakWord('${escapeHtml(q.speak)}')" class="px-5 py-2 rounded-full bg-by-purple text-white text-xs font-extrabold shadow"><i class="fa-solid fa-volume-high mr-1"></i> Putar Suara</button>` : ''}
 
@@ -2424,11 +2648,63 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-                ${q.opts.map(opt => `<button onclick="answerGame('${escapeHtml(opt)}')" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-by-teal hover:bg-by-teal-soft font-extrabold text-base text-by-ink transition-all">${escapeHtml(opt)}</button>`).join('')}
+                ${q.opts.map(opt => `<button onclick="answerGame('${escapeHtml(opt)}')" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-by-teal hover:bg-by-teal-soft font-extrabold text-base text-by-ink transition-all active:scale-95">${escapeHtml(opt)}</button>`).join('')}
 
             </div>
 
-            <div class="text-right"><button onclick="stopGameLoop(); renderView();" class="text-xs font-bold text-slate-400 hover:text-by-orange">Keluar Game</button></div>
+            <div class="flex justify-between items-center pt-2">
+
+                <button onclick="toggleGameSound()" class="text-xs font-bold text-slate-500 hover:text-by-teal"><i class="fa-solid ${gameSoundOn ? 'fa-volume-high' : 'fa-volume-xmark'} mr-1"></i>${gameSoundOn ? 'Suara Aktif' : 'Suara Mati'}</button>
+
+                <button onclick="stopGameLoop(); gameFinishedSummary = null; renderView();" class="text-xs font-bold text-slate-400 hover:text-by-orange">Keluar Pertandingan</button>
+
+            </div>
+
+        </div>`;
+
+    }
+
+
+
+    function renderGameResultScreen() {
+
+        const s = gameFinishedSummary;
+
+        if (!s) return '';
+
+        return `
+
+        <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-soft border p-8 text-center space-y-5 animate-game-pop">
+
+            <div class="flex justify-center gap-3 animate-star-pop">
+
+                ${facelessAvatarSVG('#14B8A6', '★')}
+
+                ${s.mode !== 'solo' ? facelessAvatarSVG('#7C3AED', 'B') : ''}
+
+            </div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-by-purple-soft text-by-purple text-xs font-extrabold uppercase">Pertandingan Selesai</span>
+
+            <h3 class="font-display font-extrabold text-3xl text-by-ink">${escapeHtml(s.headline)}</h3>
+
+            <p class="text-sm text-slate-600">${escapeHtml(s.gameTitle)} (${escapeHtml(s.subject)})</p>
+
+            <div class="py-4 px-6 rounded-2xl bg-by-cream border inline-block">
+
+                <p class="text-xs font-bold text-slate-500 uppercase">Skor Akhir Kamu</p>
+
+                <p class="font-display font-extrabold text-4xl text-by-teal">${s.score}</p>
+
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+
+                <button onclick="gameFinishedSummary = null; startGame('${escapeHtml(s.gameId)}','${escapeHtml(s.gameTitle)}');" class="px-6 py-2.5 rounded-xl bg-by-teal hover:bg-by-ink text-white text-xs font-extrabold shadow">Main Lagi</button>
+
+                <button onclick="gameFinishedSummary = null; renderView();" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-by-ink text-xs font-extrabold">Kembali ke Daftar Game</button>
+
+            </div>
 
         </div>`;
 
@@ -2448,15 +2724,25 @@
 
             gameState.score += 10 + (gameState.streak >= 3 ? 5 : 0);
 
+            gameFeedbackAnim = 'animate-game-pop';
+
+            sfxCorrect();
+
             showToast(`Benar! ${gameState.streak >= 3 ? 'Combo +5!' : '+10'}`, 'success');
 
         } else {
 
             gameState.streak = 0;
 
+            gameFeedbackAnim = 'animate-game-shake';
+
+            sfxWrong();
+
             showToast(`Kurang tepat! Jawaban: ${q.a}`, 'error');
 
         }
+
+        setTimeout(() => { gameFeedbackAnim = ''; }, 450);
 
         if (gameMode === 'online' && gameState.roomCode && db) {
 
@@ -2484,19 +2770,25 @@
 
         const oppName = gameState.oppName;
 
+        const gId = gameSelected?.id || '';
+
+        const gTitle = gameSelected?.title || '';
+
         stopGameLoop();
 
-        const rec = { id: 'GS-' + Date.now(), subject: gameSubj, gameTitle: gameSelected?.title || '', playerName: currentUser?.nama || 'Pemain', score: finalScore, date: formatToday() };
+        sfxFinish();
+
+        const rec = { id: 'GS-' + Date.now(), subject: gameSubj, gameTitle: gTitle, playerName: currentUser?.nama || 'Pemain', score: finalScore, date: formatToday() };
 
         appData.gameScores.unshift(rec); saveData(); await fbSetDoc('gameScores', rec.id, rec);
 
-        let vsMsg = '';
+        let headline = 'Kerja Bagus!';
 
-        if (gameMode === 'bot') vsMsg = finalScore >= botScore ? `Kamu Menang vs Bot (${botScore})!` : `Bot Menang (${botScore}), coba lagi ya!`;
+        if (gameMode === 'bot') headline = finalScore >= botScore ? `Kamu Menang vs Bot (${botScore})!` : `Bot Menang (${botScore}), coba lagi ya!`;
 
-        if (gameMode === 'online') vsMsg = finalScore >= oppScore ? `Kamu Menang vs ${oppName} (${oppScore})!` : `${oppName} Menang (${oppScore})!`;
+        if (gameMode === 'online') headline = finalScore >= oppScore ? `Kamu Menang vs ${oppName} (${oppScore})!` : `${oppName} Menang (${oppScore})!`;
 
-        showToast(`Selesai! Skor: ${finalScore}. ${vsMsg}`, 'info');
+        gameFinishedSummary = { gameId: gId, gameTitle: gTitle, subject: gameSubj, score: finalScore, mode: gameMode, headline };
 
         renderView();
 
@@ -2966,13 +3258,21 @@
 
 
 
+    // --- ABSENSI (DROPDOWN OTOMATIS SESUAI PROGRAM) ---
+
     function setAttTab(tab) { attTab = tab; renderView(); }
 
     function renderAttendanceView() {
 
         const logs = appData.attendanceLogs.filter(a => a.subject === attTab);
 
-        const students = appData.students.filter(s => s.subject === attTab || s.subject === 'Bundling');
+        const students = appData.students.filter(s =>
+
+            (s.subject === attTab || s.subject === 'Bundling') &&
+
+            String(s.status || 'Aktif').toLowerCase() === 'aktif'
+
+        );
 
         return `
 
@@ -2980,13 +3280,13 @@
 
             <div class="flex flex-wrap justify-between items-center gap-3">
 
-                <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Absensi Pembelajaran</h2><p class="text-sm text-slate-600">Rekap Hadir, Izin, Sakit, dan Alpha terpisah per program.</p></div>
+                <div><h2 class="font-display font-extrabold text-3xl text-by-ink">Absensi Pembelajaran</h2><p class="text-sm text-slate-600">Pilih nama siswa yang terdaftar otomatis sesuai program pembelajaran.</p></div>
 
                 <div class="flex gap-2">
 
-                    <button type="button" onclick="setAttTab('Bahasa Inggris')" class="px-4 py-2 rounded-full text-xs font-extrabold ${attTab === 'Bahasa Inggris' ? 'bg-by-teal text-white' : 'bg-white border'}">Bahasa Inggris</button>
+                    <button type="button" onclick="setAttTab('Bahasa Inggris')" class="px-4 py-2 rounded-full text-xs font-extrabold ${attTab === 'Bahasa Inggris' ? 'bg-by-teal text-white shadow' : 'bg-white border'}">Bahasa Inggris</button>
 
-                    <button type="button" onclick="setAttTab('Matematika')" class="px-4 py-2 rounded-full text-xs font-extrabold ${attTab === 'Matematika' ? 'bg-by-sky text-by-ink' : 'bg-white border'}">Matematika</button>
+                    <button type="button" onclick="setAttTab('Matematika')" class="px-4 py-2 rounded-full text-xs font-extrabold ${attTab === 'Matematika' ? 'bg-by-sky text-by-ink shadow' : 'bg-white border'}">Matematika</button>
 
                 </div>
 
@@ -2996,13 +3296,21 @@
 
                 <input type="date" id="att-date" required value="${formatToday()}" class="px-3 py-2 text-xs rounded-xl border">
 
-                <input type="text" id="att-student" list="att-stu-list" required placeholder="Nama Siswa" class="px-3 py-2 text-xs rounded-xl border">
+                <select id="att-student" required class="px-3 py-2 text-xs rounded-xl border bg-white font-bold text-by-ink">
 
-                <datalist id="att-stu-list">${students.map(s => `<option value="${escapeHtml(s.name)}">`).join('')}</datalist>
+                    <option value="">-- Pilih Nama Siswa (${attTab}) --</option>
 
-                <select id="att-status" class="px-3 py-2 text-xs rounded-xl border bg-white"><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option><option value="Alpha">Alpha</option></select>
+                    ${students.length
 
-                <button type="submit" class="px-4 py-2 rounded-xl bg-by-teal text-white text-xs font-extrabold">Simpan Absensi</button>
+                        ? students.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (${escapeHtml(s.subject)})</option>`).join('')
+
+                        : `<option value="" disabled>Belum ada siswa terdaftar di program ini</option>`}
+
+                </select>
+
+                <select id="att-status" class="px-3 py-2 text-xs rounded-xl border bg-white font-bold"><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option><option value="Alpha">Alpha</option></select>
+
+                <button type="submit" class="px-4 py-2 rounded-xl bg-by-teal hover:bg-by-ink text-white text-xs font-extrabold transition-colors">Simpan Absensi</button>
 
             </form>
 
@@ -3026,7 +3334,11 @@
 
         e.preventDefault();
 
-        const a = { id: 'ATT-' + Date.now(), subject: attTab, date: document.getElementById('att-date').value, studentName: document.getElementById('att-student').value.trim(), status: document.getElementById('att-status').value };
+        const studentName = document.getElementById('att-student').value;
+
+        if (!studentName) return showToast('Pilih nama siswa terlebih dahulu!', 'error');
+
+        const a = { id: 'ATT-' + Date.now(), subject: attTab, date: document.getElementById('att-date').value, studentName, status: document.getElementById('att-status').value };
 
         appData.attendanceLogs.unshift(a); saveData(); await fbSetDoc('attendanceLogs', a.id, a); showToast('Absensi tersimpan!', 'success'); renderView();
 
@@ -3384,8 +3696,6 @@
 
 
 
-    // FIX BUG KEDAP-KEDIP: hanya fetch sekali tanpa memicu infinite loop renderView()
-
     async function loadAccountsOnce(force = false) {
 
         if (isLoadingAccounts) return;
@@ -3486,7 +3796,7 @@
 
         handleUpdateLiveClass, closeLiveSession, copyLiveLink,
 
-        startGame, joinOnlineRoom, speakWord, answerGame, stopGameLoop,
+        startGame, joinOnlineRoom, speakWord, answerGame, stopGameLoop, toggleGameSound,
 
         loadAccountsOnce, toggleAccountStatus, deleteAccount, handleSaveSettings, deleteDocItem, renderView
 
