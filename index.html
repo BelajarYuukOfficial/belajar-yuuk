@@ -242,6 +242,24 @@
 
     }
 
+    @keyframes heroJump {
+
+        0% { transform: translateY(0) scale(1); }
+
+        45% { transform: translateY(-28px) scale(1.12); }
+
+        100% { transform: translateY(0) scale(1); }
+
+    }
+
+    @keyframes projectileFly {
+
+        0% { left: 10%; opacity: 1; transform: scale(0.8); }
+
+        100% { left: 82%; opacity: 0; transform: scale(1.4); }
+
+    }
+
     .animate-game-pop { animation: gamePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .animate-game-float { animation: gameFloat 2.4s ease-in-out infinite; }
@@ -249,6 +267,24 @@
     .animate-game-shake { animation: gameShake 0.4s ease-in-out; }
 
     .animate-star-pop { animation: gameStarSpin 0.5s ease-out forwards; }
+
+    .animate-hero-jump { animation: heroJump 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .animate-projectile {
+
+        position: absolute;
+
+        top: 38%;
+
+        font-size: 22px;
+
+        animation: projectileFly 0.45s ease-out forwards;
+
+        pointer-events: none;
+
+        z-index: 20;
+
+    }
 
 
 
@@ -263,6 +299,18 @@
             linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
 
             linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+
+    }
+
+    .arena-track-bg {
+
+        background-size: 32px 32px;
+
+        background-image:
+
+            linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
 
     }
 
@@ -1986,7 +2034,7 @@
 
 
 
-    // --- GAME EDUKASI (GAYA ZEP QUIZ + PERBAIKAN TOMBOL GLOBAL) ---
+    // --- GAME EDUKASI (ARENA 2D INTERAKTIF GAYA ZEP QUIZ) ---
 
     let gameAudioCtx = null;
 
@@ -1995,6 +2043,24 @@
     let gameFinishedSummary = null;
 
     let gameFeedbackAnim = '';
+
+    let gameStage = 1;
+
+    let gamePlayerJump = false;
+
+    let gameShowProjectile = false;
+
+
+
+    const ARENA_THEMES = [
+
+        { name: 'Arena 1: Gerbang Awal', bg: 'from-sky-200 via-cyan-100 to-teal-100', ground: 'bg-emerald-500/80' },
+
+        { name: 'Arena 2: Zona Tantangan', bg: 'from-amber-200 via-orange-100 to-yellow-100', ground: 'bg-amber-600/80' },
+
+        { name: 'Arena 3: Puncak Juara', bg: 'from-purple-200 via-indigo-100 to-pink-100', ground: 'bg-purple-600/80' }
+
+    ];
 
 
 
@@ -2120,7 +2186,7 @@
 
     let gameBotDiff = 'sedang';
 
-    let gameState = { active: false, questions: [], idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Lawan', streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: '', unsub: null };
+    let gameState = { active: false, questions: [], idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Lawan', streak: 0, timeLeft: 90, timerId: null, botId: null, roomCode: '', unsub: null };
 
 
 
@@ -2582,13 +2648,19 @@
 
         gameFeedbackAnim = '';
 
+        gameStage = 1;
+
+        gamePlayerJump = false;
+
+        gameShowProjectile = false;
+
         sfxStart();
 
         gameSelected = { id: gameId, title: gameTitle };
 
         const questions = generateQuestions(gameId, 10);
 
-        gameState = { active: true, questions, idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Lawan', streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: '', unsub: null };
+        gameState = { active: true, questions, idx: 0, score: 0, botScore: 0, oppScore: 0, oppName: 'Lawan', streak: 0, timeLeft: 90, timerId: null, botId: null, roomCode: '', unsub: null };
 
 
 
@@ -2646,11 +2718,17 @@
 
         gameFinishedSummary = null;
 
+        gameStage = 1;
+
+        gamePlayerJump = false;
+
+        gameShowProjectile = false;
+
         sfxStart();
 
         gameSubj = d.subject; gameSelected = { id: d.gameId, title: d.gameTitle }; gameMode = 'online';
 
-        gameState = { active: true, questions: d.questions, idx: 0, score: 0, botScore: 0, oppScore: d.p1Score || 0, oppName: d.p1Name, streak: 0, timeLeft: 60, timerId: null, botId: null, roomCode: code, isP2: true, unsub: null };
+        gameState = { active: true, questions: d.questions, idx: 0, score: 0, botScore: 0, oppScore: d.p1Score || 0, oppName: d.p1Name, streak: 0, timeLeft: 90, timerId: null, botId: null, roomCode: code, isP2: true, unsub: null };
 
         await fbSetDoc('gameRooms', code, { p2Name: currentUser?.nama || 'Pemain 2', p2Score: 0 });
 
@@ -2686,7 +2764,7 @@
 
             const tEl = document.getElementById('game-timer');
 
-            if (tEl) tEl.textContent = gameState.timeLeft + 's';
+            if (tEl) tEl.innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${gameState.timeLeft}s`;
 
             if (gameState.timeLeft <= 0) finishGame();
 
@@ -2718,23 +2796,47 @@
 
         if (!q) return '';
 
-        const progressPct = Math.round(((gameState.idx) / gameState.questions.length) * 100);
+
+
+        const totalQ = gameState.questions.length;
+
+        const playerPct = Math.min(86, Math.round((gameState.idx / totalQ) * 84));
+
+        const rivalScore = gameMode === 'bot' ? gameState.botScore : gameMode === 'online' ? gameState.oppScore : 0;
+
+        const rivalPct = Math.min(86, Math.round((rivalScore / (totalQ * 10)) * 84));
+
+        const themeIdx = Math.min(ARENA_THEMES.length - 1, gameStage - 1);
+
+        const arena = ARENA_THEMES[themeIdx];
+
+        const mapObj = (gameSubj === 'Matematika' ? MATH_GAMES : ENG_GAMES).find(g => g.id === gameSelected?.id);
+
+        const mapIcon = mapObj?.icon || 'fa-flag-checkered';
+
+
 
         return `
 
-        <div id="game-arena-card" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-soft border p-6 sm:p-8 space-y-6 animate-game-pop ${gameFeedbackAnim}">
+        <div id="game-arena-card" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-soft border overflow-hidden animate-game-pop ${gameFeedbackAnim}">
 
-            <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-4">
+            <!-- Top Bar HUD -->
 
-                <div class="flex items-center gap-3">
+            <div class="px-5 py-3.5 bg-by-ink text-white flex flex-wrap justify-between items-center gap-3">
 
-                    ${facelessAvatarSVG('#14B8A6', '1')}
+                <div class="flex items-center gap-2.5">
+
+                    <span class="w-9 h-9 rounded-xl bg-by-purple flex items-center justify-center text-sm shadow">
+
+                        <i class="fa-solid ${mapIcon}"></i>
+
+                    </span>
 
                     <div>
 
-                        <h3 class="font-display font-extrabold text-xl text-by-ink">${escapeHtml(gameSelected?.title || '')}</h3>
+                        <h3 class="font-display font-extrabold text-base leading-tight">${escapeHtml(gameSelected?.title || '')}</h3>
 
-                        <p class="text-xs text-slate-500">Soal ${gameState.idx + 1} / ${gameState.questions.length} ${gameState.roomCode ? `• Room: <b class="text-by-orange font-mono">${gameState.roomCode}</b>` : ''}</p>
+                        <p class="text-[11px] text-white/75">${arena.name} • Soal ${gameState.idx + 1}/${totalQ} ${gameState.roomCode ? `• Room <b class="text-by-orange">${gameState.roomCode}</b>` : ''}</p>
 
                     </div>
 
@@ -2742,43 +2844,135 @@
 
                 <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
 
-                    <span class="px-3 py-1 rounded-full bg-by-orange-soft text-by-orange" id="game-timer">${gameState.timeLeft}s</span>
+                    <span class="px-3 py-1 rounded-full bg-by-orange text-white" id="game-timer"><i class="fa-regular fa-clock mr-1"></i>${gameState.timeLeft}s</span>
 
-                    <span class="px-3 py-1 rounded-full bg-by-teal-soft text-by-teal">Skor: ${gameState.score}</span>
+                    <span class="px-3 py-1 rounded-full bg-by-teal text-white">Skor: ${gameState.score}</span>
 
-                    ${gameMode === 'bot' ? `<span id="game-bot-score" class="px-3 py-1 rounded-full bg-by-purple-soft text-by-purple">Bot (${gameBotDiff}): ${gameState.botScore}</span>` : ''}
+                    ${gameMode === 'bot' ? `<span id="game-bot-score" class="px-3 py-1 rounded-full bg-by-purple text-white">Bot (${gameBotDiff}): ${gameState.botScore}</span>` : ''}
 
-                    ${gameMode === 'online' ? `<span id="game-opp-score" class="px-3 py-1 rounded-full bg-by-sky-soft text-by-ink">${escapeHtml(gameState.oppName)}: ${gameState.oppScore}</span>` : ''}
+                    ${gameMode === 'online' ? `<span id="game-opp-score" class="px-3 py-1 rounded-full bg-by-sky text-by-ink">${escapeHtml(gameState.oppName)}: ${gameState.oppScore}</span>` : ''}
 
                 </div>
 
             </div>
 
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
 
-                <div class="h-full rainbow-bar transition-all duration-300" style="width: ${progressPct}%"></div>
+
+            <!-- 2D Interactive Arena Stage -->
+
+            <div class="relative h-44 bg-gradient-to-b ${arena.bg} arena-track-bg border-b-4 border-white/70 overflow-hidden px-4 pt-3">
+
+                <div class="flex justify-between items-center mb-1">
+
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-extrabold text-by-ink shadow-sm">
+
+                        <i class="fa-solid fa-fire text-by-orange mr-1"></i>Streak: ${gameState.streak}
+
+                    </span>
+
+                    <span class="px-2.5 py-0.5 rounded-full bg-by-ink/80 text-white text-[10px] font-extrabold">
+
+                        Stage ${gameStage} / 3
+
+                    </span>
+
+                </div>
+
+
+
+                ${gameShowProjectile ? `<div class="animate-projectile">⚡</div>` : ''}
+
+
+
+                <!-- Garis Finish -->
+
+                <div class="absolute right-4 bottom-4 top-8 w-3 rounded-full bg-white/90 border-2 border-dashed border-by-orange flex flex-col items-center justify-center shadow">
+
+                    <i class="fa-solid fa-flag-checkered text-by-orange text-sm -rotate-12 bg-white rounded-full p-1 shadow"></i>
+
+                </div>
+
+
+
+                <!-- Karakter Pemain (P1) -->
+
+                <div class="absolute bottom-5 transition-all duration-500 ease-out flex flex-col items-center z-10 ${gamePlayerJump ? 'animate-hero-jump' : ''}" style="left: ${4 + playerPct}%">
+
+                    <span class="px-2 py-0.5 rounded-full bg-by-teal text-white text-[9px] font-extrabold shadow mb-0.5">KAMU</span>
+
+                    ${facelessAvatarSVG('#14B8A6', '1')}
+
+                </div>
+
+
+
+                <!-- Karakter Lawan (Bot / Online) -->
+
+                ${gameMode !== 'solo' ? `
+
+                <div class="absolute bottom-14 transition-all duration-500 ease-out flex flex-col items-center opacity-90" style="left: ${4 + rivalPct}%">
+
+                    <span class="px-2 py-0.5 rounded-full bg-by-purple text-white text-[9px] font-extrabold shadow mb-0.5">${gameMode === 'bot' ? 'BOT' : 'LAWAN'}</span>
+
+                    ${facelessAvatarSVG('#7C3AED', 'B')}
+
+                </div>` : ''}
+
+
+
+                <div class="absolute bottom-0 left-0 right-0 h-5 ${arena.ground} border-t-2 border-white/60"></div>
 
             </div>
 
-            <div class="text-center py-6 space-y-3 bg-gradient-to-b from-by-cream to-white zep-grid-bg rounded-2xl border border-slate-100 px-4">
 
-                <p class="font-display font-extrabold text-2xl sm:text-3xl text-by-ink animate-game-float">${escapeHtml(q.q)}</p>
 
-                ${q.speak ? `<button type="button" onclick="speakWord('${escapeHtml(q.speak)}')" class="px-5 py-2 rounded-full bg-by-purple text-white text-xs font-extrabold shadow"><i class="fa-solid fa-volume-high mr-1"></i> Putar Suara</button>` : ''}
+            <!-- Panel Tantangan & Tombol Aksi -->
 
-            </div>
+            <div class="p-5 sm:p-6 space-y-5 bg-white">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="text-center py-4 px-4 rounded-2xl bg-by-cream border border-slate-200/80 space-y-2.5">
 
-                ${q.opts.map(opt => `<button type="button" onclick="answerGame('${escapeHtml(opt)}')" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-by-teal hover:bg-by-teal-soft font-extrabold text-base text-by-ink transition-all active:scale-95">${escapeHtml(opt)}</button>`).join('')}
+                    <p class="font-display font-extrabold text-2xl sm:text-3xl text-by-ink">${escapeHtml(q.q)}</p>
 
-            </div>
+                    ${q.speak ? `<button type="button" onclick="speakWord('${escapeHtml(q.speak)}')" class="px-4 py-1.5 rounded-full bg-by-purple text-white text-xs font-extrabold shadow"><i class="fa-solid fa-volume-high mr-1"></i> Putar Suara</button>` : ''}
 
-            <div class="flex justify-between items-center pt-2">
+                </div>
 
-                <button type="button" onclick="toggleGameSound()" class="text-xs font-bold text-slate-500 hover:text-by-teal"><i class="fa-solid ${gameSoundOn ? 'fa-volume-high' : 'fa-volume-xmark'} mr-1"></i>${gameSoundOn ? 'Suara Aktif' : 'Suara Mati'}</button>
 
-                <button type="button" onclick="stopGameLoop(); gameFinishedSummary = null; renderView();" class="text-xs font-bold text-slate-400 hover:text-by-orange">Keluar Pertandingan</button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                    ${q.opts.map(opt => `
+
+                        <button type="button" onclick="answerGame('${escapeHtml(opt)}')"
+
+                            class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-by-teal hover:bg-by-teal-soft font-extrabold text-base text-by-ink shadow-sm transition-all active:scale-95">
+
+                            ${escapeHtml(opt)}
+
+                        </button>
+
+                    `).join('')}
+
+                </div>
+
+
+
+                <div class="flex justify-between items-center pt-1 text-xs font-bold">
+
+                    <button type="button" onclick="toggleGameSound()" class="text-slate-500 hover:text-by-teal">
+
+                        <i class="fa-solid ${gameSoundOn ? 'fa-volume-high' : 'fa-volume-xmark'} mr-1"></i>${gameSoundOn ? 'Suara Aktif' : 'Suara Mati'}
+
+                    </button>
+
+                    <button type="button" onclick="stopGameLoop(); gameFinishedSummary = null; renderView();" class="text-slate-400 hover:text-by-orange">
+
+                        Keluar Arena
+
+                    </button>
+
+                </div>
 
             </div>
 
@@ -2840,31 +3034,41 @@
 
         if (!q) return;
 
+
+
         if (String(ans) === String(q.a)) {
 
             gameState.streak++;
 
             gameState.score += 10 + (gameState.streak >= 3 ? 5 : 0);
 
-            gameFeedbackAnim = 'animate-game-pop';
+            gamePlayerJump = true;
+
+            gameShowProjectile = true;
+
+            gameFeedbackAnim = '';
 
             sfxCorrect();
 
-            showToast(`Benar! ${gameState.streak >= 3 ? 'Combo +5!' : '+10'}`, 'success');
+            showToast(`Maju! ${gameState.streak >= 3 ? 'Combo +5!' : '+10 Poin'}`, 'success');
 
         } else {
 
             gameState.streak = 0;
 
+            gamePlayerJump = false;
+
+            gameShowProjectile = false;
+
             gameFeedbackAnim = 'animate-game-shake';
 
             sfxWrong();
 
-            showToast(`Kurang tepat! Jawaban: ${q.a}`, 'error');
+            showToast(`Meleset! Jawaban benar: ${q.a}`, 'error');
 
         }
 
-        setTimeout(() => { gameFeedbackAnim = ''; }, 450);
+
 
         if (gameMode === 'online' && gameState.roomCode && db) {
 
@@ -2874,9 +3078,37 @@
 
         }
 
+
+
         gameState.idx++;
 
-        if (gameState.idx >= gameState.questions.length) finishGame(); else renderView();
+        const nextStage = gameState.idx >= 7 ? 3 : gameState.idx >= 4 ? 2 : 1;
+
+        if (nextStage > gameStage && gameState.idx < gameState.questions.length) {
+
+            gameStage = nextStage;
+
+            showToast(`🎉 Naik ke ${ARENA_THEMES[gameStage - 1].name}!`, 'info');
+
+        }
+
+
+
+        setTimeout(() => {
+
+            gamePlayerJump = false;
+
+            gameShowProjectile = false;
+
+            gameFeedbackAnim = '';
+
+        }, 450);
+
+
+
+        if (gameState.idx >= gameState.questions.length) finishGame();
+
+        else renderView();
 
     }
 
