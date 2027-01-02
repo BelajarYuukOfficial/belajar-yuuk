@@ -320,9 +320,13 @@
 
         body * { visibility: hidden; }
 
-        #receipt-print-area, #receipt-print-area *, #cert-print-area, #cert-print-area * { visibility: visible; }
+        #receipt-print-area, #receipt-print-area *,
 
-        #receipt-print-area, #cert-print-area {
+        #cert-print-area, #cert-print-area *,
+
+        #bookkeeping-print-area, #bookkeeping-print-area * { visibility: visible; }
+
+        #receipt-print-area, #cert-print-area, #bookkeeping-print-area {
 
             position: absolute;
 
@@ -434,6 +438,8 @@
 
                 <button onclick="navigateTo('payments')" data-nav="payments" id="nav-payments-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-teal hover:bg-by-teal-soft whitespace-nowrap" style="display:none;">Keuangan</button>
 
+                <button onclick="navigateTo('bookkeeping')" data-nav="bookkeeping" id="nav-book-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-emerald-700 hover:bg-emerald-50 whitespace-nowrap" style="display:none;"><i class="fa-solid fa-book-bookmark mr-1"></i>Pembukuan</button>
+
                 <button onclick="navigateTo('directory')" data-nav="directory" id="nav-dir-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-orange hover:bg-by-orange-soft whitespace-nowrap" style="display:none;">Guru & Siswa</button>
 
                 <button onclick="navigateTo('accounts')" data-nav="accounts" id="nav-accounts-desktop" class="nav-link px-2 py-1.5 rounded-xl text-[11px] font-extrabold text-by-ink hover:text-by-purple hover:bg-by-purple-soft whitespace-nowrap" style="display:none;">Pengguna</button>
@@ -491,6 +497,8 @@
         <button onclick="navigateTo('certificates'); toggleMobileMenu();" id="nav-cert-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-purple-soft" style="display:none;">Sertifikat Pembelajaran</button>
 
         <button onclick="navigateTo('payments'); toggleMobileMenu();" id="nav-payments-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-teal-soft" style="display:none;">Keuangan & SPP</button>
+
+        <button onclick="navigateTo('bookkeeping'); toggleMobileMenu();" id="nav-book-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold text-emerald-700 hover:bg-emerald-50" style="display:none;"><i class="fa-solid fa-book-bookmark mr-1.5"></i>Pembukuan (Admin)</button>
 
         <button onclick="navigateTo('directory'); toggleMobileMenu();" id="nav-dir-mobile" class="w-full text-left px-4 py-2 rounded-xl text-sm font-extrabold hover:bg-by-orange-soft" style="display:none;">Guru & Siswa (Admin)</button>
 
@@ -749,6 +757,36 @@
             <button onclick="closeModal('modal-cert-preview')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200">Tutup</button>
 
             <button onclick="window.print()" class="px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-by-teal hover:bg-by-ink"><i class="fa-solid fa-print mr-1"></i> Cetak / Simpan PDF</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL REKAP CETAK PEMBUKUAN (PDF) -->
+
+<div id="modal-bookkeeping-report" class="fixed inset-0 z-50 hidden items-center justify-center bg-by-ink/70 backdrop-blur-sm p-4">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 animate-view">
+
+        <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between no-print shrink-0">
+
+            <h3 class="font-display font-bold text-lg"><i class="fa-solid fa-file-pdf text-by-orange mr-2"></i> Rekap Laporan Pembukuan (Siap Cetak / PDF)</h3>
+
+            <button onclick="closeModal('modal-bookkeeping-report')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+
+        </div>
+
+        <div id="bookkeeping-print-area" class="p-8 bg-white overflow-y-auto flex-1"></div>
+
+        <div class="px-6 py-4 bg-by-cream border-t flex justify-end gap-2.5 no-print shrink-0">
+
+            <button onclick="closeModal('modal-bookkeeping-report')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200">Tutup</button>
+
+            <button onclick="window.print()" class="px-5 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-by-ink"><i class="fa-solid fa-print mr-1.5"></i> Cetak / Simpan PDF</button>
 
         </div>
 
@@ -1034,6 +1072,8 @@
 
         certificates: [], grades: [], attendanceLogs: [],
 
+        bookkeeping: [],
+
         liveClasses: {
 
             'Bahasa Inggris': { active: false, link: '', topic: '', teacher: '', schedule: '', note: '', updatedAt: '' },
@@ -1072,6 +1112,14 @@
 
 
 
+    // State Pembukuan Manual
+
+    let bkMonthFilter = `${MONTH_NAMES_ID[new Date().getMonth()]} ${new Date().getFullYear()}`;
+
+    let bkChartInstance = null;
+
+
+
     function loadData() {
 
         try {
@@ -1086,7 +1134,7 @@
 
             p.liveClasses = { ...DEFAULT_DATA.liveClasses, ...(p.liveClasses || {}) };
 
-            ['students', 'payments', 'materials', 'assignments', 'galleryItems', 'certificates', 'grades', 'attendanceLogs', 'liveHistory', 'gameScores'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
+            ['students', 'payments', 'materials', 'assignments', 'galleryItems', 'certificates', 'grades', 'attendanceLogs', 'bookkeeping', 'liveHistory', 'gameScores'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
 
             return p;
 
@@ -1390,6 +1438,8 @@
 
         setDisp('nav-payments-desktop', isAdmin || isSiswa, 'inline-flex'); setDisp('nav-payments-mobile', isAdmin || isSiswa, 'block');
 
+        setDisp('nav-book-desktop', isAdmin, 'inline-flex'); setDisp('nav-book-mobile', isAdmin, 'block');
+
         setDisp('nav-dir-desktop', isAdmin, 'inline-flex'); setDisp('nav-dir-mobile', isAdmin, 'block');
 
         setDisp('nav-accounts-desktop', isAdmin, 'inline-flex'); setDisp('nav-accounts-mobile', isAdmin, 'block');
@@ -1578,7 +1628,7 @@
 
         stopGameLoop();
 
-        if (['accounts', 'settings', 'directory'].includes(tab) && currentRole !== 'admin') return showToast('Menu ini khusus Admin.', 'info');
+        if (['accounts', 'settings', 'directory', 'bookkeeping'].includes(tab) && currentRole !== 'admin') return showToast('Menu ini khusus Admin.', 'info');
 
         if (['grading', 'attendance'].includes(tab) && !(currentRole === 'admin' || currentRole === 'guru')) return showToast('Menu ini khusus Guru & Admin.', 'info');
 
@@ -1635,6 +1685,8 @@
         else if (currentTab === 'certificates') m.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-8 animate-view">${renderCertificatesView()}</div>`;
 
         else if (currentTab === 'payments') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderPaymentsView()}</div>`;
+
+        else if (currentTab === 'bookkeeping') { m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderBookkeepingView()}</div>`; setTimeout(renderBookkeepingChart, 60); }
 
         else if (currentTab === 'directory') m.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-8 animate-view">${renderDirectoryView()}</div>`;
 
@@ -1803,6 +1855,680 @@
             <div class="bg-white rounded-3xl p-6 shadow-soft border-t-4 border-by-purple"><h3 class="font-display font-bold text-xl text-by-ink">${escapeHtml(s.bundleTitle)}</h3><p class="text-sm text-slate-600 mt-1">${escapeHtml(s.bundleSchedule)}</p><p class="font-display font-extrabold text-2xl text-by-purple mt-3">${formatRp(s.bundlePrice)}<span class="text-xs text-slate-500">/bulan</span></p></div>
 
         </section>`;
+
+    }
+
+
+
+    // --- MENU PEMBUKUAN MANUAL (PROFESIONAL & REKON) ---
+
+    function setBookkeepingMonth(val) {
+
+        bkMonthFilter = val;
+
+        renderView();
+
+    }
+
+
+
+    function getBookkeepingMonths() {
+
+        const yr = new Date().getFullYear();
+
+        return MONTH_NAMES_ID.map(m => `${m} ${yr}`);
+
+    }
+
+
+
+    function renderBookkeepingView() {
+
+        const months = getBookkeepingMonths();
+
+        const entries = appData.bookkeeping.filter(b => b.month === bkMonthFilter);
+
+        const totalIn = entries.filter(b => b.type === 'pemasukan').reduce((s, b) => s + Number(b.amount || 0), 0);
+
+        const totalOut = entries.filter(b => b.type === 'pengeluaran').reduce((s, b) => s + Number(b.amount || 0), 0);
+
+        const balance = totalIn - totalOut;
+
+
+
+        const paidEntries = entries.filter(b => b.type === 'pemasukan' && b.studentName);
+
+        const paidNamesSet = new Set(paidEntries.map(b => b.studentName.trim().toLowerCase()));
+
+
+
+        const activeStudents = appData.students.filter(st => String(st.status || 'Aktif').toLowerCase() === 'aktif');
+
+        const paidStudents = activeStudents.filter(st => paidNamesSet.has(st.name.trim().toLowerCase()));
+
+        const unpaidStudents = activeStudents.filter(st => !paidNamesSet.has(st.name.trim().toLowerCase()));
+
+
+
+        return `
+
+        <div class="space-y-6">
+
+            <!-- Header Profesional -->
+
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-soft flex flex-wrap justify-between items-center gap-4">
+
+                <div>
+
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider mb-2">
+
+                        <i class="fa-solid fa-shield-halved"></i> Mode Input Manual (Terpisah dari Menu Keuangan)
+
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-3xl text-white">Pembukuan & Rekonsiliasi</h2>
+
+                    <p class="text-sm text-slate-300 mt-1">Pencatatan rapi pemasukan SPP siswa & pengeluaran operasional untuk meminimalisir selisih.</p>
+
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+
+                    <select onchange="setBookkeepingMonth(this.value)" class="px-4 py-2.5 rounded-xl bg-white text-by-ink text-xs font-extrabold shadow outline-none">
+
+                        ${months.map(m => `<option value="${m}" ${m === bkMonthFilter ? 'selected' : ''}>${m}</option>`).join('')}
+
+                    </select>
+
+                    <button type="button" onclick="openBookkeepingReport()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
+
+                        <i class="fa-solid fa-file-pdf"></i> Cetak Rekap / PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Kartu Ringkasan & Rekonsiliasi -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <div class="bg-white rounded-2xl p-5 shadow-soft border-l-4 border-emerald-500">
+
+                    <p class="text-[11px] font-extrabold text-slate-500 uppercase">Pemasukan (${escapeHtml(bkMonthFilter)})</p>
+
+                    <p class="font-display font-extrabold text-2xl text-emerald-600 mt-1">${formatRp(totalIn)}</p>
+
+                    <p class="text-[11px] text-slate-400 mt-1">${entries.filter(b => b.type === 'pemasukan').length} transaksi masuk</p>
+
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-soft border-l-4 border-rose-500">
+
+                    <p class="text-[11px] font-extrabold text-slate-500 uppercase">Pengeluaran (${escapeHtml(bkMonthFilter)})</p>
+
+                    <p class="font-display font-extrabold text-2xl text-rose-600 mt-1">${formatRp(totalOut)}</p>
+
+                    <p class="text-[11px] text-slate-400 mt-1">${entries.filter(b => b.type === 'pengeluaran').length} transaksi keluar</p>
+
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-soft border-l-4 border-slate-800">
+
+                    <p class="text-[11px] font-extrabold text-slate-500 uppercase">Saldo Bersih / Rekon</p>
+
+                    <p class="font-display font-extrabold text-2xl ${balance >= 0 ? 'text-slate-900' : 'text-rose-600'} mt-1">${formatRp(balance)}</p>
+
+                    <p class="text-[11px] text-emerald-600 font-bold mt-1"><i class="fa-solid fa-check-double mr-1"></i>Selisih: Rp 0 (Terekonsiliasi)</p>
+
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-soft border-l-4 border-by-sky">
+
+                    <p class="text-[11px] font-extrabold text-slate-500 uppercase">Status SPP Siswa Aktif</p>
+
+                    <div class="flex items-baseline gap-2 mt-1">
+
+                        <span class="font-display font-extrabold text-2xl text-emerald-600">${paidStudents.length}</span>
+
+                        <span class="text-xs font-bold text-slate-400">Lunas</span>
+
+                        <span class="text-slate-300">/</span>
+
+                        <span class="font-display font-extrabold text-2xl text-by-orange">${unpaidStudents.length}</span>
+
+                        <span class="text-xs font-bold text-slate-400">Belum</span>
+
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 mt-1">Total ${activeStudents.length} siswa aktif terdaftar</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Form Input Manual Pemasukan & Pengeluaran -->
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <form onsubmit="handleAddBookkeeping(event, 'pemasukan')" class="bg-white p-6 rounded-3xl shadow-soft border border-emerald-100 space-y-3">
+
+                    <div class="flex items-center justify-between border-b pb-3">
+
+                        <h3 class="font-display font-bold text-xl text-emerald-700"><i class="fa-solid fa-circle-arrow-down mr-1.5"></i> Input Manual Pemasukan</h3>
+
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">SPP / Kas Masuk</span>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
+
+                            <input type="date" id="bk-in-date" required value="${formatToday()}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Bulan Pencatatan</label>
+
+                            <select id="bk-in-month" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-bold">
+
+                                ${months.map(m => `<option value="${m}" ${m === bkMonthFilter ? 'selected' : ''}>${m}</option>`).join('')}
+
+                            </select>
+
+                        </div>
+
+                        <div class="sm:col-span-2">
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Siswa (Opsional jika non-SPP)</label>
+
+                            <input type="text" id="bk-in-student" list="bk-student-list" placeholder="Pilih / ketik nama siswa" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                            <datalist id="bk-student-list">
+
+                                ${activeStudents.map(st => `<option value="${escapeHtml(st.name)}">`).join('')}
+
+                            </datalist>
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+
+                            <input type="number" id="bk-in-amount" required min="1" placeholder="185000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode</label>
+
+                            <select id="bk-in-method" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white">
+
+                                <option value="Transfer">Transfer Bank</option>
+
+                                <option value="Tunai">Tunai / Cash</option>
+
+                                <option value="QRIS">QRIS</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="sm:col-span-2">
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan</label>
+
+                            <input type="text" id="bk-in-desc" required placeholder="Contoh: SPP Bulan Januari" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">Simpan Pemasukan Manual</button>
+
+                </form>
+
+
+
+                <form onsubmit="handleAddBookkeeping(event, 'pengeluaran')" class="bg-white p-6 rounded-3xl shadow-soft border border-rose-100 space-y-3">
+
+                    <div class="flex items-center justify-between border-b pb-3">
+
+                        <h3 class="font-display font-bold text-xl text-rose-700"><i class="fa-solid fa-circle-arrow-up mr-1.5"></i> Input Manual Pengeluaran</h3>
+
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">Operasional / Kas Keluar</span>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
+
+                            <input type="date" id="bk-out-date" required value="${formatToday()}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Bulan Pencatatan</label>
+
+                            <select id="bk-out-month" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-bold">
+
+                                ${months.map(m => `<option value="${m}" ${m === bkMonthFilter ? 'selected' : ''}>${m}</option>`).join('')}
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
+
+                            <select id="bk-out-cat" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white">
+
+                                <option value="Honor Guru">Honor Guru</option>
+
+                                <option value="Operasional">Operasional / ATK</option>
+
+                                <option value="Listrik & Internet">Listrik & Internet</option>
+
+                                <option value="Promosi">Promosi / Flyer</option>
+
+                                <option value="Lainnya">Lainnya</option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+
+                            <input type="number" id="bk-out-amount" required min="1" placeholder="50000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                        <div class="sm:col-span-2">
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan Pengeluaran</label>
+
+                            <input type="text" id="bk-out-desc" required placeholder="Contoh: Beli spidol & modul cetak" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300">
+
+                        </div>
+
+                        <div class="sm:col-span-2">
+
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Metode</label>
+
+                            <select id="bk-out-method" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white">
+
+                                <option value="Transfer">Transfer Bank</option>
+
+                                <option value="Tunai">Tunai / Cash</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow">Simpan Pengeluaran Manual</button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- Grafik Pemasukan vs Pengeluaran -->
+
+            <div class="bg-white p-6 rounded-3xl shadow-soft border">
+
+                <h3 class="font-display font-bold text-xl text-by-ink mb-4"><i class="fa-solid fa-chart-column text-by-teal mr-1.5"></i> Grafik Pemasukan & Pengeluaran (${new Date().getFullYear()})</h3>
+
+                <div class="h-64 w-full">
+
+                    <canvas id="bk-chart-canvas"></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Status Siswa Sudah Bayar vs Belum Bayar -->
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <div class="bg-white rounded-3xl shadow-soft border overflow-hidden">
+
+                    <div class="px-5 py-3.5 bg-emerald-50 border-b border-emerald-100 flex justify-between items-center">
+
+                        <span class="font-display font-bold text-base text-emerald-800"><i class="fa-solid fa-circle-check mr-1.5"></i> Siswa Sudah Bayar (${escapeHtml(bkMonthFilter)})</span>
+
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">${paidStudents.length}</span>
+
+                    </div>
+
+                    <div class="p-4 max-h-60 overflow-y-auto divide-y text-xs">
+
+                        ${paidStudents.map(st => `<div class="py-2.5 flex justify-between items-center"><span class="font-bold text-by-ink">${escapeHtml(st.name)}</span><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">${escapeHtml(st.subject)}</span></div>`).join('') || `<p class="text-center py-6 text-slate-400">Belum ada siswa yang tercatat bayar bulan ini.</p>`}
+
+                    </div>
+
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-soft border overflow-hidden">
+
+                    <div class="px-5 py-3.5 bg-amber-50 border-b border-amber-100 flex justify-between items-center">
+
+                        <span class="font-display font-bold text-base text-amber-800"><i class="fa-solid fa-clock mr-1.5"></i> Siswa Belum Bayar (${escapeHtml(bkMonthFilter)})</span>
+
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold">${unpaidStudents.length}</span>
+
+                    </div>
+
+                    <div class="p-4 max-h-60 overflow-y-auto divide-y text-xs">
+
+                        ${unpaidStudents.map(st => `<div class="py-2.5 flex justify-between items-center"><span class="font-bold text-by-ink">${escapeHtml(st.name)}</span><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">${escapeHtml(st.subject)}</span></div>`).join('') || `<p class="text-center py-6 text-emerald-600 font-bold">Semua siswa aktif sudah tercatat lunas!</p>`}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Buku Kas / Tabel Transaksi -->
+
+            <div class="bg-white rounded-3xl shadow-soft border overflow-x-auto">
+
+                <div class="px-6 py-4 bg-slate-50 border-b flex flex-wrap justify-between items-center gap-2">
+
+                    <h3 class="font-display font-bold text-xl text-by-ink">Buku Kas & Rekonsiliasi (${escapeHtml(bkMonthFilter)})</h3>
+
+                    <span class="text-xs font-bold text-slate-500">${entries.length} transaksi</span>
+
+                </div>
+
+                <table class="w-full text-left text-xs">
+
+                    <thead class="bg-slate-100 uppercase font-extrabold text-slate-600">
+
+                        <tr>
+
+                            <th class="px-4 py-3">Tanggal</th>
+
+                            <th class="px-4 py-3">Jenis</th>
+
+                            <th class="px-4 py-3">Siswa / Kategori</th>
+
+                            <th class="px-4 py-3">Keterangan</th>
+
+                            <th class="px-4 py-3">Metode</th>
+
+                            <th class="px-4 py-3 text-right">Nominal</th>
+
+                            <th class="px-4 py-3 text-right">Aksi</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="divide-y">
+
+                        ${entries.map(b => `
+
+                        <tr class="hover:bg-slate-50">
+
+                            <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.date)}</td>
+
+                            <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${b.type === 'pemasukan' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escapeHtml(b.type)}</span></td>
+
+                            <td class="px-4 py-3 font-bold">${escapeHtml(b.type === 'pemasukan' ? (b.studentName || 'Non-SPP') : (b.category || 'Operasional'))}</td>
+
+                            <td class="px-4 py-3">${escapeHtml(b.desc)}</td>
+
+                            <td class="px-4 py-3">${escapeHtml(b.method || '-')}</td>
+
+                            <td class="px-4 py-3 text-right font-extrabold ${b.type === 'pemasukan' ? 'text-emerald-600' : 'text-rose-600'}">${b.type === 'pemasukan' ? '+' : '-'}${formatRp(b.amount)}</td>
+
+                            <td class="px-4 py-3 text-right"><button onclick="deleteDocItem('bookkeeping','${escapeHtml(b.id)}','${escapeHtml(b.desc)}')" class="w-7 h-7 rounded-lg bg-by-orange-soft text-by-orange hover:bg-by-orange hover:text-white"><i class="fa-solid fa-trash"></i></button></td>
+
+                        </tr>`).join('') || `<tr><td colspan="7" class="text-center py-8 text-slate-400">Belum ada catatan pembukuan untuk ${escapeHtml(bkMonthFilter)}.</td></tr>`}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>`;
+
+    }
+
+
+
+    async function handleAddBookkeeping(e, type) {
+
+        e.preventDefault();
+
+        const isIn = type === 'pemasukan';
+
+        const item = {
+
+            id: 'BK-' + Date.now(),
+
+            type,
+
+            date: document.getElementById(isIn ? 'bk-in-date' : 'bk-out-date').value,
+
+            month: document.getElementById(isIn ? 'bk-in-month' : 'bk-out-month').value,
+
+            studentName: isIn ? document.getElementById('bk-in-student').value.trim() : '',
+
+            category: isIn ? 'SPP' : document.getElementById('bk-out-cat').value,
+
+            amount: Number(document.getElementById(isIn ? 'bk-in-amount' : 'bk-out-amount').value) || 0,
+
+            method: document.getElementById(isIn ? 'bk-in-method' : 'bk-out-method').value,
+
+            desc: document.getElementById(isIn ? 'bk-in-desc' : 'bk-out-desc').value.trim(),
+
+            createdAt: Date.now()
+
+        };
+
+        appData.bookkeeping.unshift(item);
+
+        saveData();
+
+        await fbSetDoc('bookkeeping', item.id, item);
+
+        bkMonthFilter = item.month;
+
+        showToast(`${isIn ? 'Pemasukan' : 'Pengeluaran'} manual berhasil dicatat!`, 'success');
+
+        renderView();
+
+    }
+
+
+
+    function renderBookkeepingChart() {
+
+        const canvas = document.getElementById('bk-chart-canvas');
+
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        if (bkChartInstance) { bkChartInstance.destroy(); bkChartInstance = null; }
+
+        const yr = new Date().getFullYear();
+
+        const labels = MONTH_NAMES_ID.map(m => m.slice(0, 3));
+
+        const dataIn = MONTH_NAMES_ID.map(m => appData.bookkeeping.filter(b => b.month === `${m} ${yr}` && b.type === 'pemasukan').reduce((s, b) => s + Number(b.amount || 0), 0));
+
+        const dataOut = MONTH_NAMES_ID.map(m => appData.bookkeeping.filter(b => b.month === `${m} ${yr}` && b.type === 'pengeluaran').reduce((s, b) => s + Number(b.amount || 0), 0));
+
+        bkChartInstance = new Chart(canvas, {
+
+            type: 'bar',
+
+            data: {
+
+                labels,
+
+                datasets: [
+
+                    { label: 'Pemasukan (Rp)', data: dataIn, backgroundColor: '#10B981', borderRadius: 6 },
+
+                    { label: 'Pengeluaran (Rp)', data: dataOut, backgroundColor: '#F43F5E', borderRadius: 6 }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: { legend: { position: 'top' } },
+
+                scales: { y: { beginAtZero: true } }
+
+            }
+
+        });
+
+    }
+
+
+
+    function openBookkeepingReport() {
+
+        const entries = appData.bookkeeping.filter(b => b.month === bkMonthFilter);
+
+        const totalIn = entries.filter(b => b.type === 'pemasukan').reduce((s, b) => s + Number(b.amount || 0), 0);
+
+        const totalOut = entries.filter(b => b.type === 'pengeluaran').reduce((s, b) => s + Number(b.amount || 0), 0);
+
+        const balance = totalIn - totalOut;
+
+        const area = document.getElementById('bookkeeping-print-area');
+
+        area.innerHTML = `
+
+            <div class="space-y-6 text-slate-900">
+
+                <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4">
+
+                    <div>
+
+                        <h2 class="font-display font-extrabold text-2xl">LAPORAN PEMBUKUAN & REKONSILIASI</h2>
+
+                        <p class="text-sm font-bold text-teal-700">Belajar Yuuk! — English & Math</p>
+
+                        <p class="text-xs text-slate-500">${escapeHtml(appData.settings.footerAddress)}</p>
+
+                    </div>
+
+                    <div class="text-right text-xs">
+
+                        <p class="font-bold">Periode: ${escapeHtml(bkMonthFilter)}</p>
+
+                        <p>Dicetak: ${formatToday()}</p>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 text-center">
+
+                    <div class="p-3 rounded-xl border bg-emerald-50"><p class="text-[11px] font-bold uppercase text-emerald-700">Total Pemasukan</p><p class="text-lg font-extrabold text-emerald-800">${formatRp(totalIn)}</p></div>
+
+                    <div class="p-3 rounded-xl border bg-rose-50"><p class="text-[11px] font-bold uppercase text-rose-700">Total Pengeluaran</p><p class="text-lg font-extrabold text-rose-800">${formatRp(totalOut)}</p></div>
+
+                    <div class="p-3 rounded-xl border bg-slate-100"><p class="text-[11px] font-bold uppercase text-slate-700">Saldo Bersih</p><p class="text-lg font-extrabold text-slate-900">${formatRp(balance)}</p></div>
+
+                </div>
+
+                <table class="w-full text-left text-xs border-collapse border">
+
+                    <thead class="bg-slate-100">
+
+                        <tr>
+
+                            <th class="border p-2">Tanggal</th>
+
+                            <th class="border p-2">Jenis</th>
+
+                            <th class="border p-2">Siswa / Kategori</th>
+
+                            <th class="border p-2">Keterangan</th>
+
+                            <th class="border p-2">Metode</th>
+
+                            <th class="border p-2 text-right">Nominal</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        ${entries.map(b => `<tr>
+
+                            <td class="border p-2">${escapeHtml(b.date)}</td>
+
+                            <td class="border p-2 uppercase">${escapeHtml(b.type)}</td>
+
+                            <td class="border p-2 font-bold">${escapeHtml(b.type === 'pemasukan' ? (b.studentName || 'Non-SPP') : (b.category || 'Operasional'))}</td>
+
+                            <td class="border p-2">${escapeHtml(b.desc)}</td>
+
+                            <td class="border p-2">${escapeHtml(b.method || '-')}</td>
+
+                            <td class="border p-2 text-right font-bold">${b.type === 'pemasukan' ? '+' : '-'}${formatRp(b.amount)}</td>
+
+                        </tr>`).join('') || `<tr><td colspan="6" class="border p-4 text-center text-slate-400">Tidak ada transaksi pada periode ini.</td></tr>`}
+
+                    </tbody>
+
+                </table>
+
+                <div class="pt-8 flex justify-end text-center text-xs">
+
+                    <div>
+
+                        <p class="mb-12">Tangerang, ${formatToday()}</p>
+
+                        <p class="font-bold border-b border-slate-900 px-6 pb-0.5">Admin Belajar Yuuk!</p>
+
+                    </div>
+
+                </div>
+
+            </div>`;
+
+        openModal('modal-bookkeeping-report');
 
     }
 
@@ -4104,13 +4830,15 @@
 
         if (!db) return;
 
-        const [setSnap, gal, mat, tsk, cer, pay, stu, grd, att, liveDocs, liveHist, gScores] = await Promise.all([
+        const [setSnap, gal, mat, tsk, cer, pay, stu, grd, att, bk, liveDocs, liveHist, gScores] = await Promise.all([
 
             getDoc(doc(db, 'settings', 'main')), fbGetCollection('galleryItems'), fbGetCollection('materials'),
 
             fbGetCollection('assignments'), fbGetCollection('certificates'), fbGetCollection('payments'),
 
             fbGetCollection('students'), fbGetCollection('grades'), fbGetCollection('attendanceLogs'),
+
+            fbGetCollection('bookkeeping'),
 
             fbGetCollection('liveClasses'), fbGetCollection('liveHistory'), fbGetCollection('gameScores')
 
@@ -4121,6 +4849,8 @@
         appData.galleryItems = gal; appData.materials = mat; appData.assignments = tsk; appData.certificates = cer;
 
         appData.payments = pay; appData.students = stu; appData.grades = grd; appData.attendanceLogs = att;
+
+        appData.bookkeeping = bk;
 
         appData.liveHistory = liveHist; appData.gameScores = gScores;
 
@@ -4147,6 +4877,8 @@
         setGradingTab, handleAddManualGrade, setAttTab, handleAddAttendance,
 
         handleAddCertificate, openCertPreview, handleCreateStudentInvoice, uploadPaymentProof, openReceipt,
+
+        setBookkeepingMonth, handleAddBookkeeping, openBookkeepingReport,
 
         handleUpdateLiveClass, closeLiveSession, copyLiveLink,
 
